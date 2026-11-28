@@ -230,17 +230,19 @@
   function verdictHtml(w) {
     if (!ok(w)) return '<span class="verdict na">Not enough history</span>';
     var v = w.solar_weighted_basis, h = esc(state.hub);
-    if (v > 1) return '<span class="verdict up"><span aria-hidden="true">\u25B2</span> Historically favorable vs ' + h + '</span>';
-    if (v < -1) return '<span class="verdict down"><span aria-hidden="true">\u25BC</span> Historically unfavorable vs ' + h + '</span>';
-    return '<span class="verdict flat"><span aria-hidden="true">\u25CF</span> Neutral vs ' + h + '</span>';
+    // Neutral wording (PM-10): describes the node's past prices vs the hub; the +/-$1/MWh band is an assumption.
+    var band = '<span class="vband">Band: &plusmn;$1.00/MWh <span class="tag tag-assume">Assumed</span></span>';
+    if (v > 1) return '<span class="verdict up"><span aria-hidden="true">\u25B2</span> Above ' + h + ' historically</span>' + band;
+    if (v < -1) return '<span class="verdict down"><span aria-hidden="true">\u25BC</span> Below ' + h + ' historically</span>' + band;
+    return '<span class="verdict flat"><span aria-hidden="true">\u25CF</span> Near ' + h + ' historically</span>' + band;
   }
   function impactFor(w, mw) { return ok(w) && isNum(w.basis_impact_usd) ? w.basis_impact_usd / PMW * mw : null; }
 
   function renderEmpty() {
     $('rc').innerHTML = '<p class="eyebrow">How it works</p><h2 style="margin-bottom:10px">Three steps, about five seconds</h2>' +
       '<ol class="empty-steps"><li><div><b>Drop a pin where you would build</b><span class="muted">Click the map, search a county, city or plant, or paste lat, lon.</span></div></li>' +
-      '<li><div><b>We snap to the nearest ERCOT solar node</b><span class="muted">Using cited plant locations (EIA-860M). The dashed line shows the straight-line distance.</span></div></li>' +
-      '<li><div><b>See if that node beat its hub</b><span class="muted">Solar-weighted basis in $/MWh, dollars for your MW, and when in the day it bites.</span></div></li></ol>' +
+      '<li><div><b>We snap to the nearest existing solar plant node</b><span class="muted">Straight-line, using cited plant locations (EIA-860M). It may not be the node your project would connect to.</span></div></li>' +
+      '<li><div><b>See how that node compared with its hub</b><span class="muted">Solar-weighted basis in $/MWh, dollars for your MW, and when in the day it bites.</span></div></li></ol>' +
       '<div class="examples" style="color:var(--muted);margin-top:8px"><button type="button" class="chip light" data-q="Odessa">Odessa</button><button type="button" class="chip light" data-q="Hill County">Hill County</button><button type="button" class="chip light" data-q="Fayette County">Fayette County</button></div>';
     bindChips($('rc'));
   }
@@ -259,9 +261,9 @@
     var n = s.n, hub = state.hub, w = win(n, hub), has = ok(w);
     var defHub = hubFor(n.zone);
     var h = '';
-    h += '<div class="rc-head"><div style="min-width:0"><p class="eyebrow">Nearest solar node' + (s.chosen ? ' (selected)' : '') + '</p>' +
-      '<p class="rc-node">' + esc(label(n)) + '</p><p class="rc-sub">' + (label(n) !== n.id ? esc(n.id) + ' &middot; ' : '') + (n.kv ? esc(n.kv) + ' kV' : '') + (n.zone ? ' &middot; ' + esc(n.zone) : '') + (n.county ? ' &middot; ' + esc(n.county) + ' County' : '') + '</p></div></div>';
-    h += '<div style="margin-top:12px">' + verdictHtml(w) + '</div>';
+    h += '<div class="rc-head"><div style="min-width:0"><p class="eyebrow">' + (s.chosen ? 'Selected solar plant node' : 'Nearest existing solar plant node') + '</p>' +
+      '<h2 class="rc-node">' + esc(label(n)) + '</h2><p class="rc-sub">' + (label(n) !== n.id ? esc(n.id) + ' &middot; ' : '') + (n.kv ? esc(n.kv) + ' kV' : '') + (n.zone ? ' &middot; ' + esc(n.zone) : '') + (n.county ? ' &middot; ' + esc(n.county) + ' County' : '') + '</p></div></div>';
+    h += '<div class="verdict-row">' + verdictHtml(w) + '</div>';
     if (has) {
       h += '<div class="bignum"><span class="v ' + cls(w.solar_weighted_basis) + '">' + perMWh(w.solar_weighted_basis, true) + '</span><span class="u">per MWh vs ' + esc(hub) + ', solar-weighted</span></div>';
       h += '<p class="sentence">A <span class="mwfield"><button type="button" id="mw-dn" aria-label="Decrease plant size by 10 MW">&minus;</button><input id="mw" type="number" inputmode="numeric" min="1" max="5000" step="1" value="' + state.mw + '" aria-label="Plant size in MW AC"><span>MW</span><button type="button" id="mw-up" aria-label="Increase plant size by 10 MW">+</button></span> solar plant here would have earned <strong id="s-amt"></strong> than at ' + esc(hub) + ' ' + PERIOD + '.</p>';
@@ -288,7 +290,8 @@
         '<div class="tile"><div class="tl">Capture price, node vs hub</div><div class="tv">' + perMWh(w.node_capture_price) + '</div><div class="ts">vs ' + perMWh(w.hub_capture_price) + ' at ' + esc(hub) + ', $/MWh</div></div>' +
         '<div class="tile"><div class="tl">History used</div><div class="tv">' + pct(w.coverage, 2) + '</div><div class="ts">' + (isNum(w.intervals_used) ? w.intervals_used.toLocaleString('en-US') + ' of ' + w.intervals_expected.toLocaleString('en-US') + ' 15-min intervals' : '') + (WIN.length === 2 ? ', ' + isoLabel(WIN[0]) + ' to ' + isoLabel(WIN[1]) : '') + '</div></div></div>';
     }
-    h += '<p class="approx">Approximate. Real basis depends on your POI substation, not straight-line distance. The node\'s plant location is a proxy for where it connects.</p>';
+    h += '<div class="disclaim"><p class="approx">Approximate. This is the straight-line nearest node, which may not be the electrically correct node for your site: real basis depends on the substation where you interconnect (your POI).</p>' +
+      '<p class="approx nr">Results describe this node\'s historical prices, not the named plant\'s performance, and are not a recommendation.</p></div>';
     h += '<div class="rc-actions"><a class="btn small" href="map.html#node=' + encodeURIComponent(n.id) + '&hub=' + encodeURIComponent(hub) + '">Open in Map explorer</a><button type="button" class="btn small" id="copy-link">Copy link</button><button type="button" class="btn small ghost" id="clear-pin">Clear pin</button></div>';
     rc.innerHTML = h;
 
@@ -514,7 +517,7 @@
     ul.querySelectorAll('button[data-node]').forEach(function (b) { b.onclick = function () { var n = BYID[b.getAttribute('data-node')]; setPin(n.lat, n.lon, { node: n.id, scroll: true }); }; });
     var ins = $('alt-insight');
     if (!isNum(cur)) ins.innerHTML = 'Your node has no full-window result for ' + esc(hub) + '. Here are the nearest nodes that do.';
-    else if (bestAlt) ins.innerHTML = 'Moving to <b>' + esc(label(bestAlt.c.n)) + '</b> (' + km(bestAlt.c.d) + ' km from your pin) would have earned <b class="pos">' + money(bestAlt.diff, true) + '</b> ' + PERIOD + ' for ' + state.mw.toLocaleString('en-US') + ' MW.';
+    else if (bestAlt) ins.innerHTML = 'The node at <b>' + esc(label(bestAlt.c.n)) + '</b> (' + km(bestAlt.c.d) + ' km from your pin) earned <b class="pos">' + money(bestAlt.diff, false) + '</b> more ' + PERIOD + ' for ' + state.mw.toLocaleString('en-US') + ' MW. <span class="muted">A historical comparison of existing plant nodes, not an available interconnection.</span>';
     else ins.innerHTML = 'Your node did at least as well as the ' + cand.length + ' nearest alternatives vs ' + esc(hub) + '.';
   }
 
@@ -630,7 +633,8 @@
     if (WIN.length === 2) f.push('Window: ' + isoLabel(WIN[0]) + ' to ' + isoLabel(WIN[1]) + ' (operating days, America/Chicago). Prices: ' + esc(String(META.price || 'ERCOT NP6-905-CD 15-minute RT SPP')) + '.');
     f.push('Profile: ' + esc(META.profile_id || 'clear-sky-v1') + ' (hypothetical, ' + esc(PMW) + ' MW AC). Calc ' + esc(META.calc_version || '?') + (META.generated ? ', generated ' + esc(META.generated) : '') + '.');
     f.push('Historical basis is not a forecast and not a curtailment estimate. Plant locations (EIA-860M) are a proxy for the electrical node.');
-    f.push('Hero photo: Big Star Solar Project, Bastrop County, Texas, by <a href="https://commons.wikimedia.org/wiki/File:Big_Star_Solar_Project_Bastrop_County_Texas_2025.jpg">Nv8200p</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Basemap &copy; OpenStreetMap contributors / Esri. Counties: U.S. Census Bureau.');
+    f.push('Results describe prices at ERCOT nodes, not the performance of any named plant, and are not investment advice or a recommendation. Not affiliated with ERCOT or any plant owner.');
+    f.push('Photo credit (hero): Big Star Solar Project, Bastrop County, Texas, by <a href="https://commons.wikimedia.org/wiki/File:Big_Star_Solar_Project_Bastrop_County_Texas_2025.jpg">Nv8200p</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/CREDITS.md">All image credits</a>. Basemap &copy; OpenStreetMap contributors / Esri. Counties: U.S. Census Bureau.');
     $('sc-footer').innerHTML = f.map(function (x) { return '<p>' + x + '</p>'; }).join('');
   })();
 

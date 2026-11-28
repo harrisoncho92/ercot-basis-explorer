@@ -474,7 +474,7 @@
 
   function compareHtml() {
     var A = state.A ? BYID[state.A] : null, B = state.B ? BYID[state.B] : null;
-    var h = '<div class="cmpbox"><h4>Compare</h4>';
+    var h = '<div class="cmpbox"><h3 class="cmp-h">Compare</h3>';
     h += '<p class="note">A: <strong>' + esc(A ? A.id : 'not set') + '</strong> &middot; B: <strong>' + esc(B ? B.id : 'not set') + '</strong> &middot; hub ' + esc(state.hub) + '</p>';
     if (A && B) {
       var pa = A.pv || periodVal(A, state.period), pb = B.pv || periodVal(B, state.period);

@@ -1,0 +1,191 @@
+{
+ "format": "[start_s,end_s,speaker,ko,en]; speech bubbles burned into scenes.html; same array as window.CUES",
+ "duration_s": 53,
+ "beats_s": [
+  0,
+  5.6,
+  12.4,
+  19.6,
+  27.4,
+  32.6,
+  40.6,
+  46.6
+ ],
+ "cues": [
+  [
+   1,
+   5.4,
+   "harrison",
+   "같은 태양광인데\n어디가 돈이 더 돼?",
+   "Same solar...\nso where does it earn more?"
+  ],
+  [
+   5.8,
+   8,
+   "director",
+   "그래서 우리가\n뭘 해야 하죠?",
+   "So... what do we\nneed to do?"
+  ],
+  [
+   8,
+   10.6,
+   "pm",
+   "누구를 위한 거죠?",
+   "Who is this for?"
+  ],
+  [
+   8.3,
+   10.6,
+   "modeller",
+   "DMD에서 배운 LP잖아?\n그게 바로 LMP야!",
+   "It's the LP from DMD!\nThat's exactly LMP!"
+  ],
+  [
+   8.6,
+   10.6,
+   "data",
+   "데이터부터!",
+   "Data first!"
+  ],
+  [
+   8.9,
+   10.6,
+   "designer",
+   "예쁘게!",
+   "Make it pretty!"
+  ],
+  [
+   9.1,
+   10.6,
+   "engineer",
+   "배포는 나!",
+   "I'll ship it!"
+  ],
+  [
+   9.3,
+   10.6,
+   "youtuber",
+   "이거 찍어야 돼",
+   "I'm filming this"
+  ],
+  [
+   10.6,
+   12.3,
+   "director",
+   "태양광 개발자를 위해.\n원본 가격부터!",
+   "For solar developers.\nRaw prices first!"
+  ],
+  [
+   12.5,
+   13.9,
+   "data",
+   "ERCOT 다녀올게요!",
+   "Off to ERCOT!"
+  ],
+  [
+   17.7,
+   19.5,
+   "data",
+   "35,036구간 확보!\n빈 4칸은 0으로 안 채워요",
+   "Got 35,036 intervals!\nThe 4 gaps stay empty, never zero."
+  ],
+  [
+   19.2,
+   20.05,
+   "director",
+   "가격은 왜 갈라지지?",
+   "Why do prices split?"
+  ],
+  [
+   20.1,
+   22.8,
+   "modeller",
+   "송전선이 꽉 차면...",
+   "When the line fills up..."
+  ],
+  [
+   24.4,
+   27.2,
+   "modeller",
+   "서쪽 가격이 떨어져.\n이게 basis야!",
+   "West price drops.\nThat's basis!"
+  ],
+  [
+   27,
+   27.85,
+   "director",
+   "근데 이거 맞아?",
+   "But is it right?"
+  ],
+  [
+   27.8,
+   29.9,
+   "qa",
+   "코드는 안 봐요.\n원본으로 다시 계산!",
+   "I don't look at the code.\nI recompute from raw."
+  ],
+  [
+   32.2,
+   33.05,
+   "director",
+   "이제 보여주자!",
+   "Now let's show it!"
+  ],
+  [
+   33,
+   35.3,
+   "gis",
+   "태양광 노드 95개,\n근거 있는 곳만 핀!",
+   "95 solar nodes.\nPins only with evidence!"
+  ],
+  [
+   35.5,
+   37,
+   "designer",
+   "화면은 내가 칠할게!",
+   "I'll paint the screen!"
+  ],
+  [
+   37.2,
+   38.4,
+   "engineer",
+   "배포 완료!",
+   "Shipped!"
+  ],
+  [
+   38.6,
+   39.4,
+   "director",
+   "배터리가... zZ",
+   "Battery... zZ"
+  ],
+  [
+   39.4,
+   40.6,
+   "gpt",
+   "...어? 제 차례예요?",
+   "...huh? My turn?"
+  ],
+  [
+   41,
+   46.4,
+   "narr",
+   "같은 100MW 태양광.\n연 ~$1.45M 차이.",
+   "Same 100 MW solar.\n~$1.45M/yr apart."
+  ],
+  [
+   47.6,
+   50.6,
+   "director",
+   "다음은...\n발전소를 인수한다고요?",
+   "Next... we're buying\na power plant?"
+  ],
+  [
+   51,
+   53,
+   "narr",
+   "다음 화에 계속",
+   "To be continued"
+  ]
+ ]
+}

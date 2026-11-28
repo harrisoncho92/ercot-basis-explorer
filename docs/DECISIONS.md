@@ -14,3 +14,4 @@
 | 2026-11-28 | Live lab monitor (lab/monitor.html) fed by hooks + tools/lab_event.py | Harrison wants to watch the workflow; file:// friendly, no server | screen recordings only | Harrison |
 | 2026-11-28 | Claude -> GPT fallback: Codex plugin (openai/codex-plugin-cc) + StopFailure hook launching codex exec (workspace-write) with AGENTS.md | keep the lab moving when Claude limits hit; same hard rules; GPT logs as "codex" | wait for reset only | Harrison |
 | 2026-11-28 | Virtual Plant module queued (voxel/Minecraft-style 3D + SCADA dashboard), starts after redesign, LMP tab and curtailment ship | experience-first education/fun; developers rarely see operating assets | real Minecraft server only | Harrison |
+| 2026-11-28 | Hired user panel: reviewer-novice (Mina), reviewer-developer (Jake), reviewer-banker (Daniel); PM aggregates -> designer/engineer iterate | content exists; need comprehension + credibility feedback loop | internal review only | Harrison |

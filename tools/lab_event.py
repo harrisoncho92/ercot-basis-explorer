@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB = os.path.join(ROOT, "lab")
-AGENTS = ["director", "modeller", "data-scientist", "qa", "engineer", "gis-engineer", "designer", "pm", "youtuber", "codex"]
+AGENTS = ["director", "modeller", "data-scientist", "qa", "engineer", "gis-engineer", "designer", "pm", "youtuber", "codex", "reviewer-novice", "reviewer-developer", "reviewer-banker"]
 
 
 def _now():

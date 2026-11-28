@@ -7,11 +7,11 @@ Owner: designer · v2 · 2026-11-28 · implemented in `web/styles.css` (one styl
 |---|---|---|
 | `index.html` **Site check** (landing) | "I want to build solar here: does the grid pay more or less than the hub?" | Verdict chip + solar-weighted basis $/MWh + $ for your MW |
 | `map.html` **Map explorer** | Browse all nodes, sort, compare two | Color of the dots + sortable table |
-| `insights.html` **Insights** | The BUZI vs GRYH story (12 months) | Location-gap headline |
+| `insights.html` **Case study** (nav label; URL unchanged) | The BUZI vs GRYH story (12 months), told as headline -> 3 findings -> evidence charts -> so-what | One data-computed lead sentence + number line |
 
 | `lmp.html` **What is LMP?** (modeller) | DC-OPF teaching dashboard | owned by modeller; inherits tokens, nav, cards, buttons, tables from `styles.css`; its own classes are `.lmp-*` |
 
-Nav order everywhere: Site check · Map explorer · Insights · What is LMP?. Markup: `<nav class="topnav"><div class="wrap"><a class="brand">…</a><a class="nl" aria-current="page">…</a>…</div></nav>`. The v1 markup (`<span class="brand">` + plain `<a>`) is still styled via a compat rule, so `lmp.html` works with either.
+Nav order everywhere: Site check · Map explorer · Case study · What is LMP?. At <= 440 px "Map explorer" collapses to "Map" (`<span class="nl-x">&nbsp;explorer</span>`; nbsp because nav links are flex containers and would drop a plain leading space). Markup: `<nav class="topnav"><div class="wrap"><a class="brand">…</a><a class="nl" aria-current="page">…</a>…</div></nav>`. The v1 markup (`<span class="brand">` + plain `<a>`) is still styled via a compat rule, so `lmp.html` works with either.
 
 ## References (what we borrowed)
 1. **Electricity Maps** app (https://app.electricitymaps.com/map): floating search over a full-bleed map, plain-language layer names with one-line descriptions, quiet chrome. Borrowed: big search field as the primary control, sentence-style labels ("Electricity price: day-ahead wholesale prices") for our metrics.
@@ -54,7 +54,7 @@ Scale (px): 12 · 13 · 14 · 16 (body) · 18 · 22 · 28 · 36 · 54 (hero desk
 - **Result card**: node + plant + distance (km and mi), verdict chip, big solar-weighted basis, the dollar sentence with an editable MW field, hub segmented control (zone default marked), percentile strip (all eligible nodes as ticks, this node highlighted), stat tiles (negative-price share, capture price node vs hub, coverage/history), honest-approximation note.
 - **Revenue stack (per MW)**, inside the result card: Hub price (solar-weighted hub capture) → ± Basis effect → Curtailment effect → = Realized, each in $/MWh and $/MW-yr with a mini waterfall bar. $/MW-yr = $/MWh × (window `generation_mwh` / `profile_ac_mw`); basis $/MW-yr = `basis_impact_usd` / `profile_ac_mw`. The curtailment row reads `metrics[hub].window.curtailment_share` and `realized_price_usd_mwh` when present (assumed: realized price is per *delivered* MWh, delivered = potential × (1 − curtailment_share); confirm with modeller); otherwise it renders a hatched "coming soon" slot and the total is labelled "Node price, before curtailment". The footnote states MWh per MW and capacity factor of the hypothetical profile.
 - **Technology toggle**: segmented `Solar | Wind (soon)`; Wind is `aria-disabled` and explains it needs a wind profile.
-- **Verdict chip**: ▲ "Historically favorable vs HUB" (above tint, text #8a3507) · ▼ "Historically unfavorable" (below tint, text #174a85) · ● "Neutral" (|basis| < $1.00/MWh). The ±$1/MWh band is a design assumption, labelled as such in the caveats.
+- **Verdict chip** (neutral wording, PM-10, v=20261128d): ▲ "Above HUB historically" (above tint, text #8a3507) · ▼ "Below HUB historically" (below tint, text #174a85) · ● "Near HUB historically" (|basis| <= $1.00/MWh). Next to the chip: "Band: ±$1.00/MWh [Assumed]". Under the result card a quiet `.disclaim` block: straight-line nearest node may not be the electrically correct node; results describe the node's historical prices, not the named plant's performance, and are not a recommendation.
 - **Charts** (inline SVG, no library): monthly diverging bars (partial months dashed + faded, withheld months hatched with "n/a"); hour-of-day bars (Central time) with the hypothetical solar profile as a sun-colored silhouette behind; hover/focus tooltips; every chart carries its unit and the quiet caveat line.
 - **Nearby alternatives**: up to 5 nearest located nodes with data for the same hub; distance from the pin, basis, and $ difference for the chosen MW; each row re-centers the check on that node.
 - **Disclosure** (`<details>`): "What is basis?" with the PLAN.md hand example (10 / 30 MWh, +$5 / −$7 → −$1 simple, −$4 weighted, −$160 impact) and "Method & caveats" with Sourced / Calculated / Assumed tags.
@@ -73,3 +73,24 @@ Scale (px): 12 · 13 · 14 · 16 (body) · 18 · 22 · 28 · 36 · 54 (hero desk
 - Every number comes from `map_data.js` / `node_locations.js`. The browser only does display arithmetic: MW scaling (impact per MW = window `basis_impact_usd` / `meta.profile_ac_mw`), differences between two nodes, ranks, and haversine distances. These are labelled Calculated.
 - Default hub = `meta.hub_for_zone[zone]`; if that field is absent the UI falls back to the hub with the zone's name (LZ_WEST → HB_WEST, ...), flagged in code.
 - Unmapped nodes (no cited coordinates) are never used for pin snapping; they stay in the Map explorer table.
+
+## Case study page (v=20261128d)
+- **Lead**: serif H1 written by `app.js` from `data.js` only (gap = GRYH − BUZI solar-weighted basis; $ = basis-impact difference; $/MW-yr = $ / `profile_ac_mw`). Static fallback H1 has no numbers. Deck sentence + a number-line figure (hub at 0, both nodes as dots, bracket with the gap).
+- **Findings**: three columns (one on <= 900 px), ink top rule, serif big number, bold one-line claim, 2-sentence support, "See the chart" link to its evidence panel. Not numbered: they are parallel, not a sequence.
+- **Evidence panels**: small grey label says what the chart is (metric, unit, direction); the H2 is the one-line takeaway computed from data (e.g. "BUZI's worst month was Dec 2025 at −$13.27/MWh"). Each new chart has a "Show the numbers" `<details>` table as the accessible alternative.
+- **Winter** = Nov, Dec, Jan (story grouping, labelled Assumed). Winter bars ink, other months #8a929e (3.2:1 on white, non-text).
+- **So-what**: sun-tint panel, serif H2, 4 developer implications computed from the same numbers, a quiet closing caveat, CTAs to Site check and Map.
+- Signs use U+2212 + word joiner (U+2060) so "−$3.72" never wraps between sign and number.
+
+## Guidelines pass (v=20261128d)
+`html{scroll-padding-top:76px}` (sticky nav never covers anchors/focus), `text-wrap:balance` on headings, `touch-action:manipulation`, 44 px targets for segmented buttons, MW stepper, table sort/row buttons, details summaries, Leaflet zoom on coarse pointers and LMP controls; disabled/"soon" text raised to #5f6773; hero photo credit on a dark pill; icon-only mobile search button has `aria-label`; result-card node name is an H2 (was a `<p>` above an H3); Map compare heading H4 -> H3; SVG bar focus uses a stroke instead of `outline:none`.
+
+## Inner-page hero + insight-first Case study (v=20261128e)
+- **Photo credit**: no overlay text on the Site check hero. Every page footer carries one line: "Photo credit: Big Star Solar Project ... Nv8200p, CC BY 4.0 (Site check hero). All image credits" -> `assets/CREDITS.md`.
+- **`.phero` page hero** (Map explorer, Case study, What is LMP?): same night palette as the Site check photo hero so the product reads as one; faint 48 px engineering-grid texture; a sun-tinted glow top-right; sentence-case kicker pill (sun dot), serif H1, one-line lead, meta line, optional stats row, quiet note with a sun rule. The right side is a texture drawn by `web/pagehero.js` from each page's own subject, masked to fade behind the text:
+  - Map: Texas county mesh (Census) + every located solar node colored by solar-weighted basis vs its zone hub (hidden <= 600 px, the real map follows).
+  - Case study: "gap fingerprint", one rounded square per month x hour, brightness = GRYH minus BUZI price gap, with a caption saying so.
+  - LMP: fictional schematic one-line with one full (orange) export line and $12 / $45 prices, the idea the page teaches.
+- **`.lift`**: the first body module (Map control bar, Case study headline figure, LMP scenario picker) overlaps the hero's bottom edge by 56 px (40 px on phones), like the Site check workspace.
+- **Case study structure**: hook question H1 ("Same sun. Same Texas. Different price?") + data-computed answer line; headline figure (4 stats + number line); then four insight sections, each = ink rule, big serif number, one-line claim (H2), 1-2 sentence explanation, then its chart: 13 of 13 months -> monthly basis; 37% on 16% of MWh -> monthly gap $; 3.1x after sunset -> hour-of-day gap (+ heatmap detail); -$10.0K vs +$4.5K per MW-yr -> basis per MW-yr bars. Then takeaways, numbers table, method.
+- Map control labels are sentence case (no tracked all-caps).

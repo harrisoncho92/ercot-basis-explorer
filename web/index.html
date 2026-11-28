@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1620">
 <title>Site check | ERCOT Basis Explorer</title>
-<meta name="description" content="Drop a pin anywhere in Texas and see whether the nearest ERCOT solar node historically paid more or less than its hub, in $/MWh and $ per year for your plant size.">
+<meta name="description" content="Drop a pin anywhere in Texas and see whether the nearest existing ERCOT solar plant node historically priced above or below its hub, in $/MWh and $ per year for your plant size.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261128c">
-<link rel="stylesheet" href="styles.css?v=20261128c">
+<link rel="stylesheet" href="styles.css?v=20261128e">
 </head>
 <body>
 <a class="skip" href="#search-input">Skip to site search</a>
 <nav class="topnav" aria-label="Pages"><div class="wrap">
   <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
   <a class="nl" href="index.html" aria-current="page">Site check</a>
-  <a class="nl" href="map.html">Map explorer</a>
-  <a class="nl" href="insights.html">Insights</a>
+  <a class="nl" href="map.html">Map<span class="nl-x">&nbsp;explorer</span></a>
+  <a class="nl" href="insights.html">Case study</a>
   <a class="nl" href="lmp.html">What is LMP?</a>
 </div></nav>
 
@@ -22,13 +23,13 @@
   <div class="wrap">
     <p class="kicker"><span class="dot" aria-hidden="true"></span><span id="kicker-text">ERCOT solar site check</span></p>
     <h1>Drop a pin. See if the grid pays you <em>more or less</em> than the hub.</h1>
-    <p class="lede">Pick a spot where you would build solar in Texas. We match it to the nearest ERCOT solar node and show what that node historically earned versus its hub, for your plant size.</p>
+    <p class="lede">Pick a spot where you would build solar in Texas. We match it to the nearest existing ERCOT solar plant node and show how that node's prices compared with its hub in the past, for your plant size.</p>
     <div class="search" role="search">
       <label for="search-input" class="sr">Search a Texas county, city, solar plant or node, or paste latitude, longitude</label>
       <div class="searchbox">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" spellcheck="false" placeholder="County, city, plant, or 31.42, -103.49">
-        <button class="btn primary" type="button" id="search-go"><span class="bt">Check site</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn primary" type="button" id="search-go" aria-label="Check site"><span class="bt">Check site</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <ul id="search-list" class="listbox" role="listbox" aria-label="Search suggestions" hidden></ul>
     </div>
@@ -41,7 +42,6 @@
     </div>
     <div class="hero-stats" id="hero-stats" aria-live="off"></div>
   </div>
-  <p class="credit">Photo: Big Star Solar, Bastrop County, TX &middot; <a href="https://commons.wikimedia.org/wiki/File:Big_Star_Solar_Project_Bastrop_County_Texas_2025.jpg">Nv8200p</a>, CC BY 4.0</p>
 </header>
 
 <main id="main" class="wrap wide">
@@ -116,7 +116,8 @@
           <li><strong>Hypothetical solar profile.</strong> Every node uses the same clear-sky profile (<span id="m-profile">clear-sky-v1</span>), which ignores clouds, outages and degradation and so overstates real output. Using one profile isolates price effects between locations.</li>
           <li><strong>Plant location is a proxy for the node.</strong> Dots are EIA-860M plant coordinates matched to ERCOT nodes by county, MW and name evidence; a few are county centroids (flagged). Your real basis depends on the substation where you interconnect (your POI), not straight-line distance to an existing plant.</li>
           <li><strong>Basis is a price effect, not a curtailment estimate.</strong> The negative-price share (share of solar MWh produced while the node price was below zero) is only a proxy for curtailment risk. Curtailment estimates are coming in a later data build.</li>
-          <li><strong>Verdict rule.</strong> "Favorable" / "unfavorable" means solar-weighted basis above +$1.00 or below &minus;$1.00 per MWh; in between is "neutral". <span class="tag tag-assume">Assumed</span> threshold chosen for readability.</li>
+          <li><strong>Verdict rule.</strong> &ldquo;Above&rdquo; / &ldquo;below&rdquo; its hub historically means solar-weighted basis above +$1.00 or below &minus;$1.00 per MWh; within &plusmn;$1.00 is &ldquo;near&rdquo;. <span class="tag tag-assume">Assumed</span> The &plusmn;$1.00/MWh band is a readability threshold chosen by the project, not a statistical test, and it ignores curtailment.</li>
+          <li><strong>Not a recommendation.</strong> Results describe a node&rsquo;s historical prices, not the named plant&rsquo;s performance. The straight-line nearest node may not be the electrically correct node for your site.</li>
           <li><strong>Dollar figures.</strong> $ = window basis impact for the 100 MW reference profile &divide; 100 &times; your MW (linear scaling). Revenue per MW-year uses the profile's MWh per MW over the window. Not a PPA valuation: real contracts depend on settlement point, negative-price clauses and paid-for generation.</li>
           <li><span class="tag tag-src">Sourced</span> 15-minute RT settlement point prices: ERCOT NP6-905-CD. Node zone, kV and substation: ERCOT NP4-160-SG. Plant coordinates: EIA-860M. County outlines: U.S. Census Bureau 2023.
           <span class="tag tag-calc">Calculated</span> Basis, capture prices, impacts, coverage: the project's Python metrics module (<code>map_data.js</code>). The page only scales by MW, ranks, subtracts two nodes and measures distances.
@@ -135,6 +136,6 @@
 <script src="geo/tx_counties.js?v=20261128c"></script>
 <script src="geo/node_locations.js?v=20261128c"></script>
 <script src="map_data.js?v=20261128c"></script>
-<script src="sitecheck.js?v=20261128c"></script>
+<script src="sitecheck.js?v=20261128e"></script>
 </body>
 </html>

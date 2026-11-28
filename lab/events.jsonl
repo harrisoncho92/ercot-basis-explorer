@@ -91,3 +91,38 @@
 {"agent": "pm", "status": "done", "kind": "status", "msg": "PRODUCT_BACKLOG.md + roadmap + STATUS PM view done", "ts": "2026-11-28T19:05:08+00:00"}
 {"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 201/295 days", "ts": "2026-11-28T19:06:24+00:00"}
 {"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 226/295 days", "ts": "2026-11-28T19:09:12+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 251/295 days", "ts": "2026-11-28T19:11:48+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 276/295 days", "ts": "2026-11-28T19:14:34+00:00"}
+{"agent": "pm", "status": "working", "kind": "status", "msg": "Drafting LinkedIn series plan", "ts": "2026-11-28T19:19:35+00:00"}
+{"agent": "youtuber", "status": "working", "kind": "status", "msg": "v2 short: reading brief + v1", "ts": "2026-11-28T19:19:36+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Starting: Case study rework + Site check copy fixes + a11y audit", "ts": "2026-11-28T19:19:39+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 296/306 days (10 not in archive)", "ts": "2026-11-28T19:21:12+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "handoff", "msg": "curtailment by node ready", "to": "modeller", "ts": "2026-11-28T19:21:12+00:00"}
+{"agent": "data-scientist", "status": "done", "kind": "status", "msg": "SCED curtailment done", "ts": "2026-11-28T19:21:13+00:00"}
+{"agent": "qa", "status": "working", "kind": "status", "msg": "starting curtailment QA", "ts": "2026-11-28T19:22:12+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "starting revenue stack build (metrics+mapdata)", "ts": "2026-11-28T19:23:21+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Read docs+data; lead verified: GRYH-BUZI gap 5.41/MWh, 1.45M/100MW, winter + night concentrated", "ts": "2026-11-28T19:23:28+00:00"}
+{"agent": "youtuber", "status": "working", "kind": "status", "msg": "v2 Inside-Out HQ short: building scenes.html", "ts": "2026-11-28T19:24:24+00:00"}
+{"agent": "pm", "status": "done", "kind": "status", "msg": "LinkedIn series plan + Post 1/2 drafts; H11/H12 cards", "ts": "2026-11-28T19:24:42+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "formulas set: actual-profile stack (hub on potential + basis + curtailment + other shortfall = realized); coding", "ts": "2026-11-28T19:28:34+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "prices 40/281", "ts": "2026-11-28T19:31:18+00:00"}
+{"agent": "qa", "status": "done", "kind": "status", "msg": "curtailment QA: checks 1-5 PASS, report in docs/QA_CURTAILMENT.md", "ts": "2026-11-28T19:31:41+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "stack code + 16 new tests pass; waiting for node_hourly + all-RN prices", "ts": "2026-11-28T19:32:38+00:00"}
+{"agent": "youtuber", "status": "done", "kind": "status", "msg": "Short 02 'Lab HQ' ready: 53s scenes.html + KO/EN srt + contact sheet (not posted)", "ts": "2026-11-28T19:34:09+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "prices 120/281", "ts": "2026-11-28T19:34:48+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "dry run OK on 6 nodes (stack sums, ~1.3 s/node); contract v0.2 written; waiting for data", "ts": "2026-11-28T19:36:59+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Case study built (lead+3 findings+4 evidence charts+so-what); Site check neutral verdict + disclaimer; a11y pass; verifying 1440/390", "ts": "2026-11-28T19:38:17+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "34 tests pass (incl. mini end-to-end build); waiting for all-RN prices", "ts": "2026-11-28T19:38:17+00:00"}
+{"agent": "designer", "status": "working", "kind": "handoff", "msg": "Case study + copy fixes ready", "to": "qa", "ts": "2026-11-28T19:38:54+00:00"}
+{"agent": "designer", "status": "done", "kind": "status", "msg": "Case study + Site check copy fixes + a11y pass done; verified 1440/390", "ts": "2026-11-28T19:38:54+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Starting: page-hero redesign for Map / Case study / LMP + credit move", "ts": "2026-11-28T19:39:58+00:00"}
+{"agent": "youtuber", "status": "working", "kind": "status", "msg": "v3 3D short: reading brief + skills", "ts": "2026-11-28T19:40:20+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Scope update: hook-question Case study w/ insight cards, night-grid page heroes (Map/Case/LMP), credit to footers, v=20261128e", "ts": "2026-11-28T19:41:11+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "prices 200/281", "ts": "2026-11-28T19:43:29+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "handoff", "msg": "all solar+wind prices ready", "to": "modeller", "ts": "2026-11-28T19:46:40+00:00"}
+{"agent": "data-scientist", "status": "done", "kind": "status", "msg": "prices 281/281", "ts": "2026-11-28T19:46:41+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "full build started: 369 RNs x 5 hubs + revenue packs", "ts": "2026-11-28T19:47:18+00:00"}
+{"agent": "youtuber", "status": "working", "kind": "status", "msg": "v3 design locked: bright 3D HQ, Shorts captions, CCTV insert at 26.6s", "ts": "2026-11-28T19:48:26+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Page heroes + insight-first Case study built; verifying 1440/390", "ts": "2026-11-28T19:48:44+00:00"}
+{"agent": "designer", "status": "working", "kind": "handoff", "msg": "Case study (hook + 4 insight cards) + inner page heroes + footer credits ready (v=20261128e)", "to": "qa", "ts": "2026-11-28T19:49:18+00:00"}
+{"agent": "designer", "status": "done", "kind": "status", "msg": "Page heroes, insight-first Case study, credit moved to footers; verified 1440/390", "ts": "2026-11-28T19:49:18+00:00"}

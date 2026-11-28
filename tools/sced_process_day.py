@@ -41,11 +41,11 @@ def fnum(x):
     try: return float(x)
     except: return None
 
-def main(zpath, outdir):
+def main(zpath, outdir, member=None, sub='daily'):
     z = zipfile.ZipFile(zpath)
-    name = [n for n in z.namelist() if 'Gen_Resource_Data' in n][0]
+    name = member or [n for n in z.namelist() if 'Gen_Resource_Data' in n][0]
     f = io.TextIOWrapper(z.open(name), encoding='utf-8', newline='')
-    header = f.readline().rstrip('\r\n').split(',')
+    header = [h.strip() for h in f.readline().rstrip('\r\n').split(',')]
     ix = {h: i for i, h in enumerate(header)}
     need = ['SCED Time Stamp', 'Repeated Hour Flag', 'Resource Name', 'Resource Type', 'HSL', 'Base Point',
             'Telemetered Net Output', 'Telemetered Resource Status']
@@ -93,11 +93,11 @@ def main(zpath, outdir):
                 a[6] += (hsl - bp) * h
         if tel is not None:
             a[3] += tel; a[10] += 1; a[5] += max(tel, 0.0) * h
-    os.makedirs(os.path.join(outdir, 'daily'), exist_ok=True)
+    os.makedirs(os.path.join(outdir, sub), exist_ok=True)
     days = {}
     for k in agg: days[k[3].date()] = days.get(k[3].date(), 0) + 1
     main_day = max(days, key=days.get)
-    out = os.path.join(outdir, 'daily', 'irr_hourly_%s.csv.gz' % main_day.strftime('%Y%m%d'))
+    out = os.path.join(outdir, sub, 'irr_hourly_%s.csv.gz' % main_day.strftime('%Y%m%d'))
     with gzip.open(out, 'wt', newline='') as g:
         w = csv.writer(g)
         w.writerow(['resource', 'type', 'hour_utc', 'hour_central', 'n_intervals', 'interval_hours', 'hsl_mean_mw',
@@ -115,4 +115,4 @@ def main(zpath, outdir):
     print(json.dumps(res))
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv)>3 else None, sys.argv[4] if len(sys.argv)>4 else 'daily')

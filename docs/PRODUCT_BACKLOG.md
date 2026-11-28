@@ -172,6 +172,31 @@ Guardrails (must not get worse): data freshness (days since last good snapshot; 
 - **Recommendation:** tie every post to a QA-closed milestone (see roadmap): Post 1 at M1 (basis + curtailment, real profiles), Post 2 at M2 (PF engine: "what $3/MWh of basis does to a loan"), Post 3 at M3 (Virtual Plant hook). Shorts follow the same cadence, plus the lab-monitor Short anytime (no market numbers in it).
 - **Acceptance:** each post: one chart, numbers labeled S/C/A with window, link with UTM tags (PM-8), approved text by Harrison before posting (hard rule 7).
 - **Priority:** P1 · **Owner:** youtuber (drafts), pm (timing), Harrison (publish) · **Depends on:** M1-M3.
+- **Update 2026-11-28:** superseded for LinkedIn by H11 (full series plan in docs/LINKEDIN_SERIES.md). Shorts cadence stays here.
+
+### H11. LinkedIn series "Shadow Prices" (DMD LP -> LMP -> basis tool -> PF engine -> simulated plant)
+- **Status:** Ready (plan + Post 1/2 drafts in docs/LINKEDIN_SERIES.md). Nothing posted.
+- **Problem / user / value:** Harrison's flow of thought (DMD LP -> nodal prices are LP shadow prices -> basis used to be a number in a paid study -> built the tool with an AI lab -> per-site pro forma -> run a plant) is one story; told as a gated series it reaches developers (credibility, feedback), PF/infra investors and IB/PF/LevFin recruiters for Summer 2027 (proof of skill), and MBA peers (distribution). Each post is a small, checkable proof tied to a shipped milestone.
+- **What's missing / risky (PM-added):**
+  1. Posting before the shown feature is live and QA-closed invites "your numbers are wrong" from exactly the target audience. Gate every post on its milestone.
+  2. Overclaiming vs Barrio Energy / Grid Status / Modo: never "first/only/forecast/bankable/used by"; don't name competitors in post bodies; keep a generous prepared reply.
+  3. Stage accuracy and confidentiality: "past solar development work" and "paid consultant studies" stay generic (no employer, project, consultant, fee); nothing that conflicts with the latest resume.
+  4. **"Virtual power plant" is an industry term for aggregated distributed resources (VPP)**; using it for a simulated single plant will confuse developers and bankers. Use "simulated plant" in copy; disclose in line 1 and in the image.
+  5. Without analytics + UTM links (PM-7, PM-8) the series produces likes, not learning.
+  6. Recruiting timing [A]: PF engine post (Post 4) is the one recruiters most need; pull it forward if deadlines are earlier than early Jan.
+- **Options:** a) one launch post with everything; b) gated series of 5-7 posts, one milestone each; c) post only at the end (simulated plant).
+- **Recommendation:** b. Order: Post 1 LMP/DMD (lowest risk, can lead before M1) -> Post 2 product + GRYH vs BUZI (after M1) -> Post 3 AI lab (optional filler) -> Post 4 PF engine (M2) -> Post 5 simulated plant (M3) -> Post 6 decision card (M4) -> Post 7 feedback/gas teaser (optional). Series tag "Shadow Prices" (decide with PM-11 name).
+- **Acceptance:** each post has one visual, one UTM link, one question; every number in text/image has window, units and S/C/A where relevant; Harrison approves final text, image and link; the shown feature is live and QA-closed on posting day; per-post log of qualified conversations in docs/FEEDBACK.md within 7 days.
+- **Priority:** P1 · **Owner:** pm (plan, claim checks), youtuber (visuals/Shorts), Harrison (approve + publish) · **Depends on:** H6 deploy + PM-1 + PM-10 + PM-11 (Post 1); M1 / H1 / H2 / H3 / PM-3 (Post 2); H10a redaction (Post 3); H5 + PM-15 + PM-13 (Post 4); H8 (Post 5); H9 (Post 6).
+
+### H12. Gas plant expansion of the simulated plant / company game
+- **Status:** Idea.
+- **Problem / user / value:** A dispatchable gas plant teaches what solar cannot: spark spread (power price minus fuel cost x heat rate), start/stop decisions, scarcity pricing in an energy-only market, fuel hedging, forced outages in summer peaks. Gas IPPs are classic LevFin credits (term loan B), so it maps directly onto Harrison's LevFin interest. Fun "second asset" for the game.
+- **What's missing / risky (PM-added):** (1) Fuel data: Henry Hub daily spot is public from EIA [A: verify redistribution terms]; West Texas hub gas (Waha) prices are typically licensed from ICE/Platts [A: verify], and Waha is what matters for a West Texas plant. (2) Needs heat-rate curves, start costs, min up/down times, ancillary services (co-optimized under RTC+B since 2025-12-05 [S]); a credible dispatch model is a real build, not a skin. (3) Emissions/permits and gas-plant economics are outside the current team's verified sources. (4) Scope: competes with the solar plant and PF engine, which are not built yet (WIP limit, PM-16).
+- **Options:** a) full gas plant in the 3D game; b) a 2D "peaker spark-spread calculator" at a hub on the PF engine (hourly real prices x Henry Hub + labeled basis adder [A]), no 3D; c) skip.
+- **Recommendation:** P3. Do nothing until H5, H8 and H9 ship and analytics show repeat visits to the simulated plant. Then build b first (small, reuses PF engine, LevFin-relevant); a only if b gets real engagement. Can be teased in Post 7.
+- **Acceptance (for option b):** fuel price source and terms cited; heat rate and costs labeled [A] with sources; dispatch rule hand-checked on 24 hours; "SIMULATED" labels; QA recompute of one month's gross margin.
+- **Priority:** P3 · **Owner:** pm (scope), modeller, data-scientist (fuel data terms) · **Depends on:** H5, H8, H9, PM-7 (evidence of repeat visits), PM-1 (data terms).
 
 ---
 
@@ -199,7 +224,7 @@ Guardrails (must not get worse): data freshness (days since last good snapshot; 
   4. Basis: spot-check against Grid Status free views for 2 nodes.
 - **Recommendation:** publish a short "How we checked" page with the results, including where we are off. That page is itself a credibility and recruiting asset.
 - **Acceptance:** at least steps 1-3 done for 10 plants; differences reported with numbers; caveats updated.
-- **Priority:** P0 for step 1-2 before Post 1, P1 for the rest · **Owner:** qa (independent), data-scientist · **Depends on:** H3.
+- **Priority:** P0 for step 1-2 before LinkedIn Post 2 (first real-data post, see H11), P1 for the rest · **Owner:** qa (independent), data-scientist · **Depends on:** H3.
 
 ### PM-4. Electrical reality: substations, kV, and "can I actually connect here?" (PM-added)
 - **Problem:** Developers site at substations and lines with capacity, not at the nearest plant. Site check currently answers "what did the nearest existing plant's node do".
@@ -295,7 +320,7 @@ Dates are targets [A], set from today (Sat 2026-11-28). Each milestone closes on
 2. **Finish curtailment + realized price (H3):** complete SCED extraction (151/295 days at 19:00 UTC), resource -> RN mapping from NP4-160-SG, common-window revenue stack with real profiles, CURTAILMENT_METHOD.md, QA recompute.
 3. **P0 hygiene:** refresh live with freshness badge (H1, PM-2), sources/terms page + disclaimers + neutral wording (PM-1, PM-10), validation steps 1-2 (PM-3).
 4. **First regional insight view** (H3 option c): season x hour archetypes with generated sentences.
-- **Content at M1:** Short 01 (already packaged) can go anytime after deploy; **LinkedIn Post 1** = basis + curtailment on real profiles ("same sun, different grid"), only after M1 QA PASS and Harrison's approval of text. Decide the name (PM-11) before this post.
+- **Content (timing changed 2026-11-28, see H11 / docs/LINKEDIN_SERIES.md):** **LinkedIn Post 1 = DMD LP -> LMP** ("What is LMP?" tab), target **Tue Dec 8**, as soon as the LMP tab is deployed + disclaimers/sources page live + name decided (PM-11); no real-plant numbers, so it can lead before M1. **Post 2 = "same sun, different grid"** (product + GRYH vs BUZI, curtailment if ready), target **Tue Dec 15**, only after M1 QA PASS and a week of green refreshes. Short 01 the same week as Post 2. Optional Post 3 (AI lab, monitor recording after redaction check) Thu Dec 17 or Tue Jan 5.
 
 ### NEXT: ~Dec 7 2026 - mid Jan 2027 -> Milestones M2 "Lender view" and M2.5 "Plant Day 1"
 1. Analytics + feedback loop (PM-7, PM-8) live before or with Post 1 traffic.
@@ -304,11 +329,11 @@ Dates are targets [A], set from today (Sat 2026-11-28). Each milestone closes on
 4. Electrical context in results (PM-4 a+c), onboarding chips (PM-5), performance budget (PM-6).
 5. Wind toggle (H4) using pooled profiles; DA vs RT basis (PM-14 b).
 6. **Virtual Plant dashboard + event engine** (H8 option a/b): SCADA-style dashboard on PF engine + real prices, seeded events, "SIMULATED" everywhere; small static 3D diorama as the vertical slice.
-- **Content:** **LinkedIn Post 2 at M2** for the PF/LevFin audience ("what $X/MWh of basis does to a project's debt", PF engine screenshot). Short on the LMP tab ("I taught an LP to set electricity prices"). Lab-monitor Short anytime.
+- **Content:** **LinkedIn Post 4 at M2** (was "Post 2") for the PF/LevFin audience ("what $X/MWh of basis does to a project's debt", PF engine screenshot + xlsx), target **Tue Jan 12, 2027** [A]; pull forward if recruiting deadlines are earlier. Short on the LMP tab ("I taught an LP to set electricity prices"). Lab-monitor Short anytime after redaction check.
 
 ### LATER: from ~mid Jan 2027 -> Milestones M3 "I acquired a power plant" and M4 "Run the company"
 1. **Voxel 3D walkable site (H8)**, after the diorama tests well (>= 4/5 "felt like being there" from 5 testers).
-2. **LinkedIn Post 3 "I acquired a power plant (it's virtual, the prices are real)"** only when 3D + dashboard pass UX review on desktop and 390 px.
+2. **LinkedIn Post 5 "I just acquired a 100 MW solar plant in West Texas. (It's simulated. The prices are real.)"** only when 3D + dashboard pass UX review on desktop and 390 px. Avoid "virtual power plant/VPP" wording (industry term for aggregated DERs). Post 6 (first decision card) at M4; Post 7 (feedback roundup + gas teaser, H12) optional.
 3. **Finance-team decision cards (H9):** 5 highest-impact cards first.
 4. Planned-transmission panel (H7), static node pages + OG images (PM-9), storage spread hint (PM-14 a), LMP "real-world echo" (H6 b).
 5. Monetization review (PM-12) only after recruiting season.
@@ -319,6 +344,7 @@ Dates are targets [A], set from today (Sat 2026-11-28). Each milestone closes on
 3. Pick the product name/umbrella before Post 1 (PM-11).
 4. OK to add a cookie-less analytics script (PM-7).
 5. Confirm recruiting timeline assumption (PF engine + case study by early January) (PM-13).
+6. Approve the LinkedIn series plan and series tag "Shadow Prices"; review Post 1/2 drafts (H11, docs/LINKEDIN_SERIES.md). Confirm the "solar development" and "consultant studies" wording matches your own experience.
 
 ---
 
@@ -336,7 +362,9 @@ Dates are targets [A], set from today (Sat 2026-11-28). Each milestone closes on
 | H8 | Virtual Plant | P1 / P2 | Idea (queued) | designer, engineer |
 | H9 | Company-operations game | P2 | Idea | modeller, designer |
 | H10a | GPT backup, lab monitor | P3 | Done | engineer |
-| H10b | Shorts + LinkedIn timing | P1 | Packaged, not posted | youtuber, pm |
+| H10b | Shorts + LinkedIn timing | P1 | Packaged, not posted (LinkedIn -> H11) | youtuber, pm |
+| H11 | LinkedIn series "Shadow Prices" | P1 | Ready (plan + 2 drafts, not posted) | pm, youtuber, Harrison |
+| H12 | Gas plant expansion of simulated plant | P3 | Idea | pm, modeller |
 | PM-1 | Data licensing/terms | P0 | Ready | pm, engineer |
 | PM-2 | Refresh ops within ERCOT limits | P0 | Blocked (secrets) | engineer |
 | PM-3 | Validation vs real outcomes | P0 / P1 | Ready | qa, data-scientist |

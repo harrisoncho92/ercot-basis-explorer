@@ -171,9 +171,12 @@ def cmd_trend(a):
 
 def cmd_mapdata(a):
     from .mapdata import build
-    d = build(a.raw, a.mapping, date.fromisoformat(a.start), date.fromisoformat(a.end), a.out)
+    d = build(a.raw, a.mapping, date.fromisoformat(a.start), date.fromisoformat(a.end), a.out,
+              tech_json=a.tech, sced_dir=a.sced, pack_dir=a.packs, summary_csv=a.summary)
     full = sum(1 for n in d["nodes"].values() if n["metrics"]["HB_WEST"]["window"]["withheld_reason"] is None)
-    print(json.dumps({"nodes": len(d["nodes"]), "full_window_vs_HB_WEST": full, "out": a.out}, indent=1))
+    sced = sum(1 for n in d["nodes"].values() if n.get("sced") and n["sced"]["withheld_reason"] is None)
+    print(json.dumps({"nodes": len(d["nodes"]), "clear_sky_full_window_vs_HB_WEST": full,
+                      "sced_full_window": sced, "files": d["_sizes"]}, indent=1))
 
 
 def cmd_fetch_api(a):
@@ -222,6 +225,10 @@ def main(argv=None):
     md.add_argument("--raw", default="data/raw/api/np6-905-cd"); md.add_argument("--mapping", required=True)
     md.add_argument("--start", required=True); md.add_argument("--end", required=True)
     md.add_argument("--out", default="web/map_data.js"); md.set_defaults(f=cmd_mapdata)
+    md.add_argument("--tech", default=None, help="data/exports/irr_node_tech.json")
+    md.add_argument("--sced", default=None, help="dir with node_hourly_<RN>.csv.gz")
+    md.add_argument("--packs", default=None, help="out dir for revenue_pack/<RN>.json")
+    md.add_argument("--summary", default=None, help="out CSV, one row per node with SCED data")
     fa = sub.add_parser("fetch-api", help="ERCOT Public API -> raw JSON (needs ERCOT_* env vars or .env)")
     fa.add_argument("--points", required=True); fa.add_argument("--start", required=True); fa.add_argument("--end", required=True)
     fa.add_argument("--raw", default="data/raw/api/np6-905-cd"); fa.set_defaults(f=cmd_fetch_api)

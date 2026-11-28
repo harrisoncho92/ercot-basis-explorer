@@ -2,7 +2,7 @@
 
 | Stage (PLAN.md) | Status | Notes |
 |---|---|---|
-| 1. Data validation (5-9 h) | **Done** | 7-day MIS sample + 12-month API pull; QA PASS on 7-day; 12-month QA running |
+| 1. Data validation (5-9 h) | **Done** | 7-day MIS sample + 12-month API pull; QA PASS on 7-day; 12-month QA PASS (35,036 intervals, 0 mismatches) |
 | 2. Ingest / metrics / tests (10-16 h) | **Mostly done** | API client, ingest (dedupe/revisions), metrics, monthly + month x hour heatmap, 16 tests |
 | 3. Comparison UI / trends / map (14-23 h) | **Mostly done** | Insights page + Map explorer (95 solar RNs x 5 hubs, 49 plant points with evidence); designer + QA review of map pending |
 | 4. Ops / launch (6-12 h) | **Mostly done** | public repo + Pages live; daily-refresh workflow waits for ERCOT_PASSWORD secret; LinkedIn post + Short not published |
@@ -40,4 +40,5 @@
 - **Next (Dec 7 - mid Jan):** analytics + feedback loop; PF engine v1 (sculpted debt, hub hedge, xlsx export); recruiting case study by early January; wind toggle, DA vs RT; Virtual Plant dashboard + events + small 3D diorama. LinkedIn Post 2 = "what basis does to a loan".
 - **Later (mid Jan+):** walkable voxel 3D, "I acquired a power plant (virtual)" post, finance-team decision cards, planned-transmission panel, node SEO pages.
 - **Top risks Harrison had not listed:** ERCOT Data Access Portal limits re-downloading the same report to 3x / 12 months (cache raw, incremental refresh); Site check snaps to geographic, not electrical, nearest node and its +/- verdict ignores curtailment; recruiting timing (PF engine + case study likely needed by early Jan).
-- **Decisions needed from Harrison:** OK to push; add ERCOT secrets; pick product name before Post 1; OK cookie-less analytics; confirm recruiting timeline.
+- **Decisions needed from Harrison:** OK to push; add ERCOT secrets; pick product name before Post 1; OK cookie-less analytics; confirm recruiting timeline; approve LinkedIn series plan + Post 1/2 drafts.
+- **LinkedIn series (2026-11-28, docs/LINKEDIN_SERIES.md, card H11):** tag "Shadow Prices". Post 1 DMD LP -> LMP (LMP tab, target Tue Dec 8, gated on LMP deploy + disclaimers + name); Post 2 product + GRYH vs BUZI (after M1, target Tue Dec 15); Post 3 AI lab (optional); Post 4 PF engine (M2, ~Jan 12 [A]); Post 5 simulated plant (M3, "simulated" not "VPP"); Post 6 decision card (M4); Post 7 optional. Nothing posted. Gas plant = H12, P3.

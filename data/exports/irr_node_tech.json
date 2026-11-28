@@ -1,0 +1,5184 @@
+{
+ "7RNCHSLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "7RNCHSLR_UNIT1",
+   "7RNCHSLR_UNIT2",
+   "7RNCHSLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "7RNCHSLR_UNIT1",
+   "7RNCHSLR_UNIT2",
+   "7RNCHSLR_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "MULDOO",
+  "kv": "138"
+ },
+ "ADL_RN": {
+  "tech": "solar",
+  "units": [
+   "ADL_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "ADL_ESR1",
+   "ADL_SOLAR1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "ADL",
+  "kv": "138"
+ },
+ "AGUAYO_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "AGUAYO_UNIT1"
+  ],
+  "units_in_mapping": [
+   "AGUAYO_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RGPSW",
+  "kv": "345"
+ },
+ "AJAXWIND_RN": {
+  "tech": "wind",
+  "units": [
+   "AJAXWIND_UNIT1",
+   "AJAXWIND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "AJAXWIND_UNIT1",
+   "AJAXWIND_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BYRSW",
+  "kv": "345"
+ },
+ "ALGOD_ALL_RN": {
+  "tech": "wind",
+  "units": [
+   "ALGODON_UNIT1",
+   "ALGODON_UNIT2"
+  ],
+  "units_in_mapping": [
+   "ALGODON_UNIT1",
+   "ALGODON_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "KATOEN",
+  "kv": "345"
+ },
+ "AMADEUS_ALL": {
+  "tech": "wind",
+  "units": [
+   "AMADEUS1_UNIT1",
+   "AMADEUS1_UNIT2",
+   "AMADEUS2_UNIT3"
+  ],
+  "units_in_mapping": [
+   "AMADEUS1_UNIT1",
+   "AMADEUS1_UNIT2",
+   "AMADEUS2_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "AMADEUS1",
+  "kv": "345"
+ },
+ "ANACACHO_ANA": {
+  "tech": "wind",
+  "units": [
+   "ANACACHO_ANA"
+  ],
+  "units_in_mapping": [
+   "ANACACHO_ANA"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ODLASW",
+  "kv": "138"
+ },
+ "ANCHOR_ALL": {
+  "tech": "wind",
+  "units": [
+   "ANCHOR_WIND1",
+   "ANCHOR_WIND2",
+   "ANCHOR_WIND3",
+   "ANCHOR_WIND4",
+   "ANCHOR_WIND5"
+  ],
+  "units_in_mapping": [
+   "ANCHOR_ESR1",
+   "ANCHOR_ESR2",
+   "ANCHOR_WIND1",
+   "ANCHOR_WIND2",
+   "ANCHOR_WIND3",
+   "ANCHOR_WIND4",
+   "ANCHOR_WIND5"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "ASPIRE",
+  "kv": "345"
+ },
+ "ANDMDSLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "ANDMDSLR_UNIT1",
+   "ANDMDSLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "ANDMDSLR_ESR1",
+   "ANDMDSLR_ESR2",
+   "ANDMDSLR_UNIT1",
+   "ANDMDSLR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ANDMDSLR",
+  "kv": "345"
+ },
+ "ANG_ALL": {
+  "tech": "solar",
+  "units": [
+   "ANG_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ANG_SLR_ESR1",
+   "ANG_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ANG_SLR",
+  "kv": "345"
+ },
+ "ANSON1_ALL": {
+  "tech": "solar",
+  "units": [
+   "ANSON1_UNIT1",
+   "ANSON1_UNIT2",
+   "ANSON2_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ANSON1_UNIT1",
+   "ANSON1_UNIT2",
+   "ANSON2_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PHNTMHL",
+  "kv": "345"
+ },
+ "APPALOSA_ALL": {
+  "tech": "wind",
+  "units": [
+   "APPALOSA_UNIT1",
+   "APPALOSA_UNIT2"
+  ],
+  "units_in_mapping": [
+   "APPALOSA_UNIT1",
+   "APPALOSA_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PALOUSE",
+  "kv": "138"
+ },
+ "AQLA_WND_RN": {
+  "tech": "wind",
+  "units": [
+   "AQLA_WND_UNIT1",
+   "AQLA_WND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "AQLA_WND_UNIT1",
+   "AQLA_WND_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BULLOCK",
+  "kv": "345"
+ },
+ "AQUI_ALL": {
+  "tech": "wind",
+  "units": [
+   "AQUILLA_U1_23",
+   "AQUILLA_U1_28",
+   "AQUILLA_U2_23",
+   "AQUILLA_U2_28"
+  ],
+  "units_in_mapping": [
+   "AQUILLA_U1_23",
+   "AQUILLA_U1_28",
+   "AQUILLA_U2_23",
+   "AQUILLA_U2_28"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "AQUILLA",
+  "kv": "345"
+ },
+ "ARAGORN_RN": {
+  "tech": "solar",
+  "units": [
+   "ARAGORN_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ARAGORN_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PINNAC",
+  "kv": "138"
+ },
+ "ARMD_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "ARMD_SLR_UNIT1",
+   "ARMD_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "ARMD_SLR_UNIT1",
+   "ARMD_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "REVSW",
+  "kv": "138"
+ },
+ "ASCK_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "ASCK_SLR_SOLAR1",
+   "ASCK_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "ASCK_SLR_SOLAR1",
+   "ASCK_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SAMSW",
+  "kv": "345"
+ },
+ "ASTRA_RN": {
+  "tech": "wind",
+  "units": [
+   "ASTRA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ASTRA_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WINDMILL",
+  "kv": "345"
+ },
+ "AURO_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "AURO_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "AURO_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LTPSW",
+  "kv": "345"
+ },
+ "AVIAT_ALL": {
+  "tech": "wind",
+  "units": [
+   "AVIATOR_UNIT1",
+   "AVIATOR_UNIT2",
+   "DEWOLF_UNIT1"
+  ],
+  "units_in_mapping": [
+   "AVIATOR_UNIT1",
+   "AVIATOR_UNIT2",
+   "DEWOLF_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DIVIDE",
+  "kv": "345"
+ },
+ "AZSP_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "AZSP_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "AZSP_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "ROWSW",
+  "kv": "138"
+ },
+ "AZURE_RN": {
+  "tech": "solar",
+  "units": [
+   "AZURE_SOLAR1",
+   "AZURE_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "AZURE_ESR1",
+   "AZURE_SOLAR1",
+   "AZURE_SOLAR2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CLEARCRO",
+  "kv": "345"
+ },
+ "BAFFIN_ALL": {
+  "tech": "wind",
+  "units": [
+   "BAFFIN_UNIT1",
+   "BAFFIN_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BAFFIN_UNIT1",
+   "BAFFIN_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "MARANA",
+  "kv": "345"
+ },
+ "BAIRDWND_ALL": {
+  "tech": "wind",
+  "units": [
+   "BAIRDWND_UNIT1",
+   "BAIRDWND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BAIRDWND_UNIT1",
+   "BAIRDWND_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BAIRDWND",
+  "kv": "345"
+ },
+ "BAKE_RN_ALL": {
+  "tech": "solar",
+  "units": [
+   "BAKE_SLR_UNIT1",
+   "BAKE_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BAKE_SLR_UNIT1",
+   "BAKE_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "PACSW",
+  "kv": "345"
+ },
+ "BARROW_ALL": {
+  "tech": "wind",
+  "units": [
+   "BARROW_UNIT1",
+   "BARROW_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BARROW_UNIT1",
+   "BARROW_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BARROW",
+  "kv": "138"
+ },
+ "BART_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "BART_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "BART_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BART_SLR",
+  "kv": "138"
+ },
+ "BBREEZE_1_2": {
+  "tech": "wind",
+  "units": [
+   "BBREEZE_UNIT1",
+   "BBREEZE_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BBREEZE_UNIT1",
+   "BBREEZE_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CEBOLLA",
+  "kv": "345"
+ },
+ "BCATWD_WD_1": {
+  "tech": "wind",
+  "units": [
+   "BCATWIND_WIND_1"
+  ],
+  "units_in_mapping": [
+   "BCATWIND_ESR1",
+   "BCATWIND_WIND_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WNDSW",
+  "kv": "138"
+ },
+ "BCK_RN": {
+  "tech": "solar",
+  "units": [
+   "BCK_UNIT1",
+   "BCK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BCK_ESR1",
+   "BCK_ESR2",
+   "BCK_UNIT1",
+   "BCK_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "BCK",
+  "kv": "345"
+ },
+ "BELM_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "BELM_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "BELM_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BLFSW",
+  "kv": "345"
+ },
+ "BIGSAMWD_RN": {
+  "tech": "wind",
+  "units": [
+   "BIGSAMWD_UNIT1",
+   "BIGSAMWD_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BIGSAMWD_UNIT1",
+   "BIGSAMWD_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BIGSAMWD",
+  "kv": "345"
+ },
+ "BIGSTAR_ALL": {
+  "tech": "solar",
+  "units": [
+   "BIG_STAR_UNIT1",
+   "BIG_STAR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BIG_STAR_ESR1",
+   "BIG_STAR_UNIT1",
+   "BIG_STAR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CISTERN",
+  "kv": "345"
+ },
+ "BLACKJAK_RN": {
+  "tech": "wind",
+  "units": [
+   "BLACKJAK_UNIT1",
+   "BLACKJAK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BLACKJAK_UNIT1",
+   "BLACKJAK_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GRISSOM",
+  "kv": "345"
+ },
+ "BLSMT1_5_A_6": {
+  "tech": "wind",
+  "units": [
+   "BLSUMIT3_UNIT_17",
+   "BLSUMIT3_UNIT_25",
+   "BLSUMMIT_BLSMT1_5",
+   "BLSUMMIT_BLSMT1_6",
+   "BLSUMMIT_UNIT2_17",
+   "BLSUMMIT_UNIT2_25"
+  ],
+  "units_in_mapping": [
+   "BLSUMIT3_UNIT_17",
+   "BLSUMIT3_UNIT_25",
+   "BLSUMMIT_BLSMT1_5",
+   "BLSUMMIT_BLSMT1_6",
+   "BLSUMMIT_ESR1",
+   "BLSUMMIT_ESR2",
+   "BLSUMMIT_UNIT2_17",
+   "BLSUMMIT_UNIT2_25"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BLSUMMIT",
+  "kv": "345"
+ },
+ "BLUEJAY_RN": {
+  "tech": "solar",
+  "units": [
+   "BLUEJAY_UNIT1",
+   "BLUEJAY_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BLUEJAY_ESR1",
+   "BLUEJAY_UNIT1",
+   "BLUEJAY_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "IOLA",
+  "kv": "138"
+ },
+ "BLVN_RN": {
+  "tech": "solar",
+  "units": [
+   "BLVN_SLR_SOLAR2",
+   "BLVN_SLR_SOLAR3"
+  ],
+  "units_in_mapping": [
+   "BLVN_SLR_ESR1",
+   "BLVN_SLR_SOLAR2",
+   "BLVN_SLR_SOLAR3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SDMSW",
+  "kv": "345"
+ },
+ "BOARDCRK_ALL": {
+  "tech": "wind",
+  "units": [
+   "BOARDCRK_UNIT1",
+   "BOARDCRK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BOARDCRK_UNIT1",
+   "BOARDCRK_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "OUTSW",
+  "kv": "345"
+ },
+ "BOOTLEG_UN1": {
+  "tech": "solar",
+  "units": [
+   "BOOTLEG_UNIT1"
+  ],
+  "units_in_mapping": [
+   "BOOTLEG_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BAKESW",
+  "kv": "345"
+ },
+ "BORDAS_345": {
+  "tech": "wind",
+  "units": [
+   "BORDAS_JAVEL18",
+   "BORDAS_JAVEL20",
+   "BORDAS2_JAVEL2_A",
+   "BORDAS2_JAVEL2_B",
+   "BORDAS2_JAVEL2_C"
+  ],
+  "units_in_mapping": [
+   "BORDAS_JAVEL18",
+   "BORDAS_JAVEL20",
+   "BORDAS2_JAVEL2_A",
+   "BORDAS2_JAVEL2_B",
+   "BORDAS2_JAVEL2_C"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CENIZO",
+  "kv": "345"
+ },
+ "BRAZ_WND_ALL": {
+  "tech": "wind",
+  "units": [
+   "BRAZ_WND_WND1",
+   "BRAZ_WND_WND2"
+  ],
+  "units_in_mapping": [
+   "BRAZ_WND_WND1",
+   "BRAZ_WND_WND2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SUNSW",
+  "kv": "138"
+ },
+ "BRIGHTSD_U1": {
+  "tech": "solar",
+  "units": [
+   "BRIGHTSD_UNIT1"
+  ],
+  "units_in_mapping": [
+   "BRIGHTSD_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BRIGHTSD",
+  "kv": "138"
+ },
+ "BRISCOE_WIND": {
+  "tech": "wind",
+  "units": [
+   "BRISCOE_WIND"
+  ],
+  "units_in_mapping": [
+   "BRISCOE_WIND"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TULECNYN",
+  "kv": "345"
+ },
+ "BRTSW_BCW1": {
+  "tech": "wind",
+  "units": [
+   "BRTSW_BCW1"
+  ],
+  "units_in_mapping": [
+   "BRTSW_BCW1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BRTSW",
+  "kv": "138"
+ },
+ "BR_ARROW_ALL": {
+  "tech": "solar",
+  "units": [
+   "BR_ARROW_UNIT1",
+   "BR_ARROW_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BR_ARROW_ESR1",
+   "BR_ARROW_ESR2",
+   "BR_ARROW_UNIT1",
+   "BR_ARROW_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CYCSW",
+  "kv": "345"
+ },
+ "BUCKTHRN_RN": {
+  "tech": "wind",
+  "units": [
+   "BUCKTHRN_UNIT1",
+   "BUCKTHRN_UNIT2"
+  ],
+  "units_in_mapping": [
+   "BUCKTHRN_UNIT1",
+   "BUCKTHRN_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "JAYBIRD",
+  "kv": "138"
+ },
+ "BUFF_GAP_ALL": {
+  "tech": "wind",
+  "units": [
+   "BUFF_GAP_UNIT1",
+   "BUFF_GAP_UNIT2_1",
+   "BUFF_GAP_UNIT2_2",
+   "BUFF_GAP_UNIT3"
+  ],
+  "units_in_mapping": [
+   "BUFF_GAP_UNIT1",
+   "BUFF_GAP_UNIT2_1",
+   "BUFF_GAP_UNIT2_2",
+   "BUFF_GAP_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BLUF_CRK",
+  "kv": "138"
+ },
+ "BULLCRK_1_2": {
+  "tech": "wind",
+  "units": [
+   "BULLCRK_WND1",
+   "BULLCRK_WND2"
+  ],
+  "units_in_mapping": [
+   "BULLCRK_WND1",
+   "BULLCRK_WND2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WLVSW",
+  "kv": "138"
+ },
+ "BUZI_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "BUZI_SLR_UNIT1",
+   "BUZI_SLR_UNIT2",
+   "BUZI_SLR_UNIT3",
+   "BUZI_SLR_UNIT4"
+  ],
+  "units_in_mapping": [
+   "BUZI_SLR_UNIT1",
+   "BUZI_SLR_UNIT2",
+   "BUZI_SLR_UNIT3",
+   "BUZI_SLR_UNIT4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WRASW",
+  "kv": "345"
+ },
+ "BYNM_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "BYNM_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "BYNM_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BYNM_SLR",
+  "kv": "69"
+ },
+ "CABEZON_ALL": {
+  "tech": "wind",
+  "units": [
+   "CABEZON_WIND1",
+   "CABEZON_WIND2"
+  ],
+  "units_in_mapping": [
+   "CABEZON_WIND1",
+   "CABEZON_WIND2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CABEZNTP",
+  "kv": "345"
+ },
+ "CALLAHA_WND1": {
+  "tech": "wind",
+  "units": [
+   "CALLAHAN_WND1"
+  ],
+  "units_in_mapping": [
+   "CALLAHAN_WND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CALLAHAN",
+  "kv": "138"
+ },
+ "CAMWIND_RN": {
+  "tech": "wind",
+  "units": [
+   "CAMWIND_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CAMWIND_ESR1",
+   "CAMWIND_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PAREDES",
+  "kv": "138"
+ },
+ "CANYONWD_ALL": {
+  "tech": "wind",
+  "units": [
+   "CANYONWD_UNIT1",
+   "CANYONWD_UNIT2",
+   "CANYONWD_UNIT3",
+   "CANYONWD_UNIT4",
+   "CANYONWD_UNIT5",
+   "CANYONWD_UNIT6"
+  ],
+  "units_in_mapping": [
+   "CANYONWD_UNIT1",
+   "CANYONWD_UNIT2",
+   "CANYONWD_UNIT3",
+   "CANYONWD_UNIT4",
+   "CANYONWD_UNIT5",
+   "CANYONWD_UNIT6"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SCOSW",
+  "kv": "138"
+ },
+ "CAPRIDG4_CR4": {
+  "tech": "both",
+  "units": [
+   "CAPRIDG4_BB2_PV1",
+   "CAPRIDG4_BB2_PV2",
+   "CAPRIDG4_BB_PV",
+   "CAPRIDG4_CR4"
+  ],
+  "units_in_mapping": [
+   "CAPRIDG4_BB2_PV1",
+   "CAPRIDG4_BB2_PV2",
+   "CAPRIDG4_BB_PV",
+   "CAPRIDG4_CR4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DIVIDE",
+  "kv": "345"
+ },
+ "CAPRIDGE_ALL": {
+  "tech": "wind",
+  "units": [
+   "CAPRIDGE_CR1",
+   "CAPRIDGE_CR2",
+   "CAPRIDGE_CR3"
+  ],
+  "units_in_mapping": [
+   "CAPRIDGE_CR1",
+   "CAPRIDGE_CR2",
+   "CAPRIDGE_CR3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DIVIDE",
+  "kv": "345"
+ },
+ "CASL_GAP_UN1": {
+  "tech": "solar",
+  "units": [
+   "CASL_GAP_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CASL_GAP_ESR1",
+   "CASL_GAP_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CASL_GAP",
+  "kv": "138"
+ },
+ "CEDROHI_CHW1": {
+  "tech": "wind",
+  "units": [
+   "CEDROHIL_CHW1",
+   "CEDROHIL_CHW2"
+  ],
+  "units_in_mapping": [
+   "CEDROHIL_CHW1",
+   "CEDROHIL_CHW2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LAQUINTA",
+  "kv": "138"
+ },
+ "CFLATS_UNIT": {
+  "tech": "wind",
+  "units": [
+   "CFLATS_U1"
+  ],
+  "units_in_mapping": [
+   "CFLATS_U1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TREADWEL",
+  "kv": "138"
+ },
+ "CHALUP_ALL": {
+  "tech": "wind",
+  "units": [
+   "CHALUPA_UNIT1",
+   "CHALUPA_UNIT2"
+  ],
+  "units_in_mapping": [
+   "CHALUPA_UNIT1",
+   "CHALUPA_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "KELVIN",
+  "kv": "138"
+ },
+ "CHAL_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "CHAL_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "CHAL_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CRKSW",
+  "kv": "138"
+ },
+ "CHAR_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "CHAR_SLR_UNIT1",
+   "CHAR_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "CHAR_SLR_UNIT1",
+   "CHAR_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "STATIC",
+  "kv": "345"
+ },
+ "CHIL_SLR": {
+  "tech": "solar",
+  "units": [
+   "CHIL_SLR_SOLAR1",
+   "CHIL_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "CHIL_SLR_ESR1",
+   "CHIL_SLR_SOLAR1",
+   "CHIL_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BCESW",
+  "kv": "345"
+ },
+ "CMPD_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "CMPD_SLR_SOLAR1",
+   "CMPD_SLR_SOLAR2",
+   "CMPD_SLR_SOLAR3"
+  ],
+  "units_in_mapping": [
+   "CMPD_SLR_SOLAR1",
+   "CMPD_SLR_SOLAR2",
+   "CMPD_SLR_SOLAR3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FVLSW",
+  "kv": "345"
+ },
+ "CN_BRKS_UNT1": {
+  "tech": "wind",
+  "units": [
+   "CN_BRKS_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "CN_BRKS_UNIT_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DEAFSMIT",
+  "kv": "345"
+ },
+ "CONIGLIO_RN": {
+  "tech": "solar",
+  "units": [
+   "CONIGLIO_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CONIGLIO_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "GOBSW",
+  "kv": "138"
+ },
+ "CORALSLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "CORALSLR_SOLAR1",
+   "CORALSLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "CORALSLR_ESR1",
+   "CORALSLR_ESR2",
+   "CORALSLR_SOLAR1",
+   "CORALSLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RIESW",
+  "kv": "138"
+ },
+ "CORAZON_RN": {
+  "tech": "solar",
+  "units": [
+   "CORAZON_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CORAZON_ESR1",
+   "CORAZON_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CORAZON",
+  "kv": "345"
+ },
+ "COTPLNS_RN": {
+  "tech": "wind",
+  "units": [
+   "COTPLNS_COTTONPL",
+   "COTPLNS_OLDSETLR"
+  ],
+  "units_in_mapping": [
+   "COTPLNS_COTTONPL",
+   "COTPLNS_OLDSETLR"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WHIT_RVR",
+  "kv": "345"
+ },
+ "COTTON_PAP2": {
+  "tech": "wind",
+  "units": [
+   "COTTON_PAP2"
+  ],
+  "units_in_mapping": [
+   "COTTON_PAP2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "COTTON",
+  "kv": "138"
+ },
+ "CRANELL_ALL": {
+  "tech": "wind",
+  "units": [
+   "CRANELL_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CRANELL_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GRISSOM",
+  "kv": "345"
+ },
+ "CRAWFISH_RN": {
+  "tech": "wind",
+  "units": [
+   "CRAWFISH_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CRAWFISH_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CRAWFISH",
+  "kv": "138"
+ },
+ "CRWN_SLR_UN1": {
+  "tech": "solar",
+  "units": [
+   "CRWN_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "CRWN_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "COWSW",
+  "kv": "138"
+ },
+ "CSC_CSECG1_2": {
+  "tech": "wind",
+  "units": [
+   "CSEC_CSECG1",
+   "CSEC_CSECG2"
+  ],
+  "units_in_mapping": [
+   "CSEC_CSECG1",
+   "CSEC_CSECG2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GLDSW",
+  "kv": "138"
+ },
+ "CST1_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "CST1_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "CST1_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CST1_SLR",
+  "kv": "345"
+ },
+ "CST2_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "CST2_SLR_SOLAR1",
+   "CST2_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "CST2_SLR_SOLAR1",
+   "CST2_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CST2_SLR",
+  "kv": "345"
+ },
+ "CTW_RN": {
+  "tech": "solar",
+  "units": [
+   "CTW_SOLAR1",
+   "CTW_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "CTW_ESR1",
+   "CTW_SOLAR1",
+   "CTW_SOLAR2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "CTW",
+  "kv": "138"
+ },
+ "DAG_ALL": {
+  "tech": "solar",
+  "units": [
+   "DAG_UNIT1",
+   "DAG_UNIT2"
+  ],
+  "units_in_mapping": [
+   "DAG_UNIT1",
+   "DAG_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "DAG",
+  "kv": "138"
+ },
+ "DAN_ALL": {
+  "tech": "solar",
+  "units": [
+   "DAN_UNIT1",
+   "DAN_UNIT2",
+   "DAN_UNIT3"
+  ],
+  "units_in_mapping": [
+   "DAN_ESR1",
+   "DAN_ESR2",
+   "DAN_UNIT1",
+   "DAN_UNIT2",
+   "DAN_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "DAN",
+  "kv": "345"
+ },
+ "DERMOTT_ALL": {
+  "tech": "wind",
+  "units": [
+   "COYOTE_W_UNIT1",
+   "COYOTE_W_UNIT2",
+   "COYOTE_W_UNIT3",
+   "DERMOTT_UNIT1",
+   "DERMOTT_UNIT2"
+  ],
+  "units_in_mapping": [
+   "COYOTE_W_UNIT1",
+   "COYOTE_W_UNIT2",
+   "COYOTE_W_UNIT3",
+   "DERMOTT_UNIT1",
+   "DERMOTT_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DMTSW",
+  "kv": "345"
+ },
+ "DILEOS_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "DILEOSLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "DILEOSLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "DILEOSLR",
+  "kv": "69"
+ },
+ "DIVR_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "DIVR_SLR_SOLAR1",
+   "DIVR_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "DIVR_SLR_SOLAR1",
+   "DIVR_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SGRSW",
+  "kv": "345"
+ },
+ "DMA_RN": {
+  "tech": "solar",
+  "units": [
+   "DMA_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "DMA_SOLAR1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "DMA",
+  "kv": "138"
+ },
+ "DORA_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "DORA_SLR_SOLAR1",
+   "DORA_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "DORA_SLR_SOLAR1",
+   "DORA_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "DORA_SLR",
+  "kv": "345"
+ },
+ "DRCK_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "DRCK_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "DRCK_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "DORSW",
+  "kv": "345"
+ },
+ "DRYFRIO_RN": {
+  "tech": "solar",
+  "units": [
+   "SUN_SLR_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "SUN_SLR_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "DRYFRIO",
+  "kv": "138"
+ },
+ "EBELLS_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "EBELLSL2_UNIT1",
+   "EBELLSLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "EBELLSL2_UNIT1",
+   "EBELLSLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "HOGSW",
+  "kv": "345"
+ },
+ "ECLIPSE_UN1": {
+  "tech": "solar",
+  "units": [
+   "ECLIPSE_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ECLIPSE_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ECLIPSE",
+  "kv": "138"
+ },
+ "EIFSLR_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "EIFSLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "EIFSLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "HWKSW",
+  "kv": "138"
+ },
+ "ELB_ELBCREEK": {
+  "tech": "wind",
+  "units": [
+   "ELB_ELBCREEK"
+  ],
+  "units_in_mapping": [
+   "ELB_ELBCREEK"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LNGSW",
+  "kv": "345"
+ },
+ "ELECTRAW_1_2": {
+  "tech": "wind",
+  "units": [
+   "DIGBY_UNIT1",
+   "DIGBY_UNIT2",
+   "LOCKETT_UNIT1"
+  ],
+  "units_in_mapping": [
+   "DIGBY_UNIT1",
+   "DIGBY_UNIT2",
+   "LOCKETT_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "RILEY",
+  "kv": "345"
+ },
+ "ELSAUZ_ALL": {
+  "tech": "wind",
+  "units": [
+   "ELSAUZ_UNIT1",
+   "ELSAUZ_UNIT2"
+  ],
+  "units_in_mapping": [
+   "ELSAUZ_UNIT1",
+   "ELSAUZ_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CEBOLLA",
+  "kv": "345"
+ },
+ "ELS_RN_1": {
+  "tech": "solar",
+  "units": [
+   "ELLISSLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ELLISSLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SOPSW",
+  "kv": "138"
+ },
+ "ELZA_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "ELZA_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "ELZA_SLR_ESR1",
+   "ELZA_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "POESW",
+  "kv": "345"
+ },
+ "EL_RAYO_ALL": {
+  "tech": "wind",
+  "units": [
+   "EL_RAYO_UNIT1",
+   "EL_RAYO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "EL_RAYO_UNIT1",
+   "EL_RAYO_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BONILLA",
+  "kv": "345"
+ },
+ "ERKA_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "ERKA_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ERKA_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "HLYSW",
+  "kv": "345"
+ },
+ "ERSL_RN": {
+  "tech": "solar",
+  "units": [
+   "ELARA_SL_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ELARA_SL_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ELARA_SL",
+  "kv": "138"
+ },
+ "ESTONIAN_ALL": {
+  "tech": "solar",
+  "units": [
+   "ESTONIAN_SOLAR1",
+   "ESTONIAN_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "ESTONIAN_ESR1",
+   "ESTONIAN_SOLAR1",
+   "ESTONIAN_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CRSSW",
+  "kv": "138"
+ },
+ "EUNICE_ALL": {
+  "tech": "solar",
+  "units": [
+   "EUNICE_PV1",
+   "EUNICE_PV2"
+  ],
+  "units_in_mapping": [
+   "EUNICE_ESR1",
+   "EUNICE_PV1",
+   "EUNICE_PV2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GDNSW",
+  "kv": "345"
+ },
+ "EXGNSND_RN": {
+  "tech": "wind",
+  "units": [
+   "EXGNSND_WIND_1"
+  ],
+  "units_in_mapping": [
+   "EXGNSND_WIND_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "RANDADO",
+  "kv": "138"
+ },
+ "EXGNWTL_1": {
+  "tech": "wind",
+  "units": [
+   "EXGNWTL_WIND_1"
+  ],
+  "units_in_mapping": [
+   "EXGNWTL_WIND_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LAQUINTA",
+  "kv": "138"
+ },
+ "E_BLACK_RN": {
+  "tech": "solar",
+  "units": [
+   "E_BLACK_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "E_BLACK_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "KIMBRO",
+  "kv": "138"
+ },
+ "FAGUSSLR_RN": {
+  "tech": "solar",
+  "units": [
+   "FAGUSSLR_UNIT2",
+   "FAGUSSLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "FAGUSSLR_UNIT2",
+   "FAGUSSLR_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FAGUSSLR",
+  "kv": "345"
+ },
+ "FENCESLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "FENCESLR_SOLAR1",
+   "FENCESLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "FENCESLR_ESR1",
+   "FENCESLR_SOLAR1",
+   "FENCESLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LPRSW",
+  "kv": "138"
+ },
+ "FERMI_ALL": {
+  "tech": "wind",
+  "units": [
+   "FERMI_WIND1",
+   "FERMI_WIND2"
+  ],
+  "units_in_mapping": [
+   "FERMI_WIND1",
+   "FERMI_WIND2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "MAXWELL",
+  "kv": "138"
+ },
+ "FILESSLR_PV1": {
+  "tech": "solar",
+  "units": [
+   "FILESSLR_PV1"
+  ],
+  "units_in_mapping": [
+   "FILESSLR_PV1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FTSSW",
+  "kv": "345"
+ },
+ "FIVEWSLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "FIVEWSLR_UNIT1",
+   "FIVEWSLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "FIVEWSLR_ESR1",
+   "FIVEWSLR_UNIT1",
+   "FIVEWSLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FIVEWSLR",
+  "kv": "345"
+ },
+ "FLTCK_SSI": {
+  "tech": "wind",
+  "units": [
+   "FLTCK_SSI"
+  ],
+  "units_in_mapping": [
+   "FLTCK_SSI"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FLTCK",
+  "kv": "138"
+ },
+ "FLUVANNA_1_2": {
+  "tech": "wind",
+  "units": [
+   "FLUVANNA_UNIT1",
+   "FLUVANNA_UNIT2",
+   "GOPHER_UNIT1",
+   "GOPHER_UNIT2"
+  ],
+  "units_in_mapping": [
+   "FLUVANNA_UNIT1",
+   "FLUVANNA_UNIT2",
+   "GOPHER_UNIT1",
+   "GOPHER_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DMTSW",
+  "kv": "138"
+ },
+ "FOARDCTY_ALL": {
+  "tech": "wind",
+  "units": [
+   "FOARDCTY_UNIT1",
+   "FOARDCTY_UNIT2"
+  ],
+  "units_in_mapping": [
+   "FOARDCTY_UNIT1",
+   "FOARDCTY_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FOARDCTY",
+  "kv": "345"
+ },
+ "FOXTROT_ALL": {
+  "tech": "wind",
+  "units": [
+   "FOXTROT_UNIT1",
+   "FOXTROT_UNIT2",
+   "FOXTROT_UNIT3"
+  ],
+  "units_in_mapping": [
+   "FOXTROT_UNIT1",
+   "FOXTROT_UNIT2",
+   "FOXTROT_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "TANGO",
+  "kv": "345"
+ },
+ "FRYE_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "FRYE_SLR_UNIT1",
+   "FRYE_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "FRYE_SLR_UNIT1",
+   "FRYE_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "KRSSW",
+  "kv": "345"
+ },
+ "FTWIND_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "FTWIND_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "FTWIND_UNIT_1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CTLSW",
+  "kv": "345"
+ },
+ "FWLR_SLR_1": {
+  "tech": "solar",
+  "units": [
+   "FWLR_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "FWLR_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CASTMO",
+  "kv": "138"
+ },
+ "GAIA_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GAIA_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "GAIA_SLR_ESR1",
+   "GAIA_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "OLYSW",
+  "kv": "138"
+ },
+ "GALO_RN1": {
+  "tech": "solar",
+  "units": [
+   "GALLOWAY_SOLAR1",
+   "GALLOWAY_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "GALLOWAY_SOLAR1",
+   "GALLOWAY_SOLAR2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "AMOSCR",
+  "kv": "345"
+ },
+ "GOA_GOATWIND": {
+  "tech": "wind",
+  "units": [
+   "GOAT_GOATWIN2",
+   "GOAT_GOATWIND"
+  ],
+  "units_in_mapping": [
+   "GOAT_GOATWIN2",
+   "GOAT_GOATWIND"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GASCCR",
+  "kv": "345"
+ },
+ "GODY_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GODY_SLR_SOLAR1",
+   "GODY_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "GODY_SLR_ESR1",
+   "GODY_SLR_SOLAR1",
+   "GODY_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FLTSW",
+  "kv": "138"
+ },
+ "GOLINDA_UN1": {
+  "tech": "solar",
+  "units": [
+   "GOLINDA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "GOLINDA_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "COWSW",
+  "kv": "138"
+ },
+ "GOODNIT1_ALL": {
+  "tech": "wind",
+  "units": [
+   "GOODNIT1_UNIT1",
+   "GOODNIT1_UNIT2"
+  ],
+  "units_in_mapping": [
+   "GOODNIT1_UNIT1",
+   "GOODNIT1_UNIT2",
+   "GOODNIT2_UNIT4",
+   "GOODNIT2_UNIT5",
+   "GOODNIT2_UNIT6"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MPTSW",
+  "kv": "345"
+ },
+ "GPASTURE_ALL": {
+  "tech": "wind",
+  "units": [
+   "GPASTURE_WIND_I"
+  ],
+  "units_in_mapping": [
+   "GPASTURE_WIND_I"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GPASTURE",
+  "kv": "345"
+ },
+ "GRANDVW1_A_B": {
+  "tech": "wind",
+  "units": [
+   "GRANDVW1_COLA",
+   "GRANDVW1_COLB",
+   "GRANDVW1_GV1A",
+   "GRANDVW1_GV1B"
+  ],
+  "units_in_mapping": [
+   "GRANDVW1_COLA",
+   "GRANDVW1_COLB",
+   "GRANDVW1_GV1A",
+   "GRANDVW1_GV1B"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ALIBATES",
+  "kv": "345"
+ },
+ "GRAN_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GRAN_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "GRAN_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ROKSW",
+  "kv": "138"
+ },
+ "GREASWOD_ALL": {
+  "tech": "solar",
+  "units": [
+   "GREASWOD_UNIT1",
+   "GREASWOD_UNIT2"
+  ],
+  "units_in_mapping": [
+   "GREASWOD_UNIT1",
+   "GREASWOD_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GREASWOD",
+  "kv": "345"
+ },
+ "GRIF_TRL_RN": {
+  "tech": "wind",
+  "units": [
+   "GRIF_TRL_UNIT1",
+   "GRIF_TRL_UNIT2"
+  ],
+  "units_in_mapping": [
+   "GRIF_TRL_UNIT1",
+   "GRIF_TRL_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GRIF_TRL",
+  "kv": "345"
+ },
+ "GRIM_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GRIM_SLR_UNIT1",
+   "GRIM_SLR_UNIT2",
+   "GRIM_SLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "GRIM_SLR_UNIT1",
+   "GRIM_SLR_UNIT2",
+   "GRIM_SLR_UNIT3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "KEITHSW",
+  "kv": "138"
+ },
+ "GRND_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GRND_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "GRND_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GRND_SLR",
+  "kv": "345"
+ },
+ "GRYH_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "GRYH_SLR_SOLAR1",
+   "GRYH_SLR_SOLAR2",
+   "GRYH_SLR_SOLAR3",
+   "GRYH_SLR_SOLAR4",
+   "GRYH_SLR_SOLAR5",
+   "GRYH_SLR_SOLAR6",
+   "GRYH_SLR_SOLAR7",
+   "GRYH_SLR_SOLAR8"
+  ],
+  "units_in_mapping": [
+   "GRYH_SLR_SOLAR1",
+   "GRYH_SLR_SOLAR2",
+   "GRYH_SLR_SOLAR3",
+   "GRYH_SLR_SOLAR4",
+   "GRYH_SLR_SOLAR5",
+   "GRYH_SLR_SOLAR6",
+   "GRYH_SLR_SOLAR7",
+   "GRYH_SLR_SOLAR8"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "METSW",
+  "kv": "345"
+ },
+ "GUNMTN_NODE": {
+  "tech": "wind",
+  "units": [
+   "GUNMTN_G1"
+  ],
+  "units_in_mapping": [
+   "GUNMTN_G1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GUNSW",
+  "kv": "138"
+ },
+ "GWEC_G1": {
+  "tech": "wind",
+  "units": [
+   "GWEC_GWEC_G1"
+  ],
+  "units_in_mapping": [
+   "GWEC_GWEC_G1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "GOLDTH",
+  "kv": "138"
+ },
+ "HALO_RN1": {
+  "tech": "solar",
+  "units": [
+   "HALO_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HALO_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BRGSW",
+  "kv": "345"
+ },
+ "HART_WND_RN": {
+  "tech": "wind",
+  "units": [
+   "HART_WND_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HART_WND_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "KROSW",
+  "kv": "345"
+ },
+ "HELIOS_RN": {
+  "tech": "solar",
+  "units": [
+   "HELIOS_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HELIOS_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "DOWNIES",
+  "kv": "138"
+ },
+ "HHGT_KENDAL": {
+  "tech": "wind",
+  "units": [
+   "HHGT_CALLAHAN",
+   "HHGT_HHOLLOW1",
+   "HHGT_HHOLLOW2",
+   "HHGT_HHOLLOW3",
+   "HHGT_HHOLLOW4"
+  ],
+  "units_in_mapping": [
+   "HHGT_CALLAHAN",
+   "HHGT_HHOLLOW1",
+   "HHGT_HHOLLOW2",
+   "HHGT_HHOLLOW3",
+   "HHGT_HHOLLOW4"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "KENDAL",
+  "kv": "345"
+ },
+ "HHOLLW2_WND1": {
+  "tech": "wind",
+  "units": [
+   "HHOLLOW2_WIND1"
+  ],
+  "units_in_mapping": [
+   "HHOLLOW2_WIND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BLUF_CRK",
+  "kv": "138"
+ },
+ "HHOLLW3_WND1": {
+  "tech": "wind",
+  "units": [
+   "HHOLLOW3_WND_1"
+  ],
+  "units_in_mapping": [
+   "HHOLLOW3_WND_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BLUF_CRK",
+  "kv": "138"
+ },
+ "HHOLLW4_WND1": {
+  "tech": "wind",
+  "units": [
+   "HHOLLOW4_WND1"
+  ],
+  "units_in_mapping": [
+   "HHOLLOW4_WND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "HHOLLOW4",
+  "kv": "138"
+ },
+ "HICK_G1_G2": {
+  "tech": "wind",
+  "units": [
+   "OVEJA_G1",
+   "OVEJA_G2"
+  ],
+  "units_in_mapping": [
+   "HICKMAN_G1",
+   "HICKMAN_G2",
+   "OVEJA_G1",
+   "OVEJA_G2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SCHNDR",
+  "kv": "345"
+ },
+ "HI_LONE_ALL": {
+  "tech": "wind",
+  "units": [
+   "HI_LONE_WGR1A",
+   "HI_LONE_WGR1B",
+   "HI_LONE_WGR1C",
+   "HI_LONE_WGR2",
+   "HI_LONE_WGR2A",
+   "HI_LONE_WGR3",
+   "HI_LONE_WGR4"
+  ],
+  "units_in_mapping": [
+   "HI_LONE_WGR1A",
+   "HI_LONE_WGR1B",
+   "HI_LONE_WGR1C",
+   "HI_LONE_WGR2",
+   "HI_LONE_WGR2A",
+   "HI_LONE_WGR3",
+   "HI_LONE_WGR4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CEDACA",
+  "kv": "345"
+ },
+ "HKSN_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "HKSN_SLR_UNIT1",
+   "HKSN_SLR_UNIT2",
+   "HKSN_SLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "HKSN_SLR_UNIT1",
+   "HKSN_SLR_UNIT2",
+   "HKSN_SLR_UNIT3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "HKSN_SLR",
+  "kv": "345"
+ },
+ "HNY_COMB_RN": {
+  "tech": "solar",
+  "units": [
+   "HNY_COMB_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "HNY_COMB_ESR1",
+   "HNY_COMB_SOLAR1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "HNY_COMB",
+  "kv": "69"
+ },
+ "HOLSTEIN_ALL": {
+  "tech": "solar",
+  "units": [
+   "HOLSTEIN_SOLAR1",
+   "HOLSTEIN_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "HOLSTEIN_SOLAR1",
+   "HOLSTEIN_SOLAR2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CBFSW",
+  "kv": "345"
+ },
+ "HOLZ_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "HOLZ_SLR_PV1"
+  ],
+  "units_in_mapping": [
+   "HOLZ_SLR_PV1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SLNSW",
+  "kv": "138"
+ },
+ "HOL_ALL": {
+  "tech": "solar",
+  "units": [
+   "HOL_UNIT1",
+   "HOL_UNIT2"
+  ],
+  "units_in_mapping": [
+   "HOL_UNIT1",
+   "HOL_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BLU",
+  "kv": "345"
+ },
+ "HONEY_WD_RN": {
+  "tech": "wind",
+  "units": [
+   "HONEY_WD_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HONEY_WD_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "HONEY_WD",
+  "kv": "345"
+ },
+ "HOPKNSLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "HOPKNSLR_UNIT1",
+   "HOPKNSLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "HOPKNSLR_UNIT1",
+   "HOPKNSLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "HOPKNSLR",
+  "kv": "345"
+ },
+ "HORSCR_RN": {
+  "tech": "solar",
+  "units": [
+   "EGROVESL_UNIT1"
+  ],
+  "units_in_mapping": [
+   "EGROVESL_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "HORSCR",
+  "kv": "138"
+ },
+ "HORSECRK_RN": {
+  "tech": "wind",
+  "units": [
+   "HORSECRK_UNIT1",
+   "HORSECRK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "HORSECRK_UNIT1",
+   "HORSECRK_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SMOKYHIL",
+  "kv": "345"
+ },
+ "HOVEY_GEN": {
+  "tech": "solar",
+  "units": [
+   "HOVEY_UNIT1",
+   "HOVEY_UNIT2"
+  ],
+  "units_in_mapping": [
+   "HOVEY_UNIT1",
+   "HOVEY_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SOLSTICE",
+  "kv": "138"
+ },
+ "HRFDWIND_ALL": {
+  "tech": "wind",
+  "units": [
+   "HRFDWIND_JRDWIND1",
+   "HRFDWIND_JRDWIND2",
+   "HRFDWIND_WIND_G",
+   "HRFDWIND_WIND_V"
+  ],
+  "units_in_mapping": [
+   "HRFDWIND_JRDWIND1",
+   "HRFDWIND_JRDWIND2",
+   "HRFDWIND_WIND_G",
+   "HRFDWIND_WIND_V"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WINDMILL",
+  "kv": "345"
+ },
+ "HRMS_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "HRMS_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HRMS_SLR_ESR1",
+   "HRMS_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "YARSW",
+  "kv": "345"
+ },
+ "HRNT_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "HRNT_SLR_UNIT1",
+   "HRNT_SLR_UNIT2",
+   "HRNT_SLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "HRNT_SLR_UNIT1",
+   "HRNT_SLR_UNIT2",
+   "HRNT_SLR_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "OZTSW",
+  "kv": "345"
+ },
+ "HRZN_SLR_UN1": {
+  "tech": "solar",
+  "units": [
+   "HRZN_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HRZN_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "HRZN_SLR",
+  "kv": "138"
+ },
+ "HWF_HWFG1": {
+  "tech": "wind",
+  "units": [
+   "HWF_HWFG1"
+  ],
+  "units_in_mapping": [
+   "HWF_HWFG1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CFRSW",
+  "kv": "345"
+ },
+ "H_HOLLO_WND1": {
+  "tech": "wind",
+  "units": [
+   "H_HOLLOW_WND1"
+  ],
+  "units_in_mapping": [
+   "H_HOLLOW_WND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "H_HOLLOW",
+  "kv": "138"
+ },
+ "IMP_RN1": {
+  "tech": "solar",
+  "units": [
+   "IMPACT_UNIT1"
+  ],
+  "units_in_mapping": [
+   "IMPACT_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "WDDSW",
+  "kv": "345"
+ },
+ "INDNENR_1_RN": {
+  "tech": "wind",
+  "units": [
+   "DSKYWND1_UNIT_1A",
+   "DSKYWND1_UNIT_1B"
+  ],
+  "units_in_mapping": [
+   "DSKYWND1_UNIT_1A",
+   "DSKYWND1_UNIT_1B"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DESEME",
+  "kv": "138"
+ },
+ "INDNENR_2_RN": {
+  "tech": "wind",
+  "units": [
+   "DSKYWND2_UNIT_2A",
+   "DSKYWND2_UNIT_2B"
+  ],
+  "units_in_mapping": [
+   "DSKYWND2_UNIT_2A",
+   "DSKYWND2_UNIT_2B"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TIPPET",
+  "kv": "138"
+ },
+ "INDNNWP_RN": {
+  "tech": "wind",
+  "units": [
+   "INDNNWP_INDNNWP2"
+  ],
+  "units_in_mapping": [
+   "INDNNWP_INDNNWP2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FOURMI",
+  "kv": "138"
+ },
+ "IND_INADALE1": {
+  "tech": "wind",
+  "units": [
+   "INDL_INADALE1",
+   "INDL_INADALE2"
+  ],
+  "units_in_mapping": [
+   "INDL_ESR1",
+   "INDL_INADALE1",
+   "INDL_INADALE2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TKWSW",
+  "kv": "345"
+ },
+ "INRT_W_ALL": {
+  "tech": "wind",
+  "units": [
+   "INRT_W_UNIT1",
+   "INRT_W_UNIT2",
+   "INRT_W_UNIT3"
+  ],
+  "units_in_mapping": [
+   "INRT_W_ESR1",
+   "INRT_W_UNIT1",
+   "INRT_W_UNIT2",
+   "INRT_W_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PENDULO",
+  "kv": "345"
+ },
+ "JADE_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "JADE_SLR_UNIT1",
+   "JADE_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "JADE_SLR_ESR1",
+   "JADE_SLR_ESR2",
+   "JADE_SLR_UNIT1",
+   "JADE_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "JADE_SLR",
+  "kv": "345"
+ },
+ "JAY_RN_1": {
+  "tech": "solar",
+  "units": [
+   "JAY_UNIT1",
+   "JAY_UNIT2"
+  ],
+  "units_in_mapping": [
+   "JAY_UNIT1",
+   "JAY_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "JAY",
+  "kv": "345"
+ },
+ "JKLP_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "JKLP_SLR_PV1",
+   "JKLP_SLR_PV2"
+  ],
+  "units_in_mapping": [
+   "JKLP_SLR_PV1",
+   "JKLP_SLR_PV2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GIBBS",
+  "kv": "138"
+ },
+ "JUNG_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "JUNG_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "JUNG_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "JUNG_SLR",
+  "kv": "69"
+ },
+ "JUNO_ALL": {
+  "tech": "solar",
+  "units": [
+   "JUNO_UNIT1",
+   "JUNO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "JUNO_UNIT1",
+   "JUNO_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "JUNO",
+  "kv": "138"
+ },
+ "KARAKAW1_1": {
+  "tech": "wind",
+  "units": [
+   "KARAKAW1_UNIT1",
+   "KARAKAW1_UNIT2"
+  ],
+  "units_in_mapping": [
+   "KARAKAW1_UNIT1",
+   "KARAKAW1_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GODDARD",
+  "kv": "345"
+ },
+ "KARAKAW2_1": {
+  "tech": "wind",
+  "units": [
+   "KARAKAW2_UNIT3"
+  ],
+  "units_in_mapping": [
+   "KARAKAW2_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GODDARD",
+  "kv": "345"
+ },
+ "KEECHI_U1": {
+  "tech": "wind",
+  "units": [
+   "KEECHI_U1"
+  ],
+  "units_in_mapping": [
+   "KEECHI_U1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "JOPLIN",
+  "kv": "138"
+ },
+ "KELAMSL_U1": {
+  "tech": "solar",
+  "units": [
+   "KELAM_SL_UNIT1"
+  ],
+  "units_in_mapping": [
+   "KELAM_SL_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "KELAM_SL",
+  "kv": "138"
+ },
+ "KEO_KEO_SM1": {
+  "tech": "wind",
+  "units": [
+   "KEO_SHRBINO2"
+  ],
+  "units_in_mapping": [
+   "KEO_SHRBINO2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TNWHTBKR",
+  "kv": "138"
+ },
+ "KINGE_ALL": {
+  "tech": "wind",
+  "units": [
+   "KING_NE_KINGNE",
+   "KING_SE_KINGSE"
+  ],
+  "units_in_mapping": [
+   "KING_NE_KINGNE",
+   "KING_SE_KINGSE"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ROBBSW",
+  "kv": "138"
+ },
+ "KINGW_ALL": {
+  "tech": "wind",
+  "units": [
+   "KING_NW_KINGNW",
+   "KING_SW_KINGSW"
+  ],
+  "units_in_mapping": [
+   "KING_NW_KINGNW",
+   "KING_SW_KINGSW"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "KINGMO",
+  "kv": "138"
+ },
+ "LACASAWD_RN": {
+  "tech": "wind",
+  "units": [
+   "LACASAWD_UNIT1",
+   "LACASAWD_UNIT2",
+   "LACASAWD_UNIT3"
+  ],
+  "units_in_mapping": [
+   "LACASAWD_UNIT1",
+   "LACASAWD_UNIT2",
+   "LACASAWD_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GTNSW",
+  "kv": "138"
+ },
+ "LACY_CRK_ALL": {
+  "tech": "wind",
+  "units": [
+   "LACY_CRK_UNIT1",
+   "LACY_CRK_UNIT2",
+   "LACY_CRK_UNIT3",
+   "LACY_CRK_UNIT4"
+  ],
+  "units_in_mapping": [
+   "LACY_CRK_UNIT1",
+   "LACY_CRK_UNIT2",
+   "LACY_CRK_UNIT3",
+   "LACY_CRK_UNIT4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LACY_CRK",
+  "kv": "345"
+ },
+ "LAMESASLR_G": {
+  "tech": "solar",
+  "units": [
+   "LMESASLR_IVORY",
+   "LMESASLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "LMESASLR_IVORY",
+   "LMESASLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LMESA",
+  "kv": "138"
+ },
+ "LAPETUS_U1": {
+  "tech": "solar",
+  "units": [
+   "LAPETUS_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "LAPETUS_UNIT_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BLBSW",
+  "kv": "138"
+ },
+ "LASSO_GEN": {
+  "tech": "solar",
+  "units": [
+   "LASSO_UNIT1"
+  ],
+  "units_in_mapping": [
+   "LASSO_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BRONCO",
+  "kv": "69"
+ },
+ "LEON_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "LEON_SLR_UNIT1",
+   "LEON_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "LEON_SLR_UNIT1",
+   "LEON_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LEON_SLR",
+  "kv": "138"
+ },
+ "LGDRAW_S_ALL": {
+  "tech": "solar",
+  "units": [
+   "LGDRAW_S_UNIT1_1",
+   "LGDRAW_S_UNIT1_2"
+  ],
+  "units_in_mapping": [
+   "LGDRAW_S_UNIT1_1",
+   "LGDRAW_S_UNIT1_2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LGDRAW_S",
+  "kv": "138"
+ },
+ "LGD_LANGFORD": {
+  "tech": "wind",
+  "units": [
+   "LGD_LANGFORD"
+  ],
+  "units_in_mapping": [
+   "LGD_LANGFORD"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SANTIAGO",
+  "kv": "138"
+ },
+ "LGW_UNIT_ALL": {
+  "tech": "wind",
+  "units": [
+   "LGW_UNIT1",
+   "LGW_UNIT2"
+  ],
+  "units_in_mapping": [
+   "LGW_UNIT1",
+   "LGW_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "MGPSW",
+  "kv": "138"
+ },
+ "LHORN_N_U1_2": {
+  "tech": "wind",
+  "units": [
+   "LHORN_N_UNIT1",
+   "LHORN_N_UNIT2"
+  ],
+  "units_in_mapping": [
+   "LHORN_N_UNIT1",
+   "LHORN_N_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TULECNYN",
+  "kv": "345"
+ },
+ "LILY_RN": {
+  "tech": "solar",
+  "units": [
+   "LILY_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "LILY_ESR1",
+   "LILY_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BOZESSRC",
+  "kv": "138"
+ },
+ "LMAJADAS_ALL": {
+  "tech": "wind",
+  "units": [
+   "LMAJADAS_UNIT1",
+   "LMAJADAS_UNIT2",
+   "LMAJADAS_UNIT3"
+  ],
+  "units_in_mapping": [
+   "LMAJADAS_UNIT1",
+   "LMAJADAS_UNIT2",
+   "LMAJADAS_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LMAJADAS",
+  "kv": "345"
+ },
+ "LMWD_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "LMWD_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "LMWD_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LMWD_SLR",
+  "kv": "138"
+ },
+ "LNCRK_ALL": {
+  "tech": "wind",
+  "units": [
+   "LNCRK_G83",
+   "LNCRK2_G871",
+   "LNCRK2_G872"
+  ],
+  "units_in_mapping": [
+   "LNCRK_G83",
+   "LNCRK2_G871",
+   "LNCRK2_G872"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LNCRK",
+  "kv": "345"
+ },
+ "LONEWOLF_ALL": {
+  "tech": "wind",
+  "units": [
+   "LONEWOLF_G1",
+   "LONEWOLF_G2",
+   "LONEWOLF_G3",
+   "LONEWOLF_G4"
+  ],
+  "units_in_mapping": [
+   "LONEWOLF_G1",
+   "LONEWOLF_G2",
+   "LONEWOLF_G3",
+   "LONEWOLF_G4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CCRSW",
+  "kv": "345"
+ },
+ "LON_RN1": {
+  "tech": "solar",
+  "units": [
+   "LON_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "LON_ESR1",
+   "LON_SOLAR1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "LON",
+  "kv": "138"
+ },
+ "LV1A_LV1B": {
+  "tech": "wind",
+  "units": [
+   "LV1_LV1A",
+   "LV2_LV2"
+  ],
+  "units_in_mapping": [
+   "LV1_LV1A",
+   "LV2_LV2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "RIOHONDO",
+  "kv": "138"
+ },
+ "LV3_RN": {
+  "tech": "wind",
+  "units": [
+   "LV3_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "LV3_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PRONTO",
+  "kv": "345"
+ },
+ "LV4_UNIT_1": {
+  "tech": "wind",
+  "units": [
+   "LV4_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "LV4_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LV4",
+  "kv": "345"
+ },
+ "LV5_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "LV5_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "LV5_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LISTON",
+  "kv": "138"
+ },
+ "MAG_RN": {
+  "tech": "wind",
+  "units": [
+   "MAG_UNIT1",
+   "MAG_UNIT2"
+  ],
+  "units_in_mapping": [
+   "MAG_UNIT1",
+   "MAG_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "BLY",
+  "kv": "345"
+ },
+ "MAND_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MAND_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "MAND_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "GIBSW",
+  "kv": "345"
+ },
+ "MARIAH_ALL": {
+  "tech": "wind",
+  "units": [
+   "MARIAH_NORTE1",
+   "MARIAH_NORTE2"
+  ],
+  "units_in_mapping": [
+   "MARIAH_NORTE1",
+   "MARIAH_NORTE2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WINDMILL",
+  "kv": "345"
+ },
+ "MAVCRK_W_ALL": {
+  "tech": "wind",
+  "units": [
+   "MAVCRK_E_UNIT5",
+   "MAVCRK_E_UNIT6",
+   "MAVCRK_E_UNIT7",
+   "MAVCRK_E_UNIT8",
+   "MAVCRK_E_UNIT9",
+   "MAVCRK_W_UNIT1",
+   "MAVCRK_W_UNIT2",
+   "MAVCRK_W_UNIT3",
+   "MAVCRK_W_UNIT4"
+  ],
+  "units_in_mapping": [
+   "MAVCRK_E_UNIT5",
+   "MAVCRK_E_UNIT6",
+   "MAVCRK_E_UNIT7",
+   "MAVCRK_E_UNIT8",
+   "MAVCRK_E_UNIT9",
+   "MAVCRK_W_UNIT1",
+   "MAVCRK_W_UNIT2",
+   "MAVCRK_W_UNIT3",
+   "MAVCRK_W_UNIT4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "AMOSCR",
+  "kv": "345"
+ },
+ "MCDLD_FCSBW1": {
+  "tech": "wind",
+  "units": [
+   "MCDLD_FCW1",
+   "MCDLD_SB1_2",
+   "MCDLD_SB3_282",
+   "MCDLD_SB4_G87"
+  ],
+  "units_in_mapping": [
+   "MCDLD_FCW1",
+   "MCDLD_SB1_2",
+   "MCDLD_SB3_282",
+   "MCDLD_SB4_G87"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MCDLD",
+  "kv": "138"
+ },
+ "MCLNSLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MCLNSLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "MCLNSLR_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ASHERTON",
+  "kv": "138"
+ },
+ "MERCURY_ALL": {
+  "tech": "solar",
+  "units": [
+   "MERCURY_PV1",
+   "MERCURY_PV2"
+  ],
+  "units_in_mapping": [
+   "MERCURY_PV1",
+   "MERCURY_PV2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "MERCURY",
+  "kv": "345"
+ },
+ "MESQCRK_ALL": {
+  "tech": "wind",
+  "units": [
+   "MESQCRK_WND1",
+   "MESQCRK_WND2"
+  ],
+  "units_in_mapping": [
+   "MESQCRK_WND1",
+   "MESQCRK_WND2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "W_LD_345",
+  "kv": "345"
+ },
+ "MESTENO_RN": {
+  "tech": "wind",
+  "units": [
+   "MESTENO_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "MESTENO_UNIT_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "CH_EGNER",
+  "kv": "345"
+ },
+ "MIAM1_G1_G2": {
+  "tech": "wind",
+  "units": [
+   "MIAM1_G1",
+   "MIAM1_G2"
+  ],
+  "units_in_mapping": [
+   "MIAM1_G1",
+   "MIAM1_G2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MIAM1",
+  "kv": "345"
+ },
+ "MIDP_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MIDP_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "MIDP_SLR_ESR1",
+   "MIDP_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RDHSW",
+  "kv": "138"
+ },
+ "MIRASOLE_GEN": {
+  "tech": "wind",
+  "units": [
+   "MIRASOLE_MIR11",
+   "MIRASOLE_MIR12",
+   "MIRASOLE_MIR13",
+   "MIRASOLE_MIR21"
+  ],
+  "units_in_mapping": [
+   "MIRASOLE_MIR11",
+   "MIRASOLE_MIR12",
+   "MIRASOLE_MIR13",
+   "MIRASOLE_MIR21"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "POMELO",
+  "kv": "345"
+ },
+ "MISAE_GEN_RN": {
+  "tech": "solar",
+  "units": [
+   "MISAE_UNIT1",
+   "MISAE_UNIT2"
+  ],
+  "units_in_mapping": [
+   "MISAE_UNIT1",
+   "MISAE_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MISAE",
+  "kv": "345"
+ },
+ "MLB_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MLB_SLR_SOLAR1",
+   "MLB_SLR_SOLAR2",
+   "MLB_SLR_SOLAR3"
+  ],
+  "units_in_mapping": [
+   "MLB_SLR_SOLAR1",
+   "MLB_SLR_SOLAR2",
+   "MLB_SLR_SOLAR3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "QUASAR",
+  "kv": "345"
+ },
+ "MONTECR1_RN": {
+  "tech": "wind",
+  "units": [
+   "MONTECR1_WIND1"
+  ],
+  "units_in_mapping": [
+   "MONTECR1_WIND1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BRISITA",
+  "kv": "345"
+ },
+ "MONT_WND_RN": {
+  "tech": "wind",
+  "units": [
+   "MONT_WND_UNIT1",
+   "MONT_WND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "MONT_WND_UNIT1",
+   "MONT_WND_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PENUMBRA",
+  "kv": "345"
+ },
+ "MOZART_WIND1": {
+  "tech": "wind",
+  "units": [
+   "MOZART_WIND_1"
+  ],
+  "units_in_mapping": [
+   "MOZART_WIND_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MOZART",
+  "kv": "69"
+ },
+ "MRKM_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MRKM_SLR_PV1"
+  ],
+  "units_in_mapping": [
+   "MRKM_SLR_PV1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BOSQUE",
+  "kv": "138"
+ },
+ "MROW_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "MROW_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "MROW_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "MROW_SLR",
+  "kv": "138"
+ },
+ "MUSTNGCK_ALL": {
+  "tech": "solar",
+  "units": [
+   "MUSTNGCK_SOLAR1",
+   "MUSTNGCK_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "MUSTNGCK_ESR1",
+   "MUSTNGCK_SOLAR1",
+   "MUSTNGCK_SOLAR2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "GALOW",
+  "kv": "138"
+ },
+ "MWEC_G1": {
+  "tech": "wind",
+  "units": [
+   "MWEC_G1"
+  ],
+  "units_in_mapping": [
+   "MWEC_G1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MWEC",
+  "kv": "138"
+ },
+ "MYR_ALL": {
+  "tech": "solar",
+  "units": [
+   "MYR_UNIT1",
+   "MYR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "MYR_ESR1",
+   "MYR_ESR2",
+   "MYR_UNIT1",
+   "MYR_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "AE",
+  "kv": "138"
+ },
+ "NBOHR_RN": {
+  "tech": "wind",
+  "units": [
+   "HARALD_UNIT1",
+   "NBOHR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "HARALD_UNIT1",
+   "NBOHR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "W_BK_345",
+  "kv": "345"
+ },
+ "NEBULA_RN": {
+  "tech": "solar",
+  "units": [
+   "NEBULA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "NEBULA_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LUNA",
+  "kv": "138"
+ },
+ "NFAL_RN": {
+  "tech": "solar",
+  "units": [
+   "NFAL_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "NFAL_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "MIEL",
+  "kv": "138"
+ },
+ "NHKY_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "NHKY_SLR_UNIT1",
+   "NHKY_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "NHKY_SLR_UNIT1",
+   "NHKY_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "G6",
+  "kv": "345"
+ },
+ "NOBLESLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "NOBLESLR_SOLAR1",
+   "NOBLESLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "NOBLESLR_ESR1",
+   "NOBLESLR_ESR2",
+   "NOBLESLR_SOLAR1",
+   "NOBLESLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "KRWSW",
+  "kv": "345"
+ },
+ "NOVA1SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "NOVA1SLR_UNIT1",
+   "NOVA1SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "NOVA1SLR_UNIT1",
+   "NOVA1SLR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "NOVA1SLR",
+  "kv": "138"
+ },
+ "NOVA2S_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "NOVA2SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "NOVA2SLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "NOVA2SLR",
+  "kv": "138"
+ },
+ "NRTN_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "NRTN_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "NRTN_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "NRTN_SLR",
+  "kv": "138"
+ },
+ "NWF_NWF1": {
+  "tech": "wind",
+  "units": [
+   "NWF_NWF1",
+   "NWF_NWF2"
+  ],
+  "units_in_mapping": [
+   "NWF_ESR1",
+   "NWF_NWF1",
+   "NWF_NWF2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "NOTSW",
+  "kv": "138"
+ },
+ "OGS_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "OGS_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "OGS_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "OGS_SLR",
+  "kv": "138"
+ },
+ "ORIANA_RN": {
+  "tech": "solar",
+  "units": [
+   "ORIANA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "ORIANA_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "FURHMAN",
+  "kv": "138"
+ },
+ "OUTP_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "OUTP_SLR_UNIT1",
+   "OUTP_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "OUTP_SLR_UNIT1",
+   "OUTP_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "AVANZADA",
+  "kv": "345"
+ },
+ "OWF_OWF": {
+  "tech": "wind",
+  "units": [
+   "OWF_OWF"
+  ],
+  "units_in_mapping": [
+   "OWF_OWF"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DRMSW",
+  "kv": "138"
+ },
+ "OYST_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "OYST_SLR_UNIT1",
+   "OYST_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "OYST_SLR_UNIT1",
+   "OYST_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "OLDSW",
+  "kv": "345"
+ },
+ "PALMWI_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "PALMWIND_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PALMWIND_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PALMAS",
+  "kv": "138"
+ },
+ "PAP1_PAP1": {
+  "tech": "wind",
+  "units": [
+   "PAP1_PAP1"
+  ],
+  "units_in_mapping": [
+   "PAP1_PAP1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PAP1",
+  "kv": "138"
+ },
+ "PAR_RN": {
+  "tech": "solar",
+  "units": [
+   "PAR_UNIT1",
+   "PAR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PAR_UNIT1",
+   "PAR_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "MSS",
+  "kv": "345"
+ },
+ "PCT_RN": {
+  "tech": "wind",
+  "units": [
+   "PCT_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PCT_UNIT1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "REF",
+  "kv": "345"
+ },
+ "PC_NORTH_1": {
+  "tech": "wind",
+  "units": [
+   "PC_NORTH_PANTHER1"
+  ],
+  "units_in_mapping": [
+   "PC_NORTH_PANTHER1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LNGSW",
+  "kv": "345"
+ },
+ "PC_SOUTH_ALL": {
+  "tech": "wind",
+  "units": [
+   "PC_SOUTH_PANTH31",
+   "PC_SOUTH_PANTH32",
+   "PC_SOUTH_PANTHER2"
+  ],
+  "units_in_mapping": [
+   "PC_SOUTH_PANTH31",
+   "PC_SOUTH_PANTH32",
+   "PC_SOUTH_PANTHER2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LNGSW",
+  "kv": "345"
+ },
+ "PDRA_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "PDRA_SLR_SOLAR1",
+   "PDRA_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "PDRA_SLR_SOLAR1",
+   "PDRA_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "PTHSW",
+  "kv": "345"
+ },
+ "PENA_ALL": {
+  "tech": "wind",
+  "units": [
+   "PENA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PENA_UNIT1",
+   "PENA_UNIT2",
+   "PENA3_UNIT3"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PENA3",
+  "kv": "345"
+ },
+ "PERE_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "PERE_SLR_UNIT1",
+   "PERE_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PERE_SLR_UNIT1",
+   "PERE_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "RAPTOR",
+  "kv": "345"
+ },
+ "PEY_RN": {
+  "tech": "wind",
+  "units": [
+   "PEY_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PEY_UNIT1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "REF",
+  "kv": "345"
+ },
+ "PH1_UNIT1_2": {
+  "tech": "wind",
+  "units": [
+   "PH1_UNIT1",
+   "PH1_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PH1_UNIT1",
+   "PH1_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "RAILHEAD",
+  "kv": "345"
+ },
+ "PH2_U1_U2": {
+  "tech": "wind",
+  "units": [
+   "PH2_UNIT1",
+   "PH2_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PH2_UNIT1",
+   "PH2_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "RAILHEAD",
+  "kv": "345"
+ },
+ "PHILLWND_ALL": {
+  "tech": "wind",
+  "units": [
+   "PHILLWND_UNIT1",
+   "PHILLWND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PHILLWND_UNIT1",
+   "PHILLWND_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LHLSW",
+  "kv": "345"
+ },
+ "PHOEBE_ALL": {
+  "tech": "solar",
+  "units": [
+   "PHOEBE_UNIT1",
+   "PHOEBE_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PHOEBE_UNIT1",
+   "PHOEBE_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PHOEBE",
+  "kv": "138"
+ },
+ "PHOENIX_RN": {
+  "tech": "solar",
+  "units": [
+   "PHOENIX_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PHOENIX_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CHDSW",
+  "kv": "138"
+ },
+ "PHO_ALL": {
+  "tech": "solar",
+  "units": [
+   "PHO_SOLAR1",
+   "PHO_SOLAR2",
+   "PHO_SOLAR3",
+   "PHO_SOLAR4"
+  ],
+  "units_in_mapping": [
+   "PHO_ESR1",
+   "PHO_ESR2",
+   "PHO_SOLAR1",
+   "PHO_SOLAR2",
+   "PHO_SOLAR3",
+   "PHO_SOLAR4"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "PHO",
+  "kv": "345"
+ },
+ "PINEFRST_RN": {
+  "tech": "solar",
+  "units": [
+   "PINEFRST_UNIT1",
+   "PINEFRST_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PINEFRST_ESR1",
+   "PINEFRST_UNIT1",
+   "PINEFRST_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SCRSW",
+  "kv": "345"
+ },
+ "PINN_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "PINN_SLR_UNIT1",
+   "PINN_SLR_UNIT2",
+   "PINN_SLR_UNIT3"
+  ],
+  "units_in_mapping": [
+   "PINN_SLR_UNIT1",
+   "PINN_SLR_UNIT2",
+   "PINN_SLR_UNIT3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "LONSW",
+  "kv": "345"
+ },
+ "PIONR_DJ_RN": {
+  "tech": "wind",
+  "units": [
+   "PIONR_DJ_UNIT1",
+   "PIONR_DJ_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PIONR_DJ_UNIT1",
+   "PIONR_DJ_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DRIVER",
+  "kv": "138"
+ },
+ "PISG_RN_ALL": {
+  "tech": "solar",
+  "units": [
+   "PISGAH_SOLAR1",
+   "PISGAH_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "PISGAH_SOLAR1",
+   "PISGAH_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "PISGAH",
+  "kv": "345"
+ },
+ "PITSDD_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "PITTSDDK_UNIT1",
+   "PITTSDK2_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PITTSDDK_UNIT1",
+   "PITTSDK2_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "ASHSW",
+  "kv": "138"
+ },
+ "PLN_ALL": {
+  "tech": "solar",
+  "units": [
+   "PLN_UNIT1",
+   "PLN_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PLN_UNIT1",
+   "PLN_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "HLJ",
+  "kv": "345"
+ },
+ "PORTSL_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "PORT_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "PORT_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BDGSW",
+  "kv": "345"
+ },
+ "POTSVIL_RN": {
+  "tech": "solar",
+  "units": [
+   "GRIZZLY_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "GRIZZLY_ESR1",
+   "GRIZZLY_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "POTSVIL",
+  "kv": "69"
+ },
+ "PRID_RN": {
+  "tech": "wind",
+  "units": [
+   "PRIDDY_UNIT1",
+   "PRIDDY_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PRIDDY_UNIT1",
+   "PRIDDY_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "BUCSW",
+  "kv": "345"
+ },
+ "PROSPERO_ALL": {
+  "tech": "solar",
+  "units": [
+   "PROSPERO_UNIT1",
+   "PROSPERO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PROSPERO_UNIT1",
+   "PROSPERO_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DOGHS",
+  "kv": "345"
+ },
+ "PRSPERO2_ALL": {
+  "tech": "solar",
+  "units": [
+   "PRSPERO2_UNIT1",
+   "PRSPERO2_UNIT2"
+  ],
+  "units_in_mapping": [
+   "PRSPERO2_UNIT1",
+   "PRSPERO2_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "DOGHS",
+  "kv": "345"
+ },
+ "PYR_PYRON1": {
+  "tech": "wind",
+  "units": [
+   "PYR_PYRON1",
+   "PYR_PYRON2"
+  ],
+  "units_in_mapping": [
+   "PYR_ESR1",
+   "PYR_ESR2",
+   "PYR_ESR3",
+   "PYR_PYRON1",
+   "PYR_PYRON2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TKWSW",
+  "kv": "345"
+ },
+ "QUEEN_SL_RN": {
+  "tech": "solar",
+  "units": [
+   "QUEEN_SL_SOLAR1",
+   "QUEEN_SL_SOLAR2",
+   "QUEEN_SL_SOLAR3",
+   "QUEEN_SL_SOLAR4"
+  ],
+  "units_in_mapping": [
+   "QUEEN_SL_SOLAR1",
+   "QUEEN_SL_SOLAR2",
+   "QUEEN_SL_SOLAR3",
+   "QUEEN_SL_SOLAR4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "QUEEN_SL",
+  "kv": "345"
+ },
+ "RADN_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "RADN_SLR_UNIT1",
+   "RADN_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "RADN_SLR_ESR1",
+   "RADN_SLR_ESR2",
+   "RADN_SLR_UNIT1",
+   "RADN_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RADN_SLR",
+  "kv": "345"
+ },
+ "RAMBLER_UNIT": {
+  "tech": "solar",
+  "units": [
+   "RAMBLER_UNIT1"
+  ],
+  "units_in_mapping": [
+   "RAMBLER_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TWINBU",
+  "kv": "345"
+ },
+ "RANCHERO_ALL": {
+  "tech": "wind",
+  "units": [
+   "RANCHERO_UNIT1",
+   "RANCHERO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "RANCHERO_UNIT1",
+   "RANCHERO_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "NOELKE",
+  "kv": "345"
+ },
+ "RAT_RN_1": {
+  "tech": "solar",
+  "units": [
+   "RATLIFF_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "RATLIFF_SOLAR1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MADDUX",
+  "kv": "138"
+ },
+ "RDCAN_RDCNY1": {
+  "tech": "wind",
+  "units": [
+   "RDCANYON_RDCNY1"
+  ],
+  "units_in_mapping": [
+   "RDCANYON_RDCNY1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SCURRYSW",
+  "kv": "138"
+ },
+ "REDBARN_RN": {
+  "tech": "solar",
+  "units": [
+   "REDBARN_UNIT_1",
+   "REDBARN_UNIT_2"
+  ],
+  "units_in_mapping": [
+   "REDBARN_UNIT_1",
+   "REDBARN_UNIT_2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "REDBARN",
+  "kv": "345"
+ },
+ "REDFISH_ALL": {
+  "tech": "wind",
+  "units": [
+   "REDFISH_MV1A",
+   "REDFISH_MV1B"
+  ],
+  "units_in_mapping": [
+   "REDFISH_MV1A",
+   "REDFISH_MV1B"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LASPULGA",
+  "kv": "138"
+ },
+ "RELOJ_ALL": {
+  "tech": "wind",
+  "units": [
+   "RELOJ_UNIT1",
+   "RELOJ_UNIT2",
+   "RELOJ_UNIT3",
+   "RELOJ_UNIT4"
+  ],
+  "units_in_mapping": [
+   "RELOJ_UNIT1",
+   "RELOJ_UNIT2",
+   "RELOJ_UNIT3",
+   "RELOJ_UNIT4"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "RELOJ",
+  "kv": "345"
+ },
+ "REROCK_ALL": {
+  "tech": "solar",
+  "units": [
+   "REROCK_UNIT1",
+   "REROCK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "REROCK_UNIT1",
+   "REROCK_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LINTERNA",
+  "kv": "138"
+ },
+ "RIGGIN_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "RIGGINS_UNIT1"
+  ],
+  "units_in_mapping": [
+   "RIGGINS_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FTST",
+  "kv": "138"
+ },
+ "RIPPEY_ALL": {
+  "tech": "solar",
+  "units": [
+   "RIPPEY_UNIT1"
+  ],
+  "units_in_mapping": [
+   "RIPPEY_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RAYSW",
+  "kv": "138"
+ },
+ "RN_APOGEE": {
+  "tech": "wind",
+  "units": [
+   "APOGEE_UNIT1",
+   "APOGEE_UNIT2",
+   "APOGEE_UNIT3",
+   "APOGEE_UNIT4",
+   "APOGEE_UNIT5",
+   "APOGEE_UNIT6",
+   "APOGEE_UNIT7"
+  ],
+  "units_in_mapping": [
+   "APOGEE_UNIT1",
+   "APOGEE_UNIT2",
+   "APOGEE_UNIT3",
+   "APOGEE_UNIT4",
+   "APOGEE_UNIT5",
+   "APOGEE_UNIT6",
+   "APOGEE_UNIT7"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PERIGEE",
+  "kv": "345"
+ },
+ "RN_LNP_SLR": {
+  "tech": "solar",
+  "units": [
+   "LNP_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "LNP_SOLAR1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "LNP",
+  "kv": "138"
+ },
+ "RN_OCI_ALAMO": {
+  "tech": "solar",
+  "units": [
+   "OCI_ALM1_UNIT1"
+  ],
+  "units_in_mapping": [
+   "OCI_ALM1_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "X5",
+  "kv": "138"
+ },
+ "RN_QTUM_SLR": {
+  "tech": "solar",
+  "units": [
+   "QTUM_SLR_UNIT1",
+   "QTUM_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "QTUM_SLR_ESR1",
+   "QTUM_SLR_ESR2",
+   "QTUM_SLR_UNIT1",
+   "QTUM_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "QTUM_SLR",
+  "kv": "345"
+ },
+ "RN_RTS1": {
+  "tech": "wind",
+  "units": [
+   "RTS_U1",
+   "RTS2_U1",
+   "RTS2_U2"
+  ],
+  "units_in_mapping": [
+   "RTS_U1",
+   "RTS2_U1",
+   "RTS2_U2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BOWWOO",
+  "kv": "345"
+ },
+ "RN_SOLC_SLR": {
+  "tech": "solar",
+  "units": [
+   "SOLC_SLR_UNIT1",
+   "SOLC_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SOLC_SLR_ESR1",
+   "SOLC_SLR_ESR2",
+   "SOLC_SLR_UNIT1",
+   "SOLC_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SOLC_SLR",
+  "kv": "345"
+ },
+ "RN_SR_WIND1": {
+  "tech": "wind",
+  "units": [
+   "SANROMAN_WIND_1"
+  ],
+  "units_in_mapping": [
+   "SANROMAN_WIND_1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "SANROMAN",
+  "kv": "138"
+ },
+ "ROSELAND_ALL": {
+  "tech": "solar",
+  "units": [
+   "ROSELAND_SOLAR1",
+   "ROSELAND_SOLAR2",
+   "ROSELAND_SOLAR3"
+  ],
+  "units_in_mapping": [
+   "ROSELAND_ESR1",
+   "ROSELAND_SOLAR1",
+   "ROSELAND_SOLAR2",
+   "ROSELAND_SOLAR3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SJNSW",
+  "kv": "345"
+ },
+ "ROUTE66_RN": {
+  "tech": "wind",
+  "units": [
+   "ROUTE_66_WIND1"
+  ],
+  "units_in_mapping": [
+   "ROUTE_66_WIND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ALIBATES",
+  "kv": "345"
+ },
+ "ROW_ALL": {
+  "tech": "solar",
+  "units": [
+   "ROW_UNIT1",
+   "ROW_UNIT2"
+  ],
+  "units_in_mapping": [
+   "ROW_UNIT1",
+   "ROW_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "ROW",
+  "kv": "345"
+ },
+ "RRC_WIND_ALL": {
+  "tech": "wind",
+  "units": [
+   "RRC_WIND_UNIT1",
+   "RRC_WIND_UNIT2",
+   "RRC_WIND_UNIT3"
+  ],
+  "units_in_mapping": [
+   "RRC_WIND_ESR1",
+   "RRC_WIND_ESR2",
+   "RRC_WIND_UNIT1",
+   "RRC_WIND_UNIT2",
+   "RRC_WIND_UNIT3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "RRC_WIND",
+  "kv": "345"
+ },
+ "RSK_RN": {
+  "tech": "wind",
+  "units": [
+   "RSNAKE_G1",
+   "RSNAKE_G2"
+  ],
+  "units_in_mapping": [
+   "RSNAKE_G1",
+   "RSNAKE_G2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "W_BK_345",
+  "kv": "345"
+ },
+ "SALVTION_GEN": {
+  "tech": "wind",
+  "units": [
+   "SALVTION_UNIT1",
+   "SALVTION_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SALVTION_UNIT1",
+   "SALVTION_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SMOKYHIL",
+  "kv": "345"
+ },
+ "SAMSON_ALL": {
+  "tech": "solar",
+  "units": [
+   "SAMSON_1_G1",
+   "SAMSON_1_G2",
+   "SAMSON_1_G3",
+   "SAMSON_1_G4",
+   "SAMSON_3_G1",
+   "SAMSON_3_G2"
+  ],
+  "units_in_mapping": [
+   "SAMSON_1_G1",
+   "SAMSON_1_G2",
+   "SAMSON_1_G3",
+   "SAMSON_1_G4",
+   "SAMSON_3_G1",
+   "SAMSON_3_G2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "TTRSW",
+  "kv": "345"
+ },
+ "SANTACRU_ALL": {
+  "tech": "wind",
+  "units": [
+   "SANTACRU_UNIT1",
+   "SANTACRU_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SANTACRU_UNIT1",
+   "SANTACRU_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "SANTASW",
+  "kv": "138"
+ },
+ "SBE_RN_1": {
+  "tech": "solar",
+  "units": [
+   "SBE_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SBE_UNIT1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "SBE",
+  "kv": "138"
+ },
+ "SENATEWD_1": {
+  "tech": "wind",
+  "units": [
+   "SENATEWD_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SENATEWD_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BURSW",
+  "kv": "345"
+ },
+ "SEQ2_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "SEQ2_SLR_SOLAR1",
+   "SEQ2_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "SEQ2_SLR_SOLAR1",
+   "SEQ2_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SEQ2_SLR",
+  "kv": "345"
+ },
+ "SGM_SIGNALMT": {
+  "tech": "wind",
+  "units": [
+   "SGMTN_SIGNALMT"
+  ],
+  "units_in_mapping": [
+   "SGMTN_SIGNALM2",
+   "SGMTN_SIGNALMT"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SGMTN",
+  "kv": "69"
+ },
+ "SHAFFER_ALL": {
+  "tech": "wind",
+  "units": [
+   "SHAFFER_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SHAFFER_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "N_SHARPE",
+  "kv": "345"
+ },
+ "SHAMROCK_RN": {
+  "tech": "wind",
+  "units": [
+   "SHAMROCK_UNIT1",
+   "SHAMROCK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SHAMROCK_ESR1",
+   "SHAMROCK_UNIT1",
+   "SHAMROCK_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SINGTR",
+  "kv": "345"
+ },
+ "SHANNONW_RN": {
+  "tech": "wind",
+  "units": [
+   "SHANNONW_UNIT_1"
+  ],
+  "units_in_mapping": [
+   "SHANNONW_UNIT_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "COBSW",
+  "kv": "345"
+ },
+ "SHAW_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "SHAW_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SHAW_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "RIOLAG",
+  "kv": "138"
+ },
+ "SHEEPCRK_1": {
+  "tech": "wind",
+  "units": [
+   "SHEEPCRK_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SHEEPCRK_ESR1",
+   "SHEEPCRK_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SHEEPCRK",
+  "kv": "345"
+ },
+ "SIG_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "SIG_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SIG_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SIG_SLR",
+  "kv": "138"
+ },
+ "SIRIUS_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "SIRIUS_UNIT1",
+   "SIRIUS_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SIRIUS_UNIT1",
+   "SIRIUS_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TUNACR",
+  "kv": "138"
+ },
+ "SLTFRK_UN1_2": {
+  "tech": "wind",
+  "units": [
+   "SALTFORK_UNIT1",
+   "SALTFORK_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SALTFORK_UNIT1",
+   "SALTFORK_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ALN_CRK",
+  "kv": "345"
+ },
+ "SOLARA_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "SOLARA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SOLARA_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "HENDRICK",
+  "kv": "138"
+ },
+ "SPARTA_ALL": {
+  "tech": "solar",
+  "units": [
+   "SPARTA_UNIT1",
+   "SPARTA_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SPARTA_UNIT1",
+   "SPARTA_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "TANGO",
+  "kv": "345"
+ },
+ "SPLAIN1_RN": {
+  "tech": "wind",
+  "units": [
+   "SPLAIN1_WIND1",
+   "SPLAIN1_WIND2"
+  ],
+  "units_in_mapping": [
+   "SPLAIN1_WIND1",
+   "SPLAIN1_WIND2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WHIT_RVR",
+  "kv": "345"
+ },
+ "SPLAIN2_RN": {
+  "tech": "wind",
+  "units": [
+   "SPLAIN2_WIND21",
+   "SPLAIN2_WIND22"
+  ],
+  "units_in_mapping": [
+   "SPLAIN2_WIND21",
+   "SPLAIN2_WIND22"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WHIT_RVR",
+  "kv": "345"
+ },
+ "SPTX12B_RN": {
+  "tech": "solar",
+  "units": [
+   "SPTX12B_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SPTX12B_ESR1",
+   "SPTX12B_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SPTX12B",
+  "kv": "138"
+ },
+ "SRWE1_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "SRWE1_SRWE2",
+   "SRWE1_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SRWE1_SRWE2",
+   "SRWE1_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "W_LD_345",
+  "kv": "345"
+ },
+ "SSPURT_WIND1": {
+  "tech": "wind",
+  "units": [
+   "SSPURTWO_SS3WIND1",
+   "SSPURTWO_SS3WIND2",
+   "SSPURTWO_WIND_1"
+  ],
+  "units_in_mapping": [
+   "SSPURTWO_SS3WIND1",
+   "SSPURTWO_SS3WIND2",
+   "SSPURTWO_WIND_1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "AJ_SWOPE",
+  "kv": "345"
+ },
+ "STAM_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "STAM_SLR_SOLAR1",
+   "STAM_SLR_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "STAM_SLR_ESR1",
+   "STAM_SLR_SOLAR1",
+   "STAM_SLR_SOLAR2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "SLTSW",
+  "kv": "345"
+ },
+ "STAR_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "STAR_SLR_UNIT1",
+   "STAR_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "STAR_SLR_UNIT1",
+   "STAR_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "ROMA_SW",
+  "kv": "138"
+ },
+ "STELLA_RN": {
+  "tech": "wind",
+  "units": [
+   "STELLA_UNIT1"
+  ],
+  "units_in_mapping": [
+   "STELLA_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "STELLATP",
+  "kv": "345"
+ },
+ "STLHS_SL_RN": {
+  "tech": "solar",
+  "units": [
+   "STLHS_SL_PV1"
+  ],
+  "units_in_mapping": [
+   "STLHS_SL_PV1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "GDLSW",
+  "kv": "345"
+ },
+ "STRATEGC_RN": {
+  "tech": "solar",
+  "units": [
+   "STRATEGC_UNIT1"
+  ],
+  "units_in_mapping": [
+   "STRATEGC_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "STRATEGC",
+  "kv": "345"
+ },
+ "STRG_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "STRG_SLR_UNIT1",
+   "STRG_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "STRG_SLR_ESR1",
+   "STRG_SLR_UNIT1",
+   "STRG_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BLHSW",
+  "kv": "345"
+ },
+ "STWF_T1": {
+  "tech": "wind",
+  "units": [
+   "STWF_T1"
+  ],
+  "units_in_mapping": [
+   "STWF_T1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ESKSW",
+  "kv": "138"
+ },
+ "SUNVASLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "SUNVASLR_UNIT1",
+   "SUNVASLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SUNVASLR_ESR1",
+   "SUNVASLR_ESR2",
+   "SUNVASLR_UNIT1",
+   "SUNVASLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "FBRSW",
+  "kv": "345"
+ },
+ "SWEC_G1": {
+  "tech": "wind",
+  "units": [
+   "SWEC_G1"
+  ],
+  "units_in_mapping": [
+   "SWEC_G1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "STASW",
+  "kv": "138"
+ },
+ "SWEETWN2_2_4": {
+  "tech": "wind",
+  "units": [
+   "SWEETWN2_WND2",
+   "SWEETWN2_WND24"
+  ],
+  "units_in_mapping": [
+   "SWEETWN2_WND2",
+   "SWEETWN2_WND24"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SWEETWN2",
+  "kv": "345"
+ },
+ "SWEETWN3_3": {
+  "tech": "wind",
+  "units": [
+   "SWEETWN3_WND3A",
+   "SWEETWN3_WND3B"
+  ],
+  "units_in_mapping": [
+   "SWEETWN3_WND3A",
+   "SWEETWN3_WND3B"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SWEETWN3",
+  "kv": "345"
+ },
+ "SWEETWND_1": {
+  "tech": "wind",
+  "units": [
+   "SWEETWND_WND1"
+  ],
+  "units_in_mapping": [
+   "SWEETWND_WND1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SWEETWND",
+  "kv": "345"
+ },
+ "SWFT_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "SWFT_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "SWFT_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "RWYSW",
+  "kv": "138"
+ },
+ "SWTWN4_WND45": {
+  "tech": "wind",
+  "units": [
+   "MARYNEAL_UNIT1",
+   "SWEETWN4_WND4A",
+   "SWEETWN4_WND4B",
+   "SWEETWN5_WND5"
+  ],
+  "units_in_mapping": [
+   "MARYNEAL_UNIT1",
+   "SWEETWN4_WND4A",
+   "SWEETWN4_WND4B",
+   "SWEETWN5_WND5"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BITTCR",
+  "kv": "345"
+ },
+ "SYBR_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "SYBR_SLR_UNIT1",
+   "SYBR_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "SYBR_SLR_UNIT1",
+   "SYBR_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "SYBR_SLR",
+  "kv": "345"
+ },
+ "S_HILLS_RN": {
+  "tech": "wind",
+  "units": [
+   "S_HILLS_UNIT1"
+  ],
+  "units_in_mapping": [
+   "S_HILLS_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "MABELLE",
+  "kv": "69"
+ },
+ "TAHOKA_ALL": {
+  "tech": "wind",
+  "units": [
+   "SAGEDRAW_UNIT1",
+   "SAGEDRAW_UNIT2",
+   "TAHOKA_UNIT_1",
+   "TAHOKA_UNIT_2"
+  ],
+  "units_in_mapping": [
+   "SAGEDRAW_UNIT1",
+   "SAGEDRAW_UNIT2",
+   "TAHOKA_UNIT_1",
+   "TAHOKA_UNIT_2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FARMLAND",
+  "kv": "345"
+ },
+ "TAV_RN": {
+  "tech": "solar",
+  "units": [
+   "TAV_UNIT1",
+   "TAV_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TAV_UNIT1",
+   "TAV_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "TAV",
+  "kv": "138"
+ },
+ "TAYGETE2_ALL": {
+  "tech": "solar",
+  "units": [
+   "TAYGETE2_UNIT1",
+   "TAYGETE2_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TAYGETE2_UNIT1",
+   "TAYGETE2_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PIGCREEK",
+  "kv": "138"
+ },
+ "TAYGETE_ALL": {
+  "tech": "solar",
+  "units": [
+   "TAYGETE_UNIT1",
+   "TAYGETE_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TAYGETE_UNIT1",
+   "TAYGETE_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PIGCREEK",
+  "kv": "138"
+ },
+ "TGW_T1_T2": {
+  "tech": "wind",
+  "units": [
+   "TGW_T1",
+   "TGW_T2"
+  ],
+  "units_in_mapping": [
+   "TGW_T1",
+   "TGW_T2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "TGW",
+  "kv": "345"
+ },
+ "THREEW_S_RN": {
+  "tech": "solar",
+  "units": [
+   "THREEW_S_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "THREEW_S_SOLAR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "WDBSW",
+  "kv": "138"
+ },
+ "TI_SOLAR_ALL": {
+  "tech": "solar",
+  "units": [
+   "TI_SOLAR_UNIT1",
+   "TI_SOLAR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TI_SOLAR_UNIT1",
+   "TI_SOLAR_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "PINNAC",
+  "kv": "138"
+ },
+ "TKWSW_CHAMP": {
+  "tech": "wind",
+  "units": [
+   "CHAMPION_UNIT1",
+   "CHAMPION_UNIT2",
+   "CHAMPION_UNIT3"
+  ],
+  "units_in_mapping": [
+   "CHAMPION_UNIT1",
+   "CHAMPION_UNIT2",
+   "CHAMPION_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TKWSW",
+  "kv": "345"
+ },
+ "TKWSW_ROSCOE": {
+  "tech": "wind",
+  "units": [
+   "TKWSW1_ROSCOE",
+   "TKWSW1_ROSCOE2A"
+  ],
+  "units_in_mapping": [
+   "TKWSW1_ROSCOE",
+   "TKWSW1_ROSCOE2A"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TKWSW",
+  "kv": "345"
+ },
+ "TNG_RN": {
+  "tech": "solar",
+  "units": [
+   "TNG_SOLAR1",
+   "TNG_SOLAR2"
+  ],
+  "units_in_mapping": [
+   "TNG_SOLAR1",
+   "TNG_SOLAR2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "TNG",
+  "kv": "345"
+ },
+ "TNS_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "TNS_SLR_UNIT1",
+   "TNS_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TNS_SLR_UNIT1",
+   "TNS_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "TNS_SLR",
+  "kv": "345"
+ },
+ "TORR_ALL": {
+  "tech": "wind",
+  "units": [
+   "TORR_UNIT1_25",
+   "TORR_UNIT2_23",
+   "TORR_UNIT2_25"
+  ],
+  "units_in_mapping": [
+   "TORR_ESR1",
+   "TORR_UNIT1_25",
+   "TORR_UNIT2_23",
+   "TORR_UNIT2_25"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LOBO",
+  "kv": "345"
+ },
+ "TRBT_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "TRBT_SLR_PV1",
+   "TRBT_SLR_PV2"
+  ],
+  "units_in_mapping": [
+   "TRBT_SLR_PV1",
+   "TRBT_SLR_PV2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TRBT_SLR",
+  "kv": "345"
+ },
+ "TREB_SOLAR1": {
+  "tech": "solar",
+  "units": [
+   "TREB_SLR_SOLAR1"
+  ],
+  "units_in_mapping": [
+   "TREB_SLR_SOLAR1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "JOSLIN",
+  "kv": "138"
+ },
+ "TRENT_TRENT": {
+  "tech": "wind",
+  "units": [
+   "TRENT_TRENT",
+   "TRENT_UNIT_1B",
+   "TRENT_UNIT_2",
+   "TRENT_UNIT_3A",
+   "TRENT_UNIT_3B"
+  ],
+  "units_in_mapping": [
+   "TRENT_TRENT",
+   "TRENT_UNIT_1B",
+   "TRENT_UNIT_2",
+   "TRENT_UNIT_3A",
+   "TRENT_UNIT_3B"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ESKSW",
+  "kv": "138"
+ },
+ "TRINITY_ALL": {
+  "tech": "wind",
+  "units": [
+   "TRINITY_TH1_BUS1",
+   "TRINITY_TH1_BUS2"
+  ],
+  "units_in_mapping": [
+   "TRINITY_TH1_BUS1",
+   "TRINITY_TH1_BUS2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "GRVSW",
+  "kv": "345"
+ },
+ "TROJ_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "TROJ_SLR_PV1",
+   "TROJ_SLR_PV2"
+  ],
+  "units_in_mapping": [
+   "TROJ_SLR_PV1",
+   "TROJ_SLR_PV2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CDESW",
+  "kv": "345"
+ },
+ "TRUENO_ALL": {
+  "tech": "wind",
+  "units": [
+   "TRUENO_UNIT1",
+   "TRUENO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TRUENO_UNIT1",
+   "TRUENO_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BONILLA",
+  "kv": "345"
+ },
+ "TRUSGILL_RN": {
+  "tech": "wind",
+  "units": [
+   "TRUSGILL_UNIT1",
+   "TRUSGILL_UNIT2",
+   "TRUSGILL_UNIT3",
+   "TRUSGILL_UNIT4"
+  ],
+  "units_in_mapping": [
+   "TRUSGILL_UNIT1",
+   "TRUSGILL_UNIT2",
+   "TRUSGILL_UNIT3",
+   "TRUSGILL_UNIT4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "COULOMB",
+  "kv": "345"
+ },
+ "TTRSW_RN": {
+  "tech": "solar",
+  "units": [
+   "DELILA_1_G1",
+   "DELILA_1_G2",
+   "DELILA_2_G1",
+   "DELILA_2_G2",
+   "DELILA_2_G3"
+  ],
+  "units_in_mapping": [
+   "DELILA_1_G1",
+   "DELILA_1_G2",
+   "DELILA_2_G1",
+   "DELILA_2_G2",
+   "DELILA_2_G3"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "TTRSW",
+  "kv": "345"
+ },
+ "TTWEC_G1": {
+  "tech": "wind",
+  "units": [
+   "TTWEC_G1"
+  ],
+  "units_in_mapping": [
+   "TTWEC_G1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TTWEC",
+  "kv": "138"
+ },
+ "TUL_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "TUL_SLR_UNIT1",
+   "TUL_SLR_UNIT2"
+  ],
+  "units_in_mapping": [
+   "TUL_SLR_UNIT1",
+   "TUL_SLR_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "BASIL",
+  "kv": "138"
+ },
+ "TYLRWIND_RN": {
+  "tech": "wind",
+  "units": [
+   "TYLRWIND_UNIT1"
+  ],
+  "units_in_mapping": [
+   "TYLRWIND_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "MYRA",
+  "kv": "138"
+ },
+ "TYSN_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "TYSN_SLR_UNIT1"
+  ],
+  "units_in_mapping": [
+   "TYSN_SLR_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "TCOSW",
+  "kv": "138"
+ },
+ "ULYS_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "ULYS_SLR_PV1"
+  ],
+  "units_in_mapping": [
+   "ULYS_SLR_PV1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "ODYSSEUS",
+  "kv": "345"
+ },
+ "VANCOURT_RN": {
+  "tech": "solar",
+  "units": [
+   "VANCOURT_UNIT1"
+  ],
+  "units_in_mapping": [
+   "VANCOURT_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "LUNA",
+  "kv": "138"
+ },
+ "VENADO_ALL": {
+  "tech": "wind",
+  "units": [
+   "VENADO_UNIT1",
+   "VENADO_UNIT2"
+  ],
+  "units_in_mapping": [
+   "VENADO_UNIT1",
+   "VENADO_UNIT2"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "REVILLA",
+  "kv": "138"
+ },
+ "VERAWIND_ALL": {
+  "tech": "wind",
+  "units": [
+   "VERAWIND_UNIT1",
+   "VERAWIND_UNIT2",
+   "VERAWIND_UNIT3",
+   "VERAWIND_UNIT4",
+   "VERAWIND_UNIT5"
+  ],
+  "units_in_mapping": [
+   "VERAWIND_UNIT1",
+   "VERAWIND_UNIT2",
+   "VERAWIND_UNIT3",
+   "VERAWIND_UNIT4",
+   "VERAWIND_UNIT5"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "VERAWIND",
+  "kv": "345"
+ },
+ "VERTIGO_UN1": {
+  "tech": "wind",
+  "units": [
+   "VERTIGO_WIND_I"
+  ],
+  "units_in_mapping": [
+   "VERTIGO_WIND_I"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "FOXTAIL",
+  "kv": "345"
+ },
+ "VISION_RN": {
+  "tech": "solar",
+  "units": [
+   "VISION_UNIT1"
+  ],
+  "units_in_mapping": [
+   "VISION_UNIT1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "ELRSW",
+  "kv": "345"
+ },
+ "VORT_ALL_RN": {
+  "tech": "wind",
+  "units": [
+   "VORTEX_WIND1",
+   "VORTEX_WIND2",
+   "VORTEX_WIND3",
+   "VORTEX_WIND4"
+  ],
+  "units_in_mapping": [
+   "VORTEX_ESR1",
+   "VORTEX_WIND1",
+   "VORTEX_WIND2",
+   "VORTEX_WIND3",
+   "VORTEX_WIND4"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TECSW",
+  "kv": "345"
+ },
+ "WAYMARK_RN": {
+  "tech": "solar",
+  "units": [
+   "WAYMARK_UNIT1"
+  ],
+  "units_in_mapping": [
+   "WAYMARK_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WAYMARK",
+  "kv": "345"
+ },
+ "WEBBER_WS_T1": {
+  "tech": "solar",
+  "units": [
+   "WEBBER_S_WSP1"
+  ],
+  "units_in_mapping": [
+   "WEBBER_S_WSP1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "WEBBER_S",
+  "kv": "138"
+ },
+ "WEC_WECG1": {
+  "tech": "wind",
+  "units": [
+   "WEC_WECG1"
+  ],
+  "units_in_mapping": [
+   "WEC_WECG1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "WEC",
+  "kv": "69"
+ },
+ "WES_ALL": {
+  "tech": "solar",
+  "units": [
+   "WES_UNIT1",
+   "WES_UNIT2"
+  ],
+  "units_in_mapping": [
+   "WES_UNIT1",
+   "WES_UNIT2"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "WES",
+  "kv": "138"
+ },
+ "WGU_RN": {
+  "tech": "solar",
+  "units": [
+   "WGU_UNIT1"
+  ],
+  "units_in_mapping": [
+   "WGU_UNIT1"
+  ],
+  "load_zone": "LZ_HOUSTON",
+  "substation": "BKE",
+  "kv": "138"
+ },
+ "WHITE_PT_UN1": {
+  "tech": "wind",
+  "units": [
+   "MIDWIND_UNIT1"
+  ],
+  "units_in_mapping": [
+   "MIDWIND_UNIT1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "WHITE_PT",
+  "kv": "138"
+ },
+ "WHMESA_U1": {
+  "tech": "wind",
+  "units": [
+   "WHMESA_UNIT1",
+   "WHMESA_UNIT2_23",
+   "WHMESA_UNIT2_28",
+   "WHMESA_UNIT3_23",
+   "WHMESA_UNIT3_28"
+  ],
+  "units_in_mapping": [
+   "WHMESA_UNIT1",
+   "WHMESA_UNIT2_23",
+   "WHMESA_UNIT2_28",
+   "WHMESA_UNIT3_23",
+   "WHMESA_UNIT3_28"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "SCHNDR",
+  "kv": "345"
+ },
+ "WHTTAIL_WR1": {
+  "tech": "wind",
+  "units": [
+   "WHTTAIL_WR1"
+  ],
+  "units_in_mapping": [
+   "WHTTAIL_WR1"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "WOLFRIDG",
+  "kv": "138"
+ },
+ "WH_WIND_ALL": {
+  "tech": "wind",
+  "units": [
+   "WH_WIND_UNIT1",
+   "WH_WIND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "WH_WIND_UNIT1",
+   "WH_WIND_UNIT2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "CLAYTNVL",
+  "kv": "345"
+ },
+ "WILDWIND_ALL": {
+  "tech": "wind",
+  "units": [
+   "WILDWIND_UNIT1",
+   "WILDWIND_UNIT2",
+   "WILDWIND_UNIT3",
+   "WILDWIND_UNIT4",
+   "WILDWIND_UNIT5"
+  ],
+  "units_in_mapping": [
+   "WILDWIND_UNIT1",
+   "WILDWIND_UNIT2",
+   "WILDWIND_UNIT3",
+   "WILDWIND_UNIT4",
+   "WILDWIND_UNIT5"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "CDESW",
+  "kv": "345"
+ },
+ "WL_RANCH_RN": {
+  "tech": "wind",
+  "units": [
+   "WL_RANCH_UNIT1"
+  ],
+  "units_in_mapping": [
+   "WL_RANCH_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "BIGHIL",
+  "kv": "345"
+ },
+ "WNDTS2_UNIT1": {
+  "tech": "wind",
+  "units": [
+   "WNDTHST2_UNIT1"
+  ],
+  "units_in_mapping": [
+   "WNDTHST2_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LOFTIN",
+  "kv": "69"
+ },
+ "WOODWRD1_RN": {
+  "tech": "wind",
+  "units": [
+   "WOODWRD1_WOODWRD1"
+  ],
+  "units_in_mapping": [
+   "WOODWRD1_WOODWRD1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LYNX",
+  "kv": "138"
+ },
+ "WOODWRD2_RN": {
+  "tech": "wind",
+  "units": [
+   "WOODWRD2_WOODWRD2"
+  ],
+  "units_in_mapping": [
+   "WOODWRD2_WOODWRD2"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "LYNX",
+  "kv": "138"
+ },
+ "W_PECO_UNIT1": {
+  "tech": "solar",
+  "units": [
+   "W_PECOS_UNIT1"
+  ],
+  "units_in_mapping": [
+   "W_PECOS_UNIT1"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "W_PECOS",
+  "kv": "138"
+ },
+ "YAPN_SLR_RN": {
+  "tech": "solar",
+  "units": [
+   "YAPN_SLR_PV1",
+   "YAPN_SLR_PV2"
+  ],
+  "units_in_mapping": [
+   "YAPN_SLR_PV1",
+   "YAPN_SLR_PV2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "GRISW",
+  "kv": "345"
+ },
+ "YCAT_WND_RN": {
+  "tech": "wind",
+  "units": [
+   "YCAT_WND_UNIT1",
+   "YCAT_WND_UNIT2"
+  ],
+  "units_in_mapping": [
+   "YCAT_WND_UNIT1",
+   "YCAT_WND_UNIT2"
+  ],
+  "load_zone": "LZ_NORTH",
+  "substation": "NTSSW",
+  "kv": "345"
+ },
+ "YNG_WND_ALL": {
+  "tech": "wind",
+  "units": [
+   "YNG_WND_UNIT1",
+   "YNG_WND_UNIT2",
+   "YNG_WND_UNIT3"
+  ],
+  "units_in_mapping": [
+   "YNG_WND_UNIT1",
+   "YNG_WND_UNIT2",
+   "YNG_WND_UNIT3"
+  ],
+  "load_zone": "LZ_WEST",
+  "substation": "TOMSW",
+  "kv": "345"
+ },
+ "ZIER_SLR_ALL": {
+  "tech": "solar",
+  "units": [
+   "ZIER_SLR_PV1"
+  ],
+  "units_in_mapping": [
+   "ZIER_SLR_ESR1",
+   "ZIER_SLR_PV1"
+  ],
+  "load_zone": "LZ_SOUTH",
+  "substation": "PINTCR",
+  "kv": "138"
+ }
+}

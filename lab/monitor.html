@@ -44,7 +44,7 @@
   <button id="demo" title="Replay a scripted demo of one workflow loop">demo replay</button>
 </header>
 <main>
-  <div class="stage" id="stage"><canvas id="cv" width="380" height="200"></canvas></div>
+  <div class="stage" id="stage"><canvas id="cv" width="460" height="200"></canvas></div>
   <aside><h2>Live feed</h2><div id="feed"></div></aside>
   <section class="pipe">
     <h2>Workflow (DMD pipeline + ship)</h2>
@@ -64,11 +64,14 @@
     "designer":       { name:"Designer",   role:"review",    shirt:"#f27bb5", hair:"#c0582b", desk:[62,180] },
     "pm":             { name:"PM",         role:"docs",      shirt:"#a0a4ad", hair:"#333333", desk:[160,180]},
     "youtuber":       { name:"YouTuber",   role:"shorts",    shirt:"#f28c38", hair:"#111111", desk:[258,180]},
-    "codex":          { name:"GPT backup", role:"Codex",     shirt:"#10a37f", hair:"#dddddd", desk:[338,118]}
+    "codex":          { name:"GPT backup", role:"Codex",     shirt:"#10a37f", hair:"#dddddd", desk:[338,118]},
+    "reviewer-novice":    { name:"Mina", role:"newcomer", shirt:"#ffb3c7", hair:"#2b1b10", desk:[418,56]},
+    "reviewer-developer": { name:"Jake", role:"developer", shirt:"#8fd16a", hair:"#6b3e1e", desk:[418,118]},
+    "reviewer-banker":    { name:"Daniel", role:"banker", shirt:"#7d8bb5", hair:"#111111", desk:[418,180]}
   };
   var STEPS = [
     ["Question", ["director"]], ["Data", ["data-scientist"]], ["Math", ["modeller"]], ["QA", ["qa"]],
-    ["Web", ["engineer"]], ["Map", ["gis-engineer"]], ["Design", ["designer"]], ["Docs", ["pm"]], ["Story", ["youtuber"]], ["GPT backup", ["codex"]], ["Publish", []]
+    ["Web", ["engineer"]], ["Map", ["gis-engineer"]], ["Design", ["designer"]], ["Docs", ["pm"]], ["Story", ["youtuber"]], ["GPT backup", ["codex"]], ["User panel", ["reviewer-novice","reviewer-developer","reviewer-banker"]], ["Publish", []]
   ];
   var cv = document.getElementById("cv"), cx = cv.getContext("2d"), stage = document.getElementById("stage");
   cx.imageSmoothingEnabled = false;
@@ -83,15 +86,15 @@
 
   function px(x, y, w, h, c) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
   function floor() {
-    for (var y = 0; y < 200; y += 10) for (var x = 0; x < 380; x += 10)
+    for (var y = 0; y < 200; y += 10) for (var x = 0; x < 460; x += 10)
       px(x, y, 10, 10, ((x + y) / 10) % 2 ? "#23262e" : "#262a33");
-    px(0, 0, 380, 18, "#30343f"); px(0, 18, 380, 2, "#1a1c22"); px(312, 20, 2, 180, "#3a3f4b");
+    px(0, 0, 460, 18, "#30343f"); px(0, 18, 460, 2, "#1a1c22"); px(312, 20, 2, 180, "#3a3f4b"); px(388, 20, 2, 180, "#3a3f4b");
     // windows + whiteboard on the back wall
     for (var i = 0; i < 4; i++) { px(14 + i * 26, 4, 18, 10, "#6fa8dc"); px(14 + i * 26, 4, 18, 2, "#9fc5e8"); }
     px(124, 3, 72, 13, "#eeeeee"); px(126, 6, 30, 1, "#e8505b"); px(126, 9, 44, 1, "#4e8ff2"); px(126, 12, 22, 1, "#3ddc84");
     for (var j = 0; j < 4; j++) { px(214 + j * 26, 4, 18, 10, "#6fa8dc"); px(214 + j * 26, 4, 18, 2, "#9fc5e8"); }
     // plants
-    px(4, 186, 6, 6, "#8b5a2b"); px(2, 178, 10, 8, "#3c8d40"); px(370, 186, 6, 6, "#8b5a2b"); px(368, 178, 10, 8, "#3c8d40");
+    px(4, 186, 6, 6, "#8b5a2b"); px(2, 178, 10, 8, "#3c8d40"); px(450, 186, 6, 6, "#8b5a2b"); px(448, 178, 10, 8, "#3c8d40");
   }
   function desk(x, y, working, tick, color) {
     px(x - 18, y, 36, 9, "#8a5a33"); px(x - 18, y, 36, 2, "#a8744a"); px(x - 16, y + 9, 3, 6, "#5d3b20"); px(x + 13, y + 9, 3, 6, "#5d3b20");
@@ -137,7 +140,7 @@
       person(d[0] - 12, d[1], a, s, tick);
       desk(d[0], d[1], s === "working", tick, a.shirt);
       bubble(d[0] - 12, d[1], s, tick);
-      var r = stage.clientWidth / 380;
+      var r = stage.clientWidth / 460;
       labels[k].style.left = (d[0] * r) + "px"; labels[k].style.top = ((d[1] + 15) * r) + "px";
       var m = (state.agents[k] || {}).msg || "";
       if (s !== "idle" && m) { tips[k].style.display = "block"; tips[k].textContent = m.length > 90 ? m.slice(0, 88) + "…" : m;

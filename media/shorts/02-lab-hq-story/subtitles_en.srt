@@ -1,0 +1,87 @@
+1
+00:00:01,000 --> 00:00:05,400
+Harrison: Same solar... so where does it earn more?
+
+2
+00:00:05,800 --> 00:00:08,000
+Director: So... what do we need to do?
+
+3
+00:00:08,000 --> 00:00:09,300
+PM: Who is this for?
+Modeller: It's the LP from DMD! That's exactly LMP!
+
+4
+00:00:09,300 --> 00:00:10,600
+Data: Data first!
+Designer: Make it pretty!
+Engineer: I'll ship it!
+YouTuber: I'm filming this
+
+5
+00:00:10,600 --> 00:00:12,300
+Director: For solar developers. Raw prices first!
+
+6
+00:00:12,500 --> 00:00:13,900
+Data: Off to ERCOT!
+
+7
+00:00:17,700 --> 00:00:19,200
+Data: Got 35,036 intervals! The 4 gaps stay empty, never zero.
+
+8
+00:00:19,200 --> 00:00:20,050
+Director: Why do prices split?
+
+9
+00:00:20,100 --> 00:00:22,800
+Modeller: When the line fills up...
+
+10
+00:00:24,400 --> 00:00:27,000
+Modeller: West price drops. That's basis!
+
+11
+00:00:27,000 --> 00:00:27,800
+Director: But is it right?
+
+12
+00:00:27,800 --> 00:00:29,900
+QA: I don't look at the code. I recompute from raw.
+
+13
+00:00:32,200 --> 00:00:33,000
+Director: Now let's show it!
+
+14
+00:00:33,000 --> 00:00:35,300
+GIS: 95 solar nodes. Pins only with evidence!
+
+15
+00:00:35,500 --> 00:00:37,000
+Designer: I'll paint the screen!
+
+16
+00:00:37,200 --> 00:00:38,400
+Engineer: Shipped!
+
+17
+00:00:38,600 --> 00:00:39,400
+Director: Battery... zZ
+
+18
+00:00:39,400 --> 00:00:40,600
+GPT Backup: ...huh? My turn?
+
+19
+00:00:41,000 --> 00:00:46,400
+Same 100 MW solar. ~$1.45M/yr apart.
+
+20
+00:00:47,600 --> 00:00:50,600
+Director: Next... we're buying a power plant?
+
+21
+00:00:51,000 --> 00:00:53,000
+To be continued

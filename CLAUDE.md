@@ -19,6 +19,9 @@ Read PLAN.md first. It is the product spec. This file is how the lab works.
 | designer | opus | references, design system, UX flows, builds the visual layer in web/ | change numbers or formulas |
 | pm | opus | product backlog + roadmap, thinks through Harrison's ideas, adds what he missed, STATUS/DECISIONS | build or change numbers |
 | gis-engineer | sonnet | node/plant locations with evidence, boundaries, Map Explorer tab | place a node from its name alone |
+| reviewer-novice | sonnet | newcomer comprehension review (Mina) | change code |
+| reviewer-developer | sonnet | solar developer usefulness review (Jake) | change code |
+| reviewer-banker | sonnet | PF banker credibility review (Daniel) | change code |
 | youtuber | sonnet | media/DEVLOG.md, captures, Shorts storyboard, subtitles, animated explainer | publish anything |
 
 ## Hard rules

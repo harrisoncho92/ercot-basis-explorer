@@ -55,7 +55,7 @@
 .lmp-full{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#c62828;border-radius:999px;padding:0 7px;vertical-align:middle}
 .lmp-atlim{font-size:11.5px;color:var(--muted,#5b6472)}
 .lmp-hubtag{display:inline-block;font-size:10.5px;font-weight:700;background:var(--ink,#121722);color:#fff;border-radius:999px;padding:0 6px;vertical-align:middle}
-.lmp-linkbtn{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--link,#0b56a4);text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
+.lmp-linkbtn{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--link,#0b56a4);text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:44px}
 .lmp-curtlist{margin:0;padding-left:18px;font-size:14px}
 .lmp-curtnum{color:#8a5a00;font-weight:700}
 .lmp-totals{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:14px}
@@ -75,9 +75,9 @@
 .lmp-ctl label,.lmp-lbl{font-size:13px;color:var(--ink-2,#3c4554)}
 .lmp-ctl output{font-weight:700;color:var(--ink,#121722);font-variant-numeric:tabular-nums}
 .lmp-ctl input[type=range]{width:100%;min-height:32px}
-.lmp-ctl input[type=text],.lmp-ctl input[type=number],.lmp-edit select{font:inherit;font-size:14px;min-height:36px;padding:4px 8px;border:1px solid var(--line-2,#cdd2d9);border-radius:var(--r-s,8px);background:#fff;max-width:100%}
+.lmp-ctl input[type=text],.lmp-ctl input[type=number],.lmp-edit select{font:inherit;font-size:14px;min-height:36px;padding:4px 8px;border:1px solid var(--line-2,#cdd2d9);border-radius:var(--r-s,8px);background:#fff;max-width:100%;min-height:44px}
 .lmp-hubctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.lmp-radio,.lmp-checks label{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.lmp-radio,.lmp-checks label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .lmp-checks{display:inline-flex;flex-wrap:wrap;gap:4px 12px}
 .lmp-lpbox .lmp-sub{font-weight:400;font-size:14px;color:var(--muted,#5b6472)}
 .lmp-math{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}

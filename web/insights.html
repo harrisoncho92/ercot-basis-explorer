@@ -3,59 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Insights | ERCOT Basis Explorer</title>
-<meta name="description" content="Same solar plant, two West Texas nodes: how much more (or less) than the hub would it have earned? Historical ERCOT 15-minute RT SPP basis.">
-<link rel="stylesheet" href="styles.css?v=20261128c">
+<meta name="theme-color" content="#0d1620">
+<title>Case study: same sun, same Texas, different price | ERCOT Basis Explorer</title>
+<meta name="description" content="Two ERCOT solar nodes in the same West Texas zone, both on 345 kV, earned very different prices versus HB_WEST. Four insights from 12 months of 15-minute real-time prices, on a hypothetical solar profile.">
+<link rel="stylesheet" href="styles.css?v=20261128e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="topnav" aria-label="Pages"><div class="wrap">
   <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
   <a class="nl" href="index.html">Site check</a>
-  <a class="nl" href="map.html">Map explorer</a>
-  <a class="nl" href="insights.html" aria-current="page">Insights</a>
+  <a class="nl" href="map.html">Map<span class="nl-x">&nbsp;explorer</span></a>
+  <a class="nl" href="insights.html" aria-current="page">Case study</a>
   <a class="nl" href="lmp.html">What is LMP?</a>
 </div></nav>
-<header class="wrap page-head">
-  <h1 id="headline">Same solar plant, two West Texas nodes</h1>
-  <p class="question">Same solar plant, two West Texas nodes: how much more (or less) than the hub would it have earned?</p>
-  <p class="sub">Window: Nov 28, 2025 &ndash; Nov 27, 2026 (operating days, America/Chicago) &middot; Hub: <strong>HB_WEST</strong> &middot; Price: ERCOT NP6-905-CD 15-minute RT SPP</p>
-  <p class="banner" role="note">Historical results on a <strong>hypothetical</strong> clear-sky 100 MW solar profile. Not a forecast, not a curtailment estimate. See <a href="#method">method &amp; caveats</a>.</p>
+
+<header class="phero phero-case">
+  <div class="phero-art" id="phero-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span><span>Case study: <span translate="no">BUZI</span> vs <span translate="no">GRYH</span>, West Texas</span></p>
+    <h1>Same sun. Same Texas. Different price?</h1>
+    <p class="phero-lead" id="answer">Two West Texas solar nodes in the same zone, both on 345&nbsp;kV, compared with the West hub over 12 months.</p>
+    <p class="phero-meta">Nov 28, 2025 &ndash; Nov 27, 2026 &middot; vs <span translate="no">HB_WEST</span> &middot; ERCOT 15-minute real-time prices &middot; <a href="#method">method</a></p>
+  </div>
 </header>
 
-<main id="main" class="wrap insights">
-  <noscript><p class="banner">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<main id="main" class="wrap cs">
+  <noscript><p class="banner">This page needs JavaScript to compute its numbers from the data file and draw its charts.</p></noscript>
 
-  <section aria-labelledby="h-cards">
-    <h2 id="h-cards">12-month summary</h2>
-    <p class="hint">Each node is compared with HB_WEST over the same 15-minute intervals and the same generation denominator. <span class="tag tag-calc">Calculated</span></p>
-    <div id="cards" class="cards"></div>
+  <figure class="cs-fig lift" id="leadfig">
+    <div class="leadstats" id="leadstats"></div>
+    <div id="leadline" class="cs-line"></div>
+    <figcaption class="note" id="leadcap"></figcaption>
+    <p class="note caveat">Historical prices on a hypothetical clear-sky 100&nbsp;MW solar profile, identical for both nodes. Not a forecast, not a curtailment estimate, not a recommendation.</p>
+  </figure>
+
+  <section class="ins" id="ins-months" aria-labelledby="h-i1">
+    <div class="ins-head">
+      <p class="ins-big" id="big-i1"></p>
+      <div><h2 id="h-i1">Location beat zone in every month</h2><p class="ins-text" id="txt-i1"></p></div>
+    </div>
+    <div class="ins-chart">
+      <p class="cs-evlabel">Monthly solar-weighted basis, node minus <span translate="no">HB_WEST</span>, $/MWh</p>
+      <div id="monthly" class="chartbox"></div>
+      <p class="note" id="monthly-note"></p>
+    </div>
   </section>
 
-  <section aria-labelledby="h-monthly">
-    <h2 id="h-monthly">Monthly solar-weighted basis</h2>
-    <p class="hint">Node minus HB_WEST, weighted by hypothetical solar MWh, in $/MWh. Positive = node earned more than the hub.</p>
-    <div id="monthly" class="chartbox"></div>
-    <p class="note" id="monthly-note"></p>
-    <p class="note caveat">Historical, hypothetical clear-sky profile; not a forecast.</p>
+  <section class="ins" id="ins-winter" aria-labelledby="h-i2">
+    <div class="ins-head">
+      <p class="ins-big" id="big-i2"></p>
+      <div><h2 id="h-i2">Winter carried the gap</h2><p class="ins-text" id="txt-i2"></p></div>
+    </div>
+    <div class="ins-chart">
+      <p class="cs-evlabel">Monthly gap in dollars: GRYH basis impact minus BUZI basis impact, 100&nbsp;MW hypothetical profile</p>
+      <div id="gapchart" class="chartbox"></div>
+      <div class="chart-legend" id="gap-legend"></div>
+      <details class="datatable"><summary>Show the numbers</summary><div class="tablewrap"><table id="gap-table"></table></div></details>
+    </div>
   </section>
 
-  <section aria-labelledby="h-heat">
-    <h2 id="h-heat">Month &times; hour heatmap</h2>
-    <p class="hint">Average interval basis (node &minus; HB_WEST, $/MWh) by month and hour of day, Central time (America/Chicago). Blue = node below hub, orange = node above hub, white = 0.</p>
-    <div class="toggle" role="group" aria-label="Select node for heatmap" id="heat-toggle"></div>
-    <div id="heat" class="chartbox"></div>
-    <div id="heat-legend" class="legend"></div>
-    <p class="note">Hover or tap a cell for details (month, hour, average basis, solar-weighted basis). Night hours have zero hypothetical solar output, so they show price basis but do not affect solar-weighted figures. Hour 13 = 1:00&ndash;1:59 pm Central.</p>
-    <p class="note caveat">Historical, hypothetical clear-sky profile; not a forecast.</p>
+  <section class="ins" id="ins-night" aria-labelledby="h-i3">
+    <div class="ins-head">
+      <p class="ins-big" id="big-i3"></p>
+      <div><h2 id="h-i3">The widest gap is after sunset</h2><p class="ins-text" id="txt-i3"></p></div>
+    </div>
+    <div class="ins-chart">
+      <p class="cs-evlabel">Average price gap by hour of day, GRYH minus BUZI, all intervals, $/MWh, Central time</p>
+      <div id="hourchart" class="chartbox"></div>
+      <div class="chart-legend" id="hour-legend"></div>
+      <details class="datatable"><summary>Show the numbers</summary><div class="tablewrap"><table id="hour-table"></table></div></details>
+    </div>
+    <div class="ins-chart ins-sub">
+      <h3 id="h-heat">Month &times; hour detail</h3>
+      <p class="cs-evlabel">Average interval basis, node minus <span translate="no">HB_WEST</span>, $/MWh, Central time</p>
+      <div class="toggle" role="group" aria-label="Node shown in the heatmap" id="heat-toggle"></div>
+      <div id="heat" class="chartbox"></div>
+      <div id="heat-legend" class="legend"></div>
+      <p class="note">Hover or tap a cell for details. Night hours have zero hypothetical solar output, so they show price basis but do not affect solar-weighted figures. Hour 13 = 1:00&ndash;1:59 pm Central.</p>
+    </div>
   </section>
 
-  <section aria-labelledby="h-table">
-    <h2 id="h-table">Comparison table</h2>
+  <section class="ins" id="ins-hedge" aria-labelledby="h-i4">
+    <div class="ins-head">
+      <p class="ins-big" id="big-i4"></p>
+      <div><h2 id="h-i4">A hub-settled hedge leaves the basis with the project</h2><p class="ins-text" id="txt-i4"></p></div>
+    </div>
+    <div class="ins-chart">
+      <p class="cs-evlabel">Basis impact per MW over the window, node minus <span translate="no">HB_WEST</span>, $ per MW-year, 100&nbsp;MW hypothetical profile</p>
+      <div id="hedgechart" class="chartbox"></div>
+    </div>
+  </section>
+
+  <section class="cs-sowhat" aria-labelledby="h-so">
+    <h2 id="h-so">What a developer should take away</h2>
+    <ul id="sowhat" class="sowhat"></ul>
+    <p class="sowhat-cta"><a class="btn primary" href="index.html">Check your own site</a> <a class="btn" href="map.html">See every solar node on the map</a></p>
+  </section>
+
+  <section class="cs-panel" aria-labelledby="h-table">
+    <h2 id="h-table">The numbers behind the story</h2>
+    <p class="hint">Each node is compared with <span translate="no">HB_WEST</span> over the same 15-minute intervals and the same generation denominator. <span class="tag tag-calc">Calculated</span></p>
     <div class="tablewrap"><table id="cmp"></table></div>
   </section>
 
-  <section id="method" aria-labelledby="h-method">
+  <section class="cs-panel" id="method" aria-labelledby="h-method">
     <h2 id="h-method">Method &amp; caveats</h2>
 
     <h3>Formulas <span class="tag tag-calc">Calculated</span></h3>
@@ -67,18 +119,20 @@
       <li><strong>Basis impact</strong> ($) = &Sigma;(MWh &times; basis), over the 12-month window.</li>
       <li><strong>Negative-price share</strong> = share of hypothetical MWh generated in intervals where the node SPP is below zero.</li>
       <li>Generation MWh per interval = MW &times; 0.25 h.</li>
+      <li><strong>On this page only</strong> (display arithmetic in the browser, from exported numbers): gap = GRYH minus BUZI; $ per MW-year = window basis impact &divide; 100 MW; winter share = sum of Nov, Dec and Jan monthly values &divide; sum of all months; hour-of-day gap = interval-weighted mean of the exported month &times; hour averages; &ldquo;after sunset&rdquo; = hours where the profile produces nothing in any month.</li>
     </ul>
 
     <h3>What is sourced, calculated, assumed</h3>
     <ul class="labels">
       <li><span class="tag tag-src">Sourced</span> 15-minute RT SPP for BUZI_SLR_RN, GRYH_SLR_RN and HB_WEST from ERCOT NP6-905-CD. Node zone and voltage from ERCOT NP4-160-SG: both nodes are in LZ_WEST; BUZI is a 345 kV substation (WRASW), GRYH is a 345 kV substation (METSW).</li>
-      <li><span class="tag tag-calc">Calculated</span> Every metric on this page, from the formulas above, computed in the project's Python metrics module and exported to this page unchanged. The browser only formats and plots.</li>
-      <li><span class="tag tag-assume">Assumed</span> The solar profile: hypothetical clear-sky 100 MW AC plant (profile <code>clear-sky-v1</code>, Midland TX, DC/AC ratio 1.3). It ignores clouds, outages, curtailment and degradation, so it <strong>overstates</strong> real output. Both nodes use the identical profile, so the location gap isolates price basis only.</li>
+      <li><span class="tag tag-calc">Calculated</span> Every metric on this page, from the formulas above, computed in the project's Python metrics module and exported to this page unchanged. The browser only formats, subtracts the two nodes, sums months and plots.</li>
+      <li><span class="tag tag-assume">Assumed</span> The solar profile: hypothetical clear-sky 100 MW AC plant (profile <code>clear-sky-v1</code>, Midland TX, DC/AC ratio 1.3). It ignores clouds, outages, curtailment and degradation, so it <strong>overstates</strong> real output. Both nodes use the identical profile, so the location gap isolates price basis only. &ldquo;Winter&rdquo; = Nov, Dec and Jan, a grouping chosen for this story. &ldquo;A year&rdquo; = this 12-month window.</li>
     </ul>
 
     <h3>Caveats</h3>
     <ul>
-      <li>Historical basis is not a forecast and not a curtailment estimate.</li>
+      <li>Historical basis is not a forecast and not a curtailment estimate. New transmission or new plants can change it.</li>
+      <li>Results describe the prices at two ERCOT nodes, not the performance of the plants that connect there, and are not investment advice or a recommendation.</li>
       <li>Missing intervals are never zero-filled. Each metric uses only intervals present for the node, the hub and the profile; coverage (intervals used / expected) is shown. Metrics are withheld, with a reason, if eligible intervals are insufficient.</li>
       <li>Time: UTC is the join key; displays use America/Chicago. Daylight-saving transition days have fewer or more intervals, so expected counts differ by month.</li>
       <li>Nov 2025 is a partial month (3 operating days, Nov 28&ndash;30) and Nov 2026 covers only Nov 1&ndash;27. Compare those bars with care.</li>
@@ -89,9 +143,10 @@
   </section>
 </main>
 
-<footer class="wrap" id="footer"></footer>
+<footer class="site"><div class="wrap" id="footer"></div></footer>
 
-<script src="data.js?v=20261128c"></script>
-<script src="app.js?v=20261128c"></script>
+<script src="data.js?v=20261128e"></script>
+<script src="app.js?v=20261128e"></script>
+<script src="pagehero.js?v=20261128e"></script>
 </body>
 </html>

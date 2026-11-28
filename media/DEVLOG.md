@@ -44,3 +44,9 @@
 - Designer: 12 fixes ("the answer wasn't on the first screen"); engineer applied all 12. Headline now: "GRYH earned $5.41/MWh more than BUZI at the same West Texas hub".
 - Public: github.com/harrisoncho92/ercot-basis-explorer, live at harrisoncho92.github.io/ercot-basis-explorer (Pages via Actions).
 - YouTuber: first Short package (media/shorts/01-ai-lab-solar-basis): 44 s, 10 scenes, KO/EN subtitles, animated scenes.html. Not rendered or posted yet.
+
+## 2026-11-28 · Short 02: "The Lab HQ" (v2 after Harrison's feedback)
+- Feedback on Short 01: "too informational, make it feel like Inside Out HQ." Rebuilt as a character story in media/shorts/02-lab-hq-story (53 s, 8 beats, canvas animation; v1 kept).
+- An orb drops into the HQ, the crew talks over each other, and the Director asks "그래서 우리가 뭘 해야 하죠?". Then Data raids the ERCOT door (35,036/35,040 intervals), the Modeller's LP line goes FULL (basis), blindfolded QA stamps "0 mismatches" (7-day raw recompute), GIS pins 95 nodes (60 at real coordinates, 35 held back), the Designer paints, the Engineer ships, the Director's battery dies and GPT Backup wakes, then the reveal: ~$1.45M/yr (hypothetical 100 MW). It ends on a cliffhanger orb, "발전소를 인수한다고요?"
+- Flag: STATUS.md still says the 12-month QA is running. Confirm sign-off before posting.
+- Capture: media/shorts/02-lab-hq-story/contact_sheet.png
