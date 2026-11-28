@@ -5,7 +5,7 @@
 | 1. Data validation (5-9 h) | **Done** | 7-day MIS sample + 12-month API pull; QA PASS on 7-day; 12-month QA running |
 | 2. Ingest / metrics / tests (10-16 h) | **Mostly done** | API client, ingest (dedupe/revisions), metrics, monthly + month x hour heatmap, 16 tests |
 | 3. Comparison UI / trends / map (14-23 h) | **Mostly done** | Insights page + Map explorer (95 solar RNs x 5 hubs, 49 plant points with evidence); designer + QA review of map pending |
-| 4. Ops / launch (6-12 h) | Blocked | GitHub login needed for public repo + Pages + Actions |
+| 4. Ops / launch (6-12 h) | **Mostly done** | public repo + Pages live; daily-refresh workflow waits for ERCOT_PASSWORD secret; LinkedIn post + Short not published |
 
 ## Data in hand
 - ERCOT Public API: 26 points (HB_WEST, GRYH, FUNS + 23 LZ_WEST solar RNs), 2025-11-28..2026-11-27, raw JSON kept in data/raw/api (download once).

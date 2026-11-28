@@ -37,3 +37,10 @@
 - Built lab/monitor.html: pixel office, 10 desks, live feed from Claude Code hooks; packets fly on handoffs.
 - GPT backup desk: StopFailure(rate_limit) hook -> tools/fallback_to_codex.py -> codex exec with AGENTS.md rules.
 - Short ideas: "My AI lab has a live office cam" (monitor screen recording) · "Texas solar basis map in 20 s".
+
+## 2026-11-28 · Episode 5: ship it
+- GPT backup fixed: Codex sandbox couldn't see Python; `--add-dir <Python>` solved it, GPT logged "GPT backup online" on the monitor.
+- QA audited 49 plant locations: all pass; DIVR/NRTN downgraded high -> medium (EIA point in adjacent county), DRCK county corrected to Rusk.
+- Designer: 12 fixes ("the answer wasn't on the first screen"); engineer applied all 12. Headline now: "GRYH earned $5.41/MWh more than BUZI at the same West Texas hub".
+- Public: github.com/harrisoncho92/ercot-basis-explorer, live at harrisoncho92.github.io/ercot-basis-explorer (Pages via Actions).
+- YouTuber: first Short package (media/shorts/01-ai-lab-solar-basis): 44 s, 10 scenes, KO/EN subtitles, animated scenes.html. Not rendered or posted yet.

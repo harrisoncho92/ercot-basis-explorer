@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 6px 0 #000;white-space:pre-line}
 #sub .en{display:none;font-size:40px;color:#ffe9a8;margin-top:14px;white-space:pre-line;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000}
 body.en #sub .en{display:block}
-#disc{white-space:pre-line;position:absolute;left:0;width:1080px;top:1770px;text-align:center;font-size:27px;color:#7d8bb3;z-index:50;line-height:1.35}
+#disc{white-space:pre-line;box-sizing:border-box;padding:0 30px;position:absolute;left:0;width:1080px;top:1770px;text-align:center;font-size:27px;color:#7d8bb3;z-index:50;line-height:1.35}
 #badge{position:absolute;right:40px;top:60px;z-index:50;font-size:28px;color:#ffd24a;border:4px solid #ffd24a;padding:6px 14px;background:#0f1424}
 #bar{position:absolute;left:0;top:0;height:10px;background:#ffd24a;z-index:60}
 svg text{font-family:"Consolas","Courier New",monospace}
@@ -194,7 +194,7 @@ SC[7]=function(lt){
   var r=rnd(42);
   // Texas-ish blob polygon
   var poly="260,470 560,470 600,640 820,700 900,980 760,1130 620,1230 520,1170 430,980 330,900 190,760 250,640";
-  h+='<svg class="abs" style="left:0;top:0" width="1080" height="1300" viewBox="0 0 1080 1300"><polygon points="'+poly+'" fill="#1b2548" stroke="#3a4a85" stroke-width="6"/>';
+  h+='<svg class="abs" style="left:0;top:-100px" width="1080" height="1300" viewBox="0 0 1080 1300"><polygon points="'+poly+'" fill="#1b2548" stroke="#3a4a85" stroke-width="6"/>';
   // dots: 49 plants, 11 centroid, 35 unmapped
   var kinds=[];for(var i=0;i<49;i++)kinds.push(0);for(i=0;i<11;i++)kinds.push(1);for(i=0;i<35;i++)kinds.push(2);
   var cols=['#5be0a0','#ffd24a','#7d8bb3'];
@@ -209,7 +209,7 @@ SC[7]=function(lt){
     h+='<circle cx="'+pts[i][0].toFixed(0)+'" cy="'+pts[i][1].toFixed(0)+'" r="'+(11*s2)+'" fill="'+cols[k]+'"/>';}}
   h+='</svg>';
   var lg=eo((lt-2.8)/0.6);
-  h+='<div class="abs" style="left:150px;top:1215px;font-size:34px;line-height:1.5;opacity:'+lg+'">'+
+  h+='<div class="abs" style="left:130px;top:1145px;font-size:31px;line-height:1.4;opacity:'+lg+'">'+
   "<span style='color:#5be0a0'>&#9632;</span> 49 plant points (EIA-860M, proxy)<br><span style='color:#ffd24a'>&#9632;</span> 11 county centroids &nbsp;&nbsp;<span style='color:#7d8bb3'>&#9632;</span> 35 unmapped</div>";
   return h;
 };
@@ -226,7 +226,7 @@ SC[8]=function(lt){
   h+=person(480,860,'#ff6b5e',12,Math.sin(lt*7)*3);
   var q=eo((lt-1.4)/0.8);
   h+='<div class="abs c big gold" style="top:1070px;font-size:72px;opacity:'+q+'">own recompute</div>'+
-     '<div class="abs c tag" style="top:1160px;font-size:40px;opacity:'+q+'">0 mismatches &rarr; <span class="pos">PASS</span></div>';
+     '<div class="abs c tag" style="top:1160px;font-size:40px;opacity:'+q+'">672/672 intervals matched &rarr; <span class="pos">PASS</span></div>';
   return h;
 };
 /* 10 CTA */
@@ -266,4 +266,5 @@ else{var t0=performance.now();(function loop(now){var t=start+(now-t0)/1000;if(w
 window.freeze=function(t){window.__freeze=1;render(t);};
 </script>
 </body></html>
+
 

@@ -58,3 +58,6 @@
 {"agent": "engineer", "status": "working", "kind": "handoff", "msg": "fixes 1-12 applied", "to": "designer", "ts": "2026-11-28T18:16:56+00:00"}
 {"agent": "engineer", "status": "done", "kind": "status", "msg": "design fixes done", "ts": "2026-11-28T18:16:56+00:00"}
 {"ts":"2026-11-28T18:18:20+00:00","agent":"engineer","status":"working","kind":"status","msg":"first public push: repo + Pages"}
+{"agent": "youtuber", "status": "working", "kind": "status", "msg": "short01: scenes.html done, writing storyboard + render.md", "ts": "2026-11-28T18:18:49+00:00"}
+{"ts":"2026-11-28T18:19:37+00:00","agent":"engineer","status":"working","kind":"status","msg":"pushed v0.1 (145 files); waiting for Pages deploy"}
+{"agent": "youtuber", "status": "done", "kind": "status", "msg": "short01 package done: storyboard, SRT ko/en, scenes.html, render.md", "ts": "2026-11-28T18:19:51+00:00"}
