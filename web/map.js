@@ -539,4 +539,15 @@
 
   refresh();
   window.__map = { map: map, state: state, select: select };
+
+  /* deep link from Site check: map.html#node=ID&hub=HB_X (display only) */
+  (function () {
+    var q = {}; location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) q[p[0]] = decodeURIComponent(p[1] || ''); });
+    if (q.hub && HUBS.indexOf(q.hub) >= 0) { state.hub = q.hub; hubSel.value = q.hub; refresh(); }
+    if (q.node && BYID[q.node]) {
+      select(q.node, 'link');
+      var n = BYID[q.node];
+      if (n.lat != null && n.lon != null && n.type !== 'unmapped') map.setView([n.lat, n.lon], 8);
+    }
+  })();
 })();

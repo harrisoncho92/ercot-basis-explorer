@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is LMP? | ERCOT Basis Explorer</title>
+<meta name="description" content="Interactive teaching model: why nodal electricity prices (LMPs) differ, what basis is, and how a full transmission line causes both negative basis and solar curtailment. A small DC optimal power flow solved as a linear program in your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lmp.css">
+</head>
+<body class="lmp-page">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Pages"><div class="wrap">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
+  <a class="nl" href="index.html">Site check</a>
+  <a class="nl" href="map.html">Map explorer</a>
+  <a class="nl" href="insights.html">Insights</a>
+  <a class="nl" href="lmp.html" aria-current="page">What is LMP?</a>
+</div></nav>
+
+<header class="wrap wide page-head lmp-head">
+  <h1>What is LMP?</h1>
+  <p class="lmp-lede">A <strong>locational marginal price (LMP)</strong> is what it costs the grid to serve <em>one more MW</em> at one spot. While no line is full, the next MW anywhere comes from the same plant, so every spot has the same price. When a line fills up, the next MW must come from a different plant on each side, so prices split. <strong>Basis = your node&rsquo;s price &minus; the hub&rsquo;s price.</strong></p>
+  <ol class="lmp-steps" aria-label="LMP in three steps">
+    <li><strong>No line full</strong> &rarr; one price everywhere, basis $0.</li>
+    <li><strong>A line fills up</strong> &rarr; each side has its own &ldquo;next MW&rdquo; plant, so prices split.</li>
+    <li><strong>Basis</strong> = node LMP &minus; hub LMP. Negative when your side has too much cheap power.</li>
+  </ol>
+  <p class="banner quiet" role="note"><span class="tag tag-assume">Assumed</span> Teaching model: a fictional 3&ndash;6 bus grid solved live in your browser (DC power flow written as a linear program). Not ERCOT data and not a forecast; plant sizes, offers and loads are made up. <a href="#lmp-caveats">Caveats</a>.</p>
+</header>
+
+<main id="main" class="wrap wide">
+  <noscript><p class="banner">This page needs JavaScript: the prices are computed live by a small linear-program solver.</p></noscript>
+
+  <section class="lmp-scen" aria-labelledby="h-scen">
+    <h2 id="h-scen">Pick a scenario</h2>
+    <div class="lmp-scenbtns" id="lmp-scenarios" role="group" aria-label="Preset scenarios"></div>
+    <p class="hint" id="lmp-scen-desc" aria-live="polite"></p>
+  </section>
+
+  <div class="lmp-layout">
+    <section class="lmp-diagram card" aria-labelledby="h-diag">
+      <div class="lmp-diag-head">
+        <h2 id="h-diag">The grid right now</h2>
+        <div class="lmp-sun" role="group" aria-label="Solar availability for all solar plants">
+          <span class="lmp-sun-label">Solar:</span>
+          <button type="button" class="btn small" data-sun="1">Sunny noon</button>
+          <button type="button" class="btn small" data-sun="0.4">Cloudy</button>
+          <button type="button" class="btn small" data-sun="0">Night</button>
+        </div>
+      </div>
+      <div class="lmp-svgbox" id="lmp-svgbox">
+        <svg id="lmp-svg" role="img" aria-labelledby="lmp-svg-title lmp-svg-desc" xmlns="http://www.w3.org/2000/svg"><title id="lmp-svg-title">One-line diagram</title><desc id="lmp-svg-desc"></desc></svg>
+      </div>
+      <div class="lmp-legend" id="lmp-legend"></div>
+      <p class="hint">Tap or click a bus to explain its price. Drag a bus to tidy the drawing. The same numbers are in the tables.</p>
+    </section>
+
+    <aside class="lmp-panel card" aria-labelledby="h-panel">
+      <h2 id="h-panel">Why the prices differ</h2>
+      <div class="lmp-explain" id="lmp-explain" aria-live="polite"></div>
+      <h3>Price at each bus <span class="tag tag-calc">Calculated</span></h3>
+      <div class="tablewrap"><table class="lmp-table" id="lmp-bus-table"></table></div>
+      <h3>Lines</h3>
+      <div class="tablewrap"><table class="lmp-table" id="lmp-line-table"></table></div>
+      <h3>Curtailment</h3>
+      <div id="lmp-curt"></div>
+      <h3>Totals for this hour</h3>
+      <dl class="lmp-totals" id="lmp-totals"></dl>
+    </aside>
+  </div>
+
+  <section aria-labelledby="h-edit" class="lmp-edit">
+    <h2 id="h-edit">Edit the grid</h2>
+    <p class="hint">Every change re-solves the model instantly. Up to 6 buses. Offers are $/MWh; solar and wind can bid negative (for example &minus;$20 when they earn a tax credit per MWh).</p>
+    <div id="lmp-controls"></div>
+  </section>
+
+  <section aria-labelledby="h-lp">
+    <details class="disc lmp-lpbox" id="lmp-lpdetails">
+      <summary><span id="h-lp">The LP behind this</span> <span class="sum-sub">decision variables, objective, constraints, and the DMD link: primal = dispatch, dual = prices</span></summary>
+      <div class="disc-body" id="lmp-lp"></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-same" class="lmp-same">
+    <h2 id="h-same">Basis and curtailment: same cause, different things</h2>
+    <p>Both usually come from the <strong>same binding constraint</strong> (a full export line), but they are not the same thing. <strong>Basis</strong> is a price gap in $/MWh on every MWh you sell. <strong>Curtailment</strong> is volume you never get to sell, in MW. You can have one without the other:</p>
+    <div class="lmp-examples">
+      <div class="card lmp-ex">
+        <h3>Basis, no curtailment</h3>
+        <p id="lmp-ex1-text">The West export line is full, but the plant that backs off in the West is a gas unit at $28, not the solar farm. West LMP = $28, Hub = $45, so basis is &minus;$17/MWh while solar runs flat out.</p>
+        <button type="button" class="btn small" data-scenario="basisOnly">Load this example</button>
+      </div>
+      <div class="card lmp-ex">
+        <h3>Curtailment, no basis</h3>
+        <p id="lmp-ex2-text">A mild spring noon: too much solar everywhere and no line is full. Every bus clears at &minus;$15, basis is $0, yet 350 MW of solar is curtailed. That is system oversupply, not location.</p>
+        <button type="button" class="btn small" data-scenario="curtOnly">Load this example</button>
+      </div>
+    </div>
+    <p class="hint">Scenario 2 (&ldquo;West Texas solar at noon&rdquo;) has both: a &minus;$65/MWh basis <em>and</em> 150 MW curtailed. The example numbers above are what this page&rsquo;s solver returns for those presets. <span class="tag tag-calc">Calculated</span></p>
+  </section>
+
+  <section id="lmp-caveats" aria-labelledby="h-cav">
+    <h2 id="h-cav">How this model works, and what it leaves out</h2>
+    <ul>
+      <li><span class="tag tag-calc">Calculated</span> Dispatch = the cheapest set of plant outputs that meets every load without overloading any line (a linear program, solved in your browser with a two-phase simplex method). LMP at a bus = increase in total cost when that bus&rsquo;s load rises by 1 MW (the model re-solves). Line shadow price = cost saved if that line could carry 1 MW more. Basis = bus LMP &minus; hub LMP.</li>
+      <li><span class="tag tag-assume">Assumed</span> The network, plant sizes, offers and loads are invented for teaching. Lines use a DC power-flow approximation: no losses, no voltage or reactive-power limits. Power splits over parallel paths by reactance (that is what causes loop flow). One snapshot hour: no ramping, start-up costs, minimum output, reserves or storage.</li>
+      <li><span class="tag tag-assume">Assumed</span> If load cannot be served, it is &ldquo;shed&rdquo; at a value of lost load of $5,000/MWh, so the model always has an answer; LMP then reads $5,000.</li>
+      <li><span class="tag tag-assume">Assumed</span> The price is &ldquo;the next whole MW&rdquo;. If that step crosses a plant&rsquo;s limit, the LMP shown is the average cost over that MW.</li>
+      <li>The rest of this site uses real ERCOT 15-minute settlement point prices. This page only shows how such prices form; it does not estimate any real node&rsquo;s basis or curtailment.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap wide lmp-foot"><p>ERCOT Basis Explorer &middot; &ldquo;What is LMP?&rdquo; teaching model. Code: <code>web/lmp_model.js</code> (solver) and <code>web/lmp.js</code> (page); solver tests: <code>tests/lmp_test.html</code>.</p></footer>
+
+<script src="lmp_model.js"></script>
+<script src="lmp.js"></script>
+</body>
+</html>

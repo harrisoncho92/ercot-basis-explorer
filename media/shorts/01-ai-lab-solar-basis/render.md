@@ -54,7 +54,7 @@ Retakes: open `?scene=N` and record just that scene.
 ## Publish checklist (Harrison approves first; nothing has been uploaded or posted)
 - [ ] Numbers re-checked against `data/exports/12m_BUZI_GRYH_vs_HB_WEST/summary.json`: solar-weighted basis BUZI -3.72 and GRYH +1.69 $/MWh; impacts -$998,022 and +$453,086; gap $1,451,109 (hook shows ~$1.45M); 35,036 of 35,040 intervals. If the export is re-run and values change, update `scenes.html`, the SRTs and `storyboard.md`.
 - [ ] Counts re-checked against `data/geo/MATCHING_REPORT.md`: 95 nodes, 49 plant points (38 high + 11 medium), 11 county centroids, 35 unmapped. Agent count matches the CLAUDE.md team table (director + 8 agents, GPT backup desk).
-- [ ] Scene 9 QA claim checked against `.claude/agents/qa.md` and DEVLOG Episode 2 (672/672 intervals x 3 points, 0 mismatches).
+- [ ] Scene 9 QA claim checked against `.claude/agents/qa.md` and DEVLOG Episode 2 (35,036/35,036 intervals x 3 points, 0 mismatches).
 - [ ] Caveats visible in the video and repeated in the caption: historical window 2025-11-28 to 2026-11-27 (not a forecast, not a curtailment estimate); hypothetical clear-sky-v1 100 MW profile, not a real plant's output; plant location is an EIA-860M proxy and the scene 8 map is schematic, not real coordinates.
 - [ ] No employer-confidential information, no client or consultant names or real report content (scene 2 uses the placeholder "$ ??.?/MWh").
 - [ ] MIT: the video uses the text "MIT DMD" only, no logo, seal or course material, and the footer says it is not an official MIT product. Check MIT name/logo use guidelines and the course's AI/disclosure rules before publishing; remove the mention if unsure.

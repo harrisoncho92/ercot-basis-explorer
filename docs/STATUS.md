@@ -23,3 +23,13 @@
 - QA: 11 medium-confidence location matches (MLB, FIVEW, DRCK, MRKM, BUZI, GRYH, PINN, TUL, FWLR...).
 - designer: review Insights + Map explorer (1440 / 390 px), layer-control icon.
 - Ops: GitHub login -> public repo, Pages, daily Actions refresh.
+
+## Queued after current work: Virtual Plant (web/plant/)
+- Fictional "Harrison Solar 1", 100 MWac at a real West Texas node (default near GRYH_SLR_RN), always running for 20 years (deterministic time-based sim, no server; GitHub Actions refresh live price + weather JSON every 15 min).
+- Real: node prices (ERCOT), weather/irradiance (Open-Meteo). Simulated (labeled): faults, O&M dispatch, work orders, AM visits, degradation, inverter replacement, time-machine slider.
+- Experience first (Harrison: "the feeling of actually being there matters most"): Minecraft-like voxel world in the browser (Three.js, vendored) with walkable site tour, sun/cloud shadows, O&M truck, clickable equipment; SCADA-style dashboard; optional AM decision cards. Optional later: export to a real Minecraft world/plugin.
+- Hard rules: "SIMULATED" everywhere, fictional name, assumptions cited.
+- Launch hook (Harrison): LinkedIn 'I acquired a power plant' - must say it's virtual in the first line/image (e.g. 'I just acquired a 100 MW solar plant in West Texas. (It's virtual, but the prices are real.)'). UX quality is the #1 acceptance criterion.
+- Scope expansion (Harrison): it's a power-company operating game. Shared core = PF engine (pro forma module): capital stack (term loan w/ DSCR sculpting, tax equity ITC/PTC flip, sponsor equity), monthly cash waterfall on REAL node prices (basis + curtailment), DSCR tests / lock-ups / reserves, events (congestion, inverter failures, hail + insurance, hedge settlement losses), finance-team meetings for refinancing (real SOFR/Treasury from FRED), PPA/hedge renewals, repowering, exit; scoreboard (equity IRR, distributions, DSCR, availability, lender report).
+- Build order after current work: 1) PF engine (pro forma) 2) Virtual Plant dashboard + event engine 3) voxel 3D site 4) finance-team / AM decision cards.
+- Director to add proactively (Harrison: "add what I missed"): interconnection/POI + ERCOT registration costs, land lease & property tax, insurance renewals, merchant tail after PPA, battery add-on (solar+storage retrofit), panel/inverter warranty claims, vegetation & soiling cleaning economics, hail/storm risk, ERCOT market rule changes (e.g. RTC+B, firming), wildlife/permit compliance, community relations, decommissioning reserve (ARO), annual lender/tax-equity reporting and audits, tax credit transferability, staff hiring/turnover for O&M, cyber/SCADA outage.

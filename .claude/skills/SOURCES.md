@@ -11,3 +11,4 @@ Downloaded 2026-11-28. Reviewed for unsafe instructions before use. Re-review on
 | cartography | https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/cartography/references/web-maps.md | MIT | 1 files |
 | map-export-qa | https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/map-export-qa/ | MIT | 1 files |
 | crs-and-measurements | https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/crs-and-measurements/SKILL.md | MIT | 1 files |
+| frontend-design, web-design-guidelines, webapp-testing, theme-factory | copied from Harrison's account skills (C:\Users\harri\.aside\u\0\skills\user) 2026-11-28 | see each SKILL.md | - |

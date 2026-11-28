@@ -63,3 +63,26 @@
 {"agent": "youtuber", "status": "done", "kind": "status", "msg": "short01 package done: storyboard, SRT ko/en, scenes.html, render.md", "ts": "2026-11-28T18:19:51+00:00"}
 {"ts":"2026-11-28T18:22:06+00:00","agent":"engineer","status":"done","kind":"handoff","msg":"v0.1 live on GitHub Pages","to":"youtuber"}
 {"ts":"2026-11-28T18:22:06+00:00","agent":"director","status":"done","kind":"status","msg":"v0.1 launched; waiting on ERCOT_PASSWORD secret + post approval"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Starting: reading brief + researching UI references", "ts": "2026-11-28T18:31:33+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Hero photo chosen (Big Star Solar + substation, Bastrop TX, CC-BY-4.0); reviewing reference products", "ts": "2026-11-28T18:32:41+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Research done: 6 references (Electricity Maps, Grid Status, Interconnection.fyi, Modo, Network Map, SaaSFrame); writing DESIGN_SYSTEM.md", "ts": "2026-11-28T18:33:32+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "DESIGN_SYSTEM.md written; adding revenue-stack card (hub -> basis -> curtailment soon -> realized, per MW-yr) + Solar|Wind(soon) toggle per director", "ts": "2026-11-28T18:36:18+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "Starting What is LMP? tab: DC-OPF LP + solver tests", "ts": "2026-11-28T18:38:49+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Shared stylesheet = web/styles.css (lmp.html will inherit); nav adds 'What is LMP?'", "ts": "2026-11-28T18:39:04+00:00"}
+{"ts":"2026-11-28T18:40:43+00:00","agent":"director","status":"working","kind":"status","msg":"new scope: curtailment (60d SCED), What is LMP tab, pin-drop redesign"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED start", "ts": "2026-11-28T18:40:49+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Site check landing built (pin->snap->verdict, revenue stack, monthly+hourly charts, alternatives); desktop pass 1 fixes in", "ts": "2026-11-28T18:45:20+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "LP solver tests passing: 21/21 (7 LP, 12 DC-OPF, fuzz 300 nets)", "ts": "2026-11-28T18:45:28+00:00"}
+{"agent": "designer", "status": "working", "kind": "status", "msg": "Mobile pass (390px) done on all 3 pages; Insights + Map explorer restyled to shared styles.css; final verification", "ts": "2026-11-28T18:48:41+00:00"}
+{"agent": "designer", "status": "working", "kind": "handoff", "msg": "Site check ready", "to": "qa", "ts": "2026-11-28T18:49:14+00:00"}
+{"agent": "designer", "status": "done", "kind": "status", "msg": "Site check landing + shared styles.css + restyled Map explorer/Insights; nav incl. What is LMP?", "ts": "2026-11-28T18:49:14+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 26/295 days", "ts": "2026-11-28T18:52:16+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 51/295 days", "ts": "2026-11-28T18:54:00+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 76/295 days", "ts": "2026-11-28T18:55:32+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 101/295 days", "ts": "2026-11-28T18:57:15+00:00"}
+{"agent": "modeller", "status": "working", "kind": "status", "msg": "LMP tab UI built: SVG one-line, 4 presets + 2 examples, LP box; 390px OK", "ts": "2026-11-28T18:58:04+00:00"}
+{"agent": "modeller", "status": "working", "kind": "handoff", "msg": "LMP tab ready", "to": "qa", "ts": "2026-11-28T18:58:04+00:00"}
+{"agent": "modeller", "status": "done", "kind": "status", "msg": "LMP tab ready for QA (tests/lmp_test.html 22/22)", "ts": "2026-11-28T18:58:05+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 126/295 days", "ts": "2026-11-28T18:58:48+00:00"}
+{"agent": "pm", "status": "working", "kind": "status", "msg": "PM: reading docs to build product backlog", "ts": "2026-11-28T18:59:46+00:00"}
+{"agent": "data-scientist", "status": "working", "kind": "status", "msg": "SCED 151/295 days", "ts": "2026-11-28T19:00:54+00:00"}

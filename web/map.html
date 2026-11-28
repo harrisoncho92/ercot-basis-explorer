@@ -7,16 +7,17 @@
 <meta name="description" content="Map of ERCOT solar resource nodes colored by historical solar-weighted basis versus a selected hub. Plant locations are a proxy for the electrical node.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="map.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="topnav" aria-label="Pages"><div class="wrap">
-  <span class="brand"><span class="bl">ERCOT </span>Basis Explorer</span>
-  <a href="index.html">Insights</a>
-  <a href="map.html" aria-current="page">Map explorer</a>
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
+  <a class="nl" href="index.html">Site check</a>
+  <a class="nl" href="map.html" aria-current="page">Map explorer</a>
+  <a class="nl" href="insights.html">Insights</a>
+  <a class="nl" href="lmp.html">What is LMP?</a>
 </div></nav>
-<header class="wrap wide">
+<header class="wrap wide page-head">
   <h1 class="maph1">Where Texas solar nodes earn more or less than the hub</h1>
   <p class="question" id="takeaway">Blue = earned less than the hub, orange = earned more.</p>
   <p class="meta" id="meta"></p>
@@ -53,7 +54,7 @@
     <div class="fadewrap"><div class="tablewrap" id="tblwrap" tabindex="0" role="region" aria-label="All nodes table, scrolls horizontally"><table id="tbl"></table></div></div>
   </section>
 
-  <section aria-labelledby="h-notes">
+  <section aria-labelledby="h-notes" class="notes-sec">
     <h2 id="h-notes">Sources and caveats</h2>
     <p class="hint" id="calcmeta"></p>
     <ul>

@@ -16,8 +16,8 @@ Read PLAN.md first. It is the product spec. This file is how the lab works.
 | data-scientist | sonnet | ERCOT fetch, raw retention, normalization, mapping, coverage reports | change metric definitions |
 | qa | opus | independent recompute from raw data, tests, release checks | read src/ before writing its own recompute |
 | engineer | sonnet | repo, CI, GitHub Actions daily refresh, web app build, deploy | change numbers |
-| designer | sonnet | screenshot review, visual spec, accessibility | edit code (gives a fix list to engineer) |
-| pm | haiku | docs/STATUS.md, docs/DECISIONS.md, short summaries for Harrison | make decisions |
+| designer | opus | references, design system, UX flows, builds the visual layer in web/ | change numbers or formulas |
+| pm | opus | product backlog + roadmap, thinks through Harrison's ideas, adds what he missed, STATUS/DECISIONS | build or change numbers |
 | gis-engineer | sonnet | node/plant locations with evidence, boundaries, Map Explorer tab | place a node from its name alone |
 | youtuber | sonnet | media/DEVLOG.md, captures, Shorts storyboard, subtitles, animated explainer | publish anything |
 

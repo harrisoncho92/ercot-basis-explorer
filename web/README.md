@@ -16,7 +16,11 @@ The script only repackages those files as `window.BASIS_DATA = {summary, heatmap
 `data.js` is committed so the page works without running Python.
 
 ## Files
-- `index.html`, `styles.css`, `app.js`: the page
+- `index.html` + `sitecheck.js`: Site check landing (pin -> nearest node -> verdict, revenue stack, monthly/hourly charts, alternatives). Reads `map_data.js`, `geo/node_locations.js`, `geo/tx_counties.js`.
+- `insights.html` + `app.js` + `data.js`: Insights (BUZI vs GRYH story; was `index.html`)
+- `map.html` + `map.js`: Map explorer (deep link `map.html#node=ID&hub=HB_X`)
+- `styles.css`: the one shared design system for every page (see `docs/DESIGN_SYSTEM.md`)
+- `assets/`: hero photo + `CREDITS.md`
 - `data.js`: generated data
 - `build_data.py`: generator (Python stdlib only)
 
@@ -24,3 +28,8 @@ The script only repackages those files as `window.BASIS_DATA = {summary, heatmap
 - Missing or withheld metrics render as "n/a" or "Withheld" with the reason, never as zero.
 - Map is not included until node coordinates have a cited source.
 - Nodes are fixed to BUZI_SLR_RN and GRYH_SLR_RN. To add nodes, edit `NODES` and `COLOR` in `app.js`.
+
+## What is LMP? (lmp.html)
+- `lmp.html`, `lmp.css` (scoped `.lmp-*`), `lmp.js` (page), `lmp_model.js` (LP solver + DC-OPF, no DOM).
+- Fictional teaching network solved live in the browser; no data files. Definitions: docs/DATA_CONTRACT.md, section "LMP teaching model".
+- Solver tests: open `tests/lmp_test.html` in a browser (expects `../web/lmp_model.js`).

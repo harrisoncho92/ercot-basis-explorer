@@ -3,93 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ERCOT Basis Explorer</title>
-<meta name="description" content="Same solar plant, two West Texas nodes: how much more (or less) than the hub would it have earned? Historical ERCOT 15-minute RT SPP basis.">
+<title>Site check | ERCOT Basis Explorer</title>
+<meta name="description" content="Drop a pin anywhere in Texas and see whether the nearest ERCOT solar node historically paid more or less than its hub, in $/MWh and $ per year for your plant size.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#search-input">Skip to site search</a>
 <nav class="topnav" aria-label="Pages"><div class="wrap">
-  <span class="brand"><span class="bl">ERCOT </span>Basis Explorer</span>
-  <a href="index.html" aria-current="page">Insights</a>
-  <a href="map.html">Map explorer</a>
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
+  <a class="nl" href="index.html" aria-current="page">Site check</a>
+  <a class="nl" href="map.html">Map explorer</a>
+  <a class="nl" href="insights.html">Insights</a>
+  <a class="nl" href="lmp.html">What is LMP?</a>
 </div></nav>
-<header class="wrap">
-  <h1 id="headline">Same solar plant, two West Texas nodes</h1>
-  <p class="question">Same solar plant, two West Texas nodes: how much more (or less) than the hub would it have earned?</p>
-  <p class="sub">Window: Nov 28, 2025 &ndash; Nov 27, 2026 (operating days, America/Chicago) &middot; Hub: <strong>HB_WEST</strong> &middot; Price: ERCOT NP6-905-CD 15-minute RT SPP</p>
-  <p class="banner" role="note">Historical results on a <strong>hypothetical</strong> clear-sky 100 MW solar profile. Not a forecast, not a curtailment estimate. See <a href="#method">method &amp; caveats</a>.</p>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span><span id="kicker-text">ERCOT solar site check</span></p>
+    <h1>Drop a pin. See if the grid pays you <em>more or less</em> than the hub.</h1>
+    <p class="lede">Pick a spot where you would build solar in Texas. We match it to the nearest ERCOT solar node and show what that node historically earned versus its hub, for your plant size.</p>
+    <div class="search" role="search">
+      <label for="search-input" class="sr">Search a Texas county, city, solar plant or node, or paste latitude, longitude</label>
+      <div class="searchbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" spellcheck="false" placeholder="County, city, plant, or 31.42, -103.49">
+        <button class="btn primary" type="button" id="search-go"><span class="bt">Check site</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul id="search-list" class="listbox" role="listbox" aria-label="Search suggestions" hidden></ul>
+    </div>
+    <div class="examples"><span>Try</span>
+      <button type="button" class="chip" data-q="Odessa">Odessa</button>
+      <button type="button" class="chip" data-q="Hill County">Hill County</button>
+      <button type="button" class="chip" data-q="Milam County">Milam County</button>
+      <button type="button" class="chip" data-q="32.05, -97.13">32.05, -97.13</button>
+      <a class="chip" href="#sc-map">or tap the map &darr;</a>
+    </div>
+    <div class="hero-stats" id="hero-stats" aria-live="off"></div>
+  </div>
+  <p class="credit">Photo: Big Star Solar, Bastrop County, TX &middot; <a href="https://commons.wikimedia.org/wiki/File:Big_Star_Solar_Project_Bastrop_County_Texas_2025.jpg">Nv8200p</a>, CC BY 4.0</p>
 </header>
 
-<main id="main" class="wrap">
-  <noscript><p class="banner">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<main id="main" class="wrap wide">
+  <p class="banner" id="data-missing" role="alert" hidden>The metrics file <code>map_data.js</code> did not load, so no basis values can be shown. Search and the map still work.</p>
 
-  <section aria-labelledby="h-cards">
-    <h2 id="h-cards">12-month summary</h2>
-    <p class="hint">Each node is compared with HB_WEST over the same 15-minute intervals and the same generation denominator. <span class="tag tag-calc">Calculated</span></p>
-    <div id="cards" class="cards"></div>
-  </section>
+  <div class="workspace">
+    <div class="card mapcard">
+      <div id="sc-map" role="application" aria-label="Map of Texas. Click or tap to drop a pin where you would build. Arrow keys pan the map; use the Drop pin at map center button to drop a pin with the keyboard."></div>
+      <p class="maphint" id="maphint">Click anywhere in Texas to drop a pin</p>
+      <p class="warn tilenote" id="tile-note" hidden>Basemap tiles could not load. County outlines and nodes are still shown.</p>
+      <div class="maptools">
+        <button type="button" class="btn small" id="pin-center">Drop pin at map center</button>
+        <a class="btn small primary seeresult" id="see-result" href="#result" hidden>See result &darr;</a>
+      </div>
+      <div class="maplegend" id="maplegend" aria-hidden="true"></div>
+    </div>
 
-  <section aria-labelledby="h-monthly">
-    <h2 id="h-monthly">Monthly solar-weighted basis</h2>
-    <p class="hint">Node minus HB_WEST, weighted by hypothetical solar MWh, in $/MWh. Positive = node earned more than the hub.</p>
-    <div id="monthly" class="chartbox"></div>
-    <p class="note" id="monthly-note"></p>
-    <p class="note caveat">Historical, hypothetical clear-sky profile; not a forecast.</p>
-  </section>
+    <div class="result" id="result" tabindex="-1" aria-live="polite">
+      <div class="card rc" id="rc"></div>
+    </div>
+  </div>
 
-  <section aria-labelledby="h-heat">
-    <h2 id="h-heat">Month &times; hour heatmap</h2>
-    <p class="hint">Average interval basis (node &minus; HB_WEST, $/MWh) by month and hour of day, Central time (America/Chicago). Blue = node below hub, orange = node above hub, white = 0.</p>
-    <div class="toggle" role="group" aria-label="Select node for heatmap" id="heat-toggle"></div>
-    <div id="heat" class="chartbox"></div>
-    <div id="heat-legend" class="legend"></div>
-    <p class="note">Hover or tap a cell for details (month, hour, average basis, solar-weighted basis). Night hours have zero hypothetical solar output, so they show price basis but do not affect solar-weighted figures. Hour 13 = 1:00&ndash;1:59 pm Central.</p>
-    <p class="note caveat">Historical, hypothetical clear-sky profile; not a forecast.</p>
-  </section>
+  <div class="below" id="below" hidden>
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-month" style="margin:0">
+        <div class="panel-h"><h2 id="h-month">Month by month</h2><span class="muted" id="month-sub" style="font-size:13px"></span></div>
+        <p class="hint" style="margin-top:0">Solar-weighted basis, node minus hub, $/MWh. Above zero = the node earned more than the hub that month.</p>
+        <div class="chart" id="month-chart"></div>
+        <div class="chart-legend" id="month-legend"></div>
+        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast.</p>
+      </section>
+      <section class="card" aria-labelledby="h-hour" style="margin:0">
+        <div class="panel-h"><h2 id="h-hour">When basis bites</h2><span class="muted" style="font-size:13px">hour of day, Central time</span></div>
+        <p class="insight" id="hour-insight"></p>
+        <div class="chart" id="hour-chart"></div>
+        <div class="chart-legend" id="hour-legend"></div>
+        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast.</p>
+      </section>
+    </div>
 
-  <section aria-labelledby="h-table">
-    <h2 id="h-table">Comparison table</h2>
-    <div class="tablewrap"><table id="cmp"></table></div>
-  </section>
+    <section class="card" aria-labelledby="h-alt">
+      <div class="panel-h"><h2 id="h-alt">Nearby alternatives</h2><span class="muted" id="alt-sub" style="font-size:13px"></span></div>
+      <p class="insight" id="alt-insight"></p>
+      <ul class="alts" id="alts"></ul>
+      <p class="note caveat">Straight-line distance from your pin. Each node is compared with the hub on its own common intervals (coverage at least 95%), so small gaps can reflect a few missing intervals.</p>
+    </section>
+  </div>
 
-  <section id="method" aria-labelledby="h-method">
-    <h2 id="h-method">Method &amp; caveats</h2>
-
-    <h3>Formulas <span class="tag tag-calc">Calculated</span></h3>
-    <ul class="formulas">
-      <li><strong>Interval basis</strong> ($/MWh) = node SPP &minus; hub SPP, per 15-minute interval.</li>
-      <li><strong>Simple average basis</strong> ($/MWh) = unweighted mean of interval basis.</li>
-      <li><strong>Solar-weighted basis</strong> ($/MWh) = &Sigma;(MWh &times; basis) / &Sigma;MWh.</li>
-      <li><strong>Node capture price</strong> ($/MWh) = &Sigma;(MWh &times; node SPP) / &Sigma;MWh. Hub capture price is the same with hub SPP.</li>
-      <li><strong>Basis impact</strong> ($) = &Sigma;(MWh &times; basis), over the 12-month window.</li>
-      <li><strong>Negative-price share</strong> = share of hypothetical MWh generated in intervals where the node SPP is below zero.</li>
-      <li>Generation MWh per interval = MW &times; 0.25 h.</li>
-    </ul>
-
-    <h3>What is sourced, calculated, assumed</h3>
-    <ul class="labels">
-      <li><span class="tag tag-src">Sourced</span> 15-minute RT SPP for BUZI_SLR_RN, GRYH_SLR_RN and HB_WEST from ERCOT NP6-905-CD. Node zone and voltage from ERCOT NP4-160-SG: both nodes are in LZ_WEST; BUZI is a 345 kV substation (WRASW), GRYH is a 345 kV substation (METSW).</li>
-      <li><span class="tag tag-calc">Calculated</span> Every metric on this page, from the formulas above, computed in the project's Python metrics module and exported to this page unchanged. The browser only formats and plots.</li>
-      <li><span class="tag tag-assume">Assumed</span> The solar profile: hypothetical clear-sky 100 MW AC plant (profile <code>clear-sky-v1</code>, Midland TX, DC/AC ratio 1.3). It ignores clouds, outages, curtailment and degradation, so it <strong>overstates</strong> real output. Both nodes use the identical profile, so the location gap isolates price basis only.</li>
-    </ul>
-
-    <h3>Caveats</h3>
-    <ul>
-      <li>Historical basis is not a forecast and not a curtailment estimate.</li>
-      <li>Missing intervals are never zero-filled. Each metric uses only intervals present for the node, the hub and the profile; coverage (intervals used / expected) is shown. Metrics are withheld, with a reason, if eligible intervals are insufficient.</li>
-      <li>Time: UTC is the join key; displays use America/Chicago. Daylight-saving transition days have fewer or more intervals, so expected counts differ by month.</li>
-      <li>Nov 2025 is a partial month (3 operating days, Nov 28&ndash;30) and Nov 2026 covers only Nov 1&ndash;27. Compare those bars with care.</li>
-      <li>Basis impact is an illustration for a 100 MW profile, not a PPA valuation. Real contracts depend on settlement point, negative-price clauses and paid-for generation.</li>
-      <li>Locations: see the <a href="map.html">Map explorer</a>. Points are EIA-860M plant locations matched to ERCOT nodes by county, MW and name evidence (a proxy for the electrical node); node locations are never inferred from names alone.</li>
-      <li>Market data terms of use are being confirmed separately from this code.</li>
-    </ul>
+  <section aria-labelledby="h-learn" style="margin-top:40px">
+    <p class="eyebrow">New to this?</p>
+    <h2 id="h-learn">Basis in 60 seconds</h2>
+    <details class="disc" id="what-basis">
+      <summary>What is basis? <span class="sum-sub">and why solar-weighted</span></summary>
+      <div class="disc-body">
+        <p>A solar plant in ERCOT is paid the price at its own <strong>node</strong> (where it connects to the grid). Many contracts and hedges settle at a <strong>hub</strong>, an average of many nodes. <strong>Basis</strong> is the difference, node price minus hub price, in $/MWh. Negative basis means your plant earned less than the hub; positive means more. It is mostly driven by transmission congestion: when lines out of an area are full, local prices drop.</p>
+        <p>Basis changes every 15 minutes, so what matters is basis <em>when the sun is shining</em>. We weight each interval by how much a solar plant would produce in it.</p>
+        <p class="eyebrow" style="margin-top:16px">Worked example (the project's hand-check)</p>
+        <div class="explain-ex">
+          <div class="tile"><div class="tl">Interval 1</div><div class="tv">10 MWh</div><div class="ts">basis <span class="pos">+$5</span>/MWh</div></div>
+          <div class="tile"><div class="tl">Interval 2</div><div class="tv">30 MWh</div><div class="ts">basis <span class="neg">&minus;$7</span>/MWh</div></div>
+          <div class="tile"><div class="tl">Result</div><div class="tv"><span class="neg">&minus;$4</span>/MWh</div><div class="ts">impact <span class="neg">&minus;$160</span></div></div>
+        </div>
+        <p class="formula">simple average = (5 + (&minus;7)) / 2 = &minus;$1/MWh<br>solar-weighted = (10&times;5 + 30&times;(&minus;7)) / (10 + 30) = (50 &minus; 210) / 40 = &minus;$4/MWh<br>basis impact = 50 &minus; 210 = &minus;$160</p>
+        <p>The simple average says &minus;$1, but the plant made most of its energy in the bad interval, so it really lost $4 per MWh. That is why the site check uses the solar-weighted number.</p>
+      </div>
+    </details>
+    <details class="disc" id="method">
+      <summary>Method &amp; caveats <span class="sum-sub">read before using a number</span></summary>
+      <div class="disc-body">
+        <ul class="caveats">
+          <li><strong>Historical, not a forecast.</strong> These are past prices over one window. Congestion changes as lines and plants are built.</li>
+          <li><strong>Hypothetical solar profile.</strong> Every node uses the same clear-sky profile (<span id="m-profile">clear-sky-v1</span>), which ignores clouds, outages and degradation and so overstates real output. Using one profile isolates price effects between locations.</li>
+          <li><strong>Plant location is a proxy for the node.</strong> Dots are EIA-860M plant coordinates matched to ERCOT nodes by county, MW and name evidence; a few are county centroids (flagged). Your real basis depends on the substation where you interconnect (your POI), not straight-line distance to an existing plant.</li>
+          <li><strong>Basis is a price effect, not a curtailment estimate.</strong> The negative-price share (share of solar MWh produced while the node price was below zero) is only a proxy for curtailment risk. Curtailment estimates are coming in a later data build.</li>
+          <li><strong>Verdict rule.</strong> "Favorable" / "unfavorable" means solar-weighted basis above +$1.00 or below &minus;$1.00 per MWh; in between is "neutral". <span class="tag tag-assume">Assumed</span> threshold chosen for readability.</li>
+          <li><strong>Dollar figures.</strong> $ = window basis impact for the 100 MW reference profile &divide; 100 &times; your MW (linear scaling). Revenue per MW-year uses the profile's MWh per MW over the window. Not a PPA valuation: real contracts depend on settlement point, negative-price clauses and paid-for generation.</li>
+          <li><span class="tag tag-src">Sourced</span> 15-minute RT settlement point prices: ERCOT NP6-905-CD. Node zone, kV and substation: ERCOT NP4-160-SG. Plant coordinates: EIA-860M. County outlines: U.S. Census Bureau 2023.
+          <span class="tag tag-calc">Calculated</span> Basis, capture prices, impacts, coverage: the project's Python metrics module (<code>map_data.js</code>). The page only scales by MW, ranks, subtracts two nodes and measures distances.
+          <span class="tag tag-assume">Assumed</span> Solar profile; verdict band; approximate city centers in search (navigation only).</li>
+          <li>Missing intervals are never filled with zero. Nodes with less than 95% of the window's intervals show "withheld" with the reason.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 </main>
 
-<footer class="wrap" id="footer"></footer>
+<footer class="site"><div class="wrap" id="sc-footer"></div></footer>
+<div class="tip" id="tip" role="tooltip"></div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="geo/tx_counties.js"></script>
+<script src="geo/node_locations.js"></script>
+<script src="map_data.js"></script>
+<script src="sitecheck.js"></script>
 </body>
 </html>

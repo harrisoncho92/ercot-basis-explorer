@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LMP model tests</title>
+<style>body{font:14px system-ui,sans-serif;margin:20px}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}.f{color:#b00020;font-weight:700}.p{color:#0d5a2b;font-weight:700}</style></head>
+<body><h1>LMP teaching model: solver tests</h1><p id="sum"></p><table id="t"><thead><tr><th></th><th>Case</th><th>Expected</th><th>Got</th></tr></thead><tbody></tbody></table>
+<script src="../web/lmp_model.js"></script><script src="lmp_model_test.js"></script>
+<script>
+var res = runLMPTests(window.LMPModel), tb = document.querySelector('#t tbody'), fails = 0;
+res.forEach(function (r) { if (!r.pass) fails++; var tr = document.createElement('tr');
+  tr.innerHTML = '<td class="' + (r.pass ? 'p">PASS' : 'f">FAIL') + '</td><td></td><td></td><td></td>';
+  tr.children[1].textContent = r.name; tr.children[2].textContent = r.expected; tr.children[3].textContent = r.got; tb.appendChild(tr); });
+document.getElementById('sum').textContent = (res.length - fails) + ' of ' + res.length + ' pass';
+</script></body></html>

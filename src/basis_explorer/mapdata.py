@@ -55,6 +55,10 @@ def build(raw_dir: str, mapping_zip: str, start: date, end: date, out_js: str, a
     gen = clear_sky_mwh(exp, ac_mw=ac_mw)
     month_of_cache = {k: utc_to_central(k - timedelta(minutes=15)).strftime("%Y-%m") for k in exp}
     month_of = month_of_cache.__getitem__
+    hour_of = {k: utc_to_central(k - timedelta(minutes=15)).hour for k in exp}
+    hour_gen = [0.0] * 24
+    for k in exp:
+        hour_gen[hour_of[k]] += gen[k]
     info = read_mapping(mapping_zip)
     hubs = {h: _series(raw_dir, h)[0] for h in HUBS}
     if points is None:
@@ -72,9 +76,18 @@ def build(raw_dir: str, mapping_zip: str, start: date, end: date, out_js: str, a
         for h, hs in hubs.items():
             w = compute(s, hs, gen, node=p, hub=h, intervals_expected=len(exp)).as_dict()
             mo = by_group(s, hs, gen, month_of, node=p, hub=h)
+            # hour-of-day (Central, interval start) profile over the window: simple avg basis and
+            # solar-weighted basis per hour; same common-interval rule, never zero-filled
+            hs_n = [0] * 24; hs_b = [0.0] * 24; hs_g = [0.0] * 24; hs_gb = [0.0] * 24
+            for k in exp:
+                if k in s and k in hs:
+                    hr = hour_of[k]; b = s[k] - hs[k]
+                    hs_n[hr] += 1; hs_b[hr] += b; hs_g[hr] += gen[k]; hs_gb[hr] += gen[k] * b
             entry["metrics"][h] = {
                 "window": {k: _r(w[k]) for k in SLIM_WINDOW},
                 "monthly": {m: {k: _r(v.as_dict()[k]) for k in SLIM_MONTH} for m, v in mo.items()},
+                "hour_avg_basis": [round(hs_b[i] / hs_n[i], 3) if hs_n[i] else None for i in range(24)],
+                "hour_sw_basis": [round(hs_gb[i] / hs_g[i], 3) if hs_g[i] > 0 else None for i in range(24)],
             }
         nodes[p] = entry
     data = {"meta": {"window_operating_days": [start.isoformat(), end.isoformat()],
@@ -82,6 +95,10 @@ def build(raw_dir: str, mapping_zip: str, start: date, end: date, out_js: str, a
                      "profile_ac_mw": ac_mw, "calc_version": __version__,
                      "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "mapping_source": os.path.basename(mapping_zip),
+                     "hour_gen_mwh": [round(x, 1) for x in hour_gen],
+                     "hub_for_zone": {"LZ_WEST": "HB_WEST", "LZ_NORTH": "HB_NORTH", "LZ_SOUTH": "HB_SOUTH",
+                                      "LZ_HOUSTON": "HB_HOUSTON", "LZ_LCRA": "HB_SOUTH", "LZ_AEN": "HB_SOUTH",
+                                      "LZ_CPS": "HB_SOUTH", "LZ_RAYBN": "HB_NORTH"},
                      "note": "Each node vs each hub over their common intervals; window withheld if coverage < 95%."},
             "hubs": HUBS, "nodes": nodes}
     os.makedirs(os.path.dirname(out_js), exist_ok=True)
