@@ -53,6 +53,7 @@
   if (MD && MD.nodes) Object.keys(MD.nodes).forEach(function (k) { names[k] = 1; });
   var NODES = Object.keys(names).sort().map(function (id) {
     var l = LOC[id] || null, m = (MD && MD.nodes && MD.nodes[id]) || null;
+    if ((m && m.tech && m.tech !== 'solar') || (l && l.tech && l.tech !== 'solar')) return null;
     var type = l ? l.type : 'unmapped';
     return {
       id: id,
@@ -70,6 +71,7 @@
       kv: (m && m.kv != null ? m.kv : (l && l.kv)) || ''
     };
   });
+  NODES = NODES.filter(Boolean);
   var BYID = {};
   NODES.forEach(function (n) { BYID[n.id] = n; });
   var ZONES = {};
@@ -86,7 +88,7 @@
 
   /* ---------- state ---------- */
   var state = {
-    hub: HUBS.indexOf('HB_WEST') >= 0 ? 'HB_WEST' : (HUBS[0] || ''),
+    hub: 'own',
     period: 'window',
     zone: 'ALL',
     showApprox: true,
@@ -98,9 +100,10 @@
   };
 
   /* ---------- value access (read-only from MAP_DATA) ---------- */
-  function hubMetrics(n) {
-    return n.m && n.m.metrics && n.m.metrics[state.hub] ? n.m.metrics[state.hub] : null;
-  }
+  function homeHub(n) { return (META.hub_for_zone || {})[n.zone] || (HUBS.indexOf(n.zone.replace(/^LZ_/, 'HB_')) >= 0 ? n.zone.replace(/^LZ_/, 'HB_') : null); }
+  function nodeHub(n) { return state.hub === 'own' ? homeHub(n) : state.hub; }
+  function baseline() { return state.hub === 'own' ? 'each node’s own zone hub' : state.hub + ' for every node'; }
+  function hubMetrics(n) { return n.m && n.m.metrics ? n.m.metrics[nodeHub(n)] || null : null; }
   // returns {v, used, exp, reason, simple, has}
   function periodVal(n, period) {
     var hm = hubMetrics(n);
@@ -206,12 +209,13 @@
 
   function locLabel(n) {
     if (n.type === 'plant_eia860m') return 'plant location (EIA-860M), confidence ' + n.conf;
-    if (n.type === 'county_centroid') return 'approximate (county centroid), confidence low';
+    if (n.type === 'county_centroid') return 'approximate (county center), confidence low';
     return 'unmapped (no verified location)';
   }
 
   /* ---------- controls ---------- */
   var hubSel = $('hub'), perSel = $('period'), zoneSel = $('zone');
+  hubSel.insertAdjacentHTML('beforeend', '<option value="own">Each node’s own zone hub (default)</option>');
   HUBS.forEach(function (h) { hubSel.insertAdjacentHTML('beforeend', '<option value="' + esc(h) + '"' + (h === state.hub ? ' selected' : '') + '>' + esc(h) + '</option>'); });
   perSel.insertAdjacentHTML('beforeend', '<option value="window">12-month window (' + esc(winLabel) + ')</option>');
   MONTHLIST.forEach(function (k) { perSel.insertAdjacentHTML('beforeend', '<option value="' + k + '">' + esc(monthLabel(k)) + '</option>'); });
@@ -267,7 +271,12 @@
     drawTable();
     drawPanel();
     updateRing();
-    var sub = (state.hub || 'hub') + ', ' + periodName();
+    var warn = $('hub-warning'), outside = NODES.some(function(n){return visible(n) && homeHub(n) && homeHub(n) !== state.hub;});
+    warn.hidden = state.hub === 'own' || !outside;
+    warn.textContent = warn.hidden ? '' : 'Nodes outside the zones served by ' + state.hub + ' are compared with a hub their contracts rarely settle at.';
+    var missingLoc = NODES.filter(function(n){return visible(n) && n.type === 'unmapped';}).length;
+    $('tbl-cap').textContent += ' ' + missingLoc + ' nodes have no verified location yet, so they appear only in the list.';
+    var sub = baseline() + ', ' + periodName();
     statusEl.textContent = 'Showing ' + shown + ' of ' + NODES.length + ' nodes (' + mapped + ' drawn on the map, ' + (shown - mapped) + ' only in the table); ' + grey + ' drawn nodes greyed (no eligible data). Colored by solar-weighted basis vs ' + sub + '.';
   }
 
@@ -275,7 +284,7 @@
     var pv = n.pv;
     var h = '<strong>' + esc(n.plant || n.id) + '</strong><br><span class="tt-rn">' + esc(n.id) + '</span><br>' +
       esc(n.county ? n.county + ' Co. \u00b7 ' : '') + esc(n.zone) + (n.mw ? ' \u00b7 ' + fmt(n.mw, 0) + ' MW' : '') + '<br>';
-    if (isNum(pv.v)) h += 'Solar-weighted basis vs ' + esc(state.hub) + ': <strong>' + fmt(pv.v, 2, true) + ' $/MWh</strong>';
+    if (isNum(pv.v)) h += 'Solar-weighted basis vs ' + esc(nodeHub(n)) + ': <strong>' + fmt(pv.v, 2, true) + ' $/MWh</strong>';
     else h += '<em>' + esc(withheldText(pv)) + '</em>';
     h += '<br><span class="tt-loc">' + esc(locLabel(n)) + '</span>';
     return h;
@@ -300,12 +309,12 @@
       return '<span class="szi"><svg width="' + (2 * r + 2) + '" height="' + (2 * r + 2) + '" aria-hidden="true"><circle cx="' + (r + 1) + '" cy="' + (r + 1) + '" r="' + r + '" fill="#e8e8e8" stroke="#222"/></svg>' + mw + ' MW</span>';
     }).join('');
     $('legend').innerHTML =
-      '<div class="lg-title"><strong>Solar-weighted basis vs ' + esc(state.hub) + '</strong>, $/MWh &middot; ' + esc(periodName()) + '</div>' +
+      '<div class="lg-title"><strong>Solar-weighted basis vs ' + esc(baseline()) + '</strong>, $/MWh &middot; ' + esc(periodName()) + '</div>' +
       '<div class="lg-bar" style="background:linear-gradient(to right,' + grad + ')" role="img" aria-label="Color scale from ' + fmt(-dom, 0) + ' to ' + fmt(dom, 0) + ' dollars per megawatt-hour, centered at zero"></div>' +
       '<div class="lg-ticks">' + tk + '</div>' +
       '<div class="lg-note">Blue: node earned less than the hub. Orange: node earned more. Scale is symmetric around 0 (set to the 95th percentile of the nodes shown).</div>' +
       '<div class="lg-row"><span class="szi"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="' + GREY + '" stroke="#222" stroke-dasharray="3 3"/></svg>Greyed: history &lt; 95% of ' + (state.period === 'window' ? 'window' : 'month') + ' (withheld) or no data</span>' +
-      '<span class="szi"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#ddd" stroke="#222" stroke-dasharray="3 3" opacity=".7"/></svg>Dashed, faded: approximate (county centroid)</span></div>' +
+      '<span class="szi"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#ddd" stroke="#222" stroke-dasharray="3 3" opacity=".7"/></svg>Dashed, faded: approximate (county center)</span></div>' +
       '<div class="lg-row">Size = capacity: ' + sizes + '</div>';
   }
 
@@ -318,13 +327,14 @@
     { k: 'kv', t: 'kV', get: function (n) { return parseFloat(n.kv); } },
     { k: 'mw', t: 'MW', get: function (n) { return n.mw; } },
     { k: 'loc', t: 'Location', get: function (n) { return n.type + ':' + n.conf; }, str: true },
-    { k: 'basis', t: 'SW basis $/MWh', get: function (n) { return n.pv.v; } },
-    { k: 'simple', t: 'Simple avg $/MWh', get: function (n) { return n.pv.simple; } },
+    { k: 'basis', t: 'Solar-weighted basis ($/MWh)', tip: 'Basis weighted by when solar produces. This is the one that matters for a solar plant.', get: function (n) { return n.pv.v; } },
+    { k: 'simple', t: 'Simple average (all hours)', tip: 'Average of every eligible interval, day and night, in $/MWh.', get: function (n) { return n.pv.simple; } },
     { k: 'capture', t: 'Capture $/MWh (window)', get: function (n) { var w = winObj(n); return w && !w.withheld_reason ? w.node_capture_price : null; } },
     { k: 'impact', t: 'Basis impact $ (window)', get: function (n) { var w = winObj(n); return w && !w.withheld_reason ? w.basis_impact_usd : null; } },
-    { k: 'neg', t: 'Neg-price share (window)', get: function (n) { var w = winObj(n); return w && !w.withheld_reason ? w.negative_price_exposure : null; } },
+    { k: 'neg', t: 'MWh at < $0', tip: 'Share of this profile’s MWh made while the node price was below $0. Often when plants get curtailed; not a curtailment measure.', get: function (n) { var w = winObj(n); return w && !w.withheld_reason ? w.negative_price_exposure : null; } },
     { k: 'cov', t: 'Coverage', get: function (n) { return n.pv.has && n.pv.exp ? n.pv.used / n.pv.exp : null; } }
   ];
+  var TIPS = {"id":"ERCOT resource node identifier.","plant":"Plant name from EIA-860M, where known.","county":"County of the cited location.","zone":"Grid region used to choose the default hub.","kv":"Substation voltage in kilovolts.","mw":"Plant capacity in megawatts.","loc":"Plant location, approximate county center, or unverified.","capture":"Average node price weighted by hypothetical solar output during the full window.","impact":"Difference in value vs the selected or home hub, for the hypothetical profile over the full window.","cov":"Share of expected intervals with eligible prices."};
   function winObj(n) { var hm = hubMetrics(n); return hm ? hm.window : null; }
 
   function cmp(a, b, col, dir) {
@@ -349,7 +359,7 @@
       case 'zone': return '<td class="l">' + esc(n.zone) + '</td>';
       case 'kv': return '<td>' + esc(n.kv) + '</td>';
       case 'mw': return '<td>' + (n.mw ? fmt(n.mw, 0) : 'n/a') + '</td>';
-      case 'loc': return '<td class="l"><span class="lt lt-' + n.type + '">' + esc(n.type === 'plant_eia860m' ? 'plant ' + n.conf : (n.type === 'county_centroid' ? 'approx. county' : 'unmapped')) + '</span></td>';
+      case 'loc': return '<td class="l"><span class="lt lt-' + n.type + '">' + esc(n.type === 'plant_eia860m' ? 'plant ' + n.conf : (n.type === 'county_centroid' ? 'approx. county' : 'location unverified')) + '</span></td>';
       case 'basis':
         return isNum(n.pv.v) ? '<td class="' + (n.pv.v < 0 ? 'neg' : 'pos') + '">' + fmt(n.pv.v, 2, true) + '</td>' : '<td class="muted">' + (n.pv.has ? 'withheld' : 'no data') + '</td>';
       case 'simple': return '<td>' + fmt(n.pv.simple, 2, true) + '</td>';
@@ -361,20 +371,35 @@
     return '<td></td>';
   }
 
+  var phone = window.matchMedia('(max-width:600px)');
+  var cardSort = $('card-sort');
+  cardSort.innerHTML = COLS.map(function(c){return '<option value="'+c.k+'">'+esc(c.t)+'</option>';}).join('');
+  cardSort.onchange = function(){state.sortKey=cardSort.value;state.sortDir=COLS.find(function(c){return c.k===state.sortKey;}).str?'asc':'desc';drawTable();};
+  $('node-cards').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(b)select(b.dataset.id,'table');});
+  function cardList(rows) {
+    cardSort.value=state.sortKey;
+    $('node-cards').innerHTML=phone.matches ? rows.map(function(n){
+      var w=winObj(n), v=n.pv.v;
+      var amt=w && !w.withheld_reason && isNum(w.basis_impact_usd) && META.profile_ac_mw ? usd(w.basis_impact_usd/META.profile_ac_mw)+' per MW · '+winLabel : 'No dollar estimate';
+      return '<li class="ux-card'+(state.selected===n.id?' sel':'')+'"><div class="top"><button class="nm" type="button" data-id="'+esc(n.id)+'">'+esc(n.plant||n.id)+'</button><span class="bv '+(isNum(v)?v<0?'neg':'pos':'na')+'">'+(isNum(v)?(v<0?'▼ ':v>0?'▲ ':'')+fmt(v,2,true)+' $/MWh':'No basis data')+'</span></div><p class="sub">'+esc(n.zone||'Zone unknown')+' · vs '+esc(nodeHub(n)||'no hub')+'<br>'+esc(amt)+'</p><span class="ux-pill'+(n.type==='unmapped'?' unv':'')+'">'+esc(n.type==='unmapped'?'location unverified':locLabel(n))+'</span><details><summary>More</summary><dl>'+COLS.map(function(c){var cell=cellHtml(n,c).replace(/^<td[^>]*>|<\/td>$/g,'');return '<dt>'+esc(c.t)+'</dt><dd>'+(c.k==='id'?esc(n.id):cell||'n/a')+'</dd>';}).join('')+'</dl></details></li>';
+    }).join('') : '';
+  }
+  phone.addEventListener('change',drawTable);
   function drawTable() {
     var col = COLS.filter(function (c) { return c.k === state.sortKey; })[0] || COLS[7];
     var rows = NODES.filter(visible).sort(function (a, b) { return cmp(a, b, col, state.sortDir); });
     var head = '<tr>' + COLS.map(function (c) {
       var cur = c.k === state.sortKey;
       return '<th scope="col" class="' + (c.str ? 'l' : '') + '" aria-sort="' + (cur ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none') + '">' +
-        '<button type="button" class="sortbtn" data-k="' + c.k + '">' + esc(c.t) + '<span aria-hidden="true">' + (cur ? (state.sortDir === 'asc' ? ' \u25b2' : ' \u25bc') : '') + '</span></button></th>';
+        '<button type="button" class="sortbtn" data-k="' + c.k + '" title="' + esc(c.tip || TIPS[c.k]) + '">' + esc(c.t) + '<span aria-hidden="true">' + (cur ? (state.sortDir === 'asc' ? ' \u25b2' : ' \u25bc') : '') + '</span></button></th>';
     }).join('') + '</tr>';
     var body = rows.map(function (n) {
       var cls = (n.id === state.selected ? 'sel ' : '') + (n.type === 'unmapped' ? 'unm ' : '') + (isNum(n.pv.v) ? '' : 'wh');
       return '<tr data-id="' + esc(n.id) + '" class="' + cls + '"' + (n.id === state.selected ? ' aria-current="true"' : '') + '>' + COLS.map(function (c) { return cellHtml(n, c); }).join('') + '</tr>';
     }).join('');
     $('tbl').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
-    $('tbl-cap').textContent = rows.length + ' nodes \u00b7 solar-weighted basis vs ' + state.hub + ', ' + periodName() + ' (window columns are always the full 12-month window)';
+    cardList(rows);
+    $('tbl-cap').textContent = rows.length + ' nodes \u00b7 solar-weighted basis vs ' + baseline() + ', ' + periodName() + ' (window columns are always the full 12-month window)';
   }
 
   $('tbl').addEventListener('click', function (e) {
@@ -400,7 +425,7 @@
       var tr = document.querySelector('#tbl tr[data-id="' + id + '"]'), wrap = $('tblwrap');
       if (tr && wrap) wrap.scrollTop = Math.max(0, tr.offsetTop - wrap.clientHeight / 2);
     }
-    if (from === 'table' && window.matchMedia('(max-width: 900px)').matches) $('panel').scrollIntoView({ block: 'nearest' });
+    if (from === 'table') { var act = $('panel').querySelector('[data-act="A"]'); if (act) act.focus({preventScroll:true}); if (window.matchMedia('(max-width: 900px)').matches) $('panel').scrollIntoView({block:'start',behavior:'instant'}); }
   }
 
   function row(label, val, cls) { return '<tr><th scope="row">' + label + '</th><td class="' + (cls || '') + '">' + val + '</td></tr>'; }
@@ -413,7 +438,7 @@
     var vals = keys.map(function (k) { var o = mo[k]; return o && !o.withheld_reason && isNum(o.solar_weighted_basis) ? o.solar_weighted_basis : null; });
     var mx = 1; vals.forEach(function (v) { if (v != null && Math.abs(v) > mx) mx = Math.abs(v); });
     var W = 320, H = 150, pl = 30, pr = 6, pt = 8, pb = 34, ih = H - pt - pb, iw = W - pl - pr, zero = pt + ih / 2, bw = iw / keys.length;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly solar-weighted basis vs ' + esc(state.hub) + ' for ' + esc(n.id) + ', dollars per megawatt-hour">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly solar-weighted basis vs ' + esc(nodeHub(n)) + ' for ' + esc(n.id) + ', dollars per megawatt-hour">';
     s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + zero + '" y2="' + zero + '" stroke="#555" stroke-width="1"/>';
     s += '<text x="' + (pl - 3) + '" y="' + (pt + 8) + '" text-anchor="end" font-size="9">' + fmt(mx, 0, true) + '</text><text x="' + (pl - 3) + '" y="' + (zero + 3) + '" text-anchor="end" font-size="9">0</text><text x="' + (pl - 3) + '" y="' + (pt + ih) + '" text-anchor="end" font-size="9">' + fmt(-mx, 0) + '</text>';
     keys.forEach(function (k, i) {
@@ -443,10 +468,10 @@
     h += '<p class="pn-rn"><code>' + esc(n.id) + '</code> &middot; ' + esc(n.county ? n.county + ' County' : 'county unknown') + ' &middot; ' + esc(n.zone) + ' &middot; ' + esc(n.kv) + ' kV' + (n.sub ? ' (substation ' + esc(n.sub) + ')' : '') + (n.mw ? ' &middot; ' + fmt(n.mw, 0) + ' MW (ERCOT CDR)' : '') + '</p>';
     h += '<p class="pn-loc"><span class="lt lt-' + n.type + '">' + esc(locLabel(n)) + '</span></p>';
     if (n.type === 'plant_eia860m') h += '<p class="note">Point = EIA-860M plant location' + (n.loc.eia_id ? ' (plant id ' + esc(n.loc.eia_id) + ')' : '') + ', a proxy for the electrical node (which is at the ERCOT substation).</p>';
-    if (n.type === 'county_centroid') h += '<p class="note">Approximate: no plant matched with enough evidence, so the point is the county centroid (Census). It is not the plant location.</p>';
+    if (n.type === 'county_centroid') h += '<p class="note">Approximate: no plant matched with enough evidence, so the point is the county center (Census). It is not the plant location.</p>';
     if (n.type === 'unmapped') h += '<p class="note">No verified location, so this node is not drawn on the map.</p>';
     h += '<div class="pn-btns"><button type="button" class="btn" data-act="A">Set as A' + (state.A === n.id ? ' \u2713' : '') + '</button><button type="button" class="btn" data-act="B">Set as B' + (state.B === n.id ? ' \u2713' : '') + '</button></div>';
-    h += '<h4>Metrics vs ' + esc(state.hub) + ' <span class="tag tag-calc">Calculated</span></h4>';
+    h += '<h4>Metrics vs ' + esc(nodeHub(n)) + ' <span class="tag tag-calc">Calculated</span></h4>';
     if (!w) h += '<p class="muted">No metrics for this node in map_data.js.</p>';
     else if (w.withheld_reason) h += '<p class="warn">Withheld: history &lt; 95% of window (' + esc(w.withheld_reason) + '). Intervals ' + esc(w.intervals_used) + ' / ' + esc(w.intervals_expected) + '.</p>';
     else {
@@ -464,46 +489,74 @@
       h += '<p class="note">Selected period (' + esc(monthLabel(state.period)) + '): ' + (isNum(pv.v) ? '<strong>' + fmt(pv.v, 2, true) + ' $/MWh</strong> solar-weighted' : '<em>' + esc(withheldText(pv)) + '</em>') + '</p>';
     }
     h += '<h4>Monthly solar-weighted basis, $/MWh</h4>' + monthlyChart(n);
-    h += '<p class="note">Orange = node above ' + esc(state.hub) + ', blue = below. Grey dashed = withheld (history &lt; 95% of month). Historical, not a forecast.</p>';
+    h += '<p class="note">Orange = node above ' + esc(nodeHub(n)) + ', blue = below. Grey dashed = withheld (history &lt; 95% of month). Limits: hypothetical clear-sky profile; not a forecast or curtailment estimate.</p>';
     h += '<details class="ev"><summary>Location evidence and sources</summary><p><strong>Evidence chain:</strong> ' + esc(n.loc ? n.loc.evidence : 'none') + '</p>' +
       (n.loc && n.loc.sources && n.loc.sources.length ? '<ul>' + n.loc.sources.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
       (n.loc ? '<p class="note">Mapped on ' + esc(n.loc.mapped_on) + '.</p>' : '') + '</details>';
-    el.innerHTML = (state.A && state.B) ? compareHtml() + h : h + compareHtml();
+    el.innerHTML = (state.A || state.B) ? compareHtml() + h : h + compareHtml();
     bindPanel();
   }
 
+  // Snapshot audit: these NP6-905-CD series have identical delivery-day/hour/interval/DST keys.
+  // This fallback expires on refresh. Matching counts alone do not establish alignment.
+  var auditedBuild = '2026-11-28T20:04:43+00:00';
+  var auditedNodes = ['ASCK_SLR_RN','BYNM_SLR_RN','DIVR_SLR_RN','GRYH_SLR_RN','PHOEBE_ALL'];
+  var auditedHubs = ['HB_NORTH','HB_WEST'];
+  function sameIntervals(A, B, ha, hb, a, b) {
+    if (!a || !b || !isNum(a.intervals_used) || a.intervals_used <= 0 ||
+        a.intervals_used !== b.intervals_used || a.intervals_expected !== b.intervals_expected) return false;
+    return a.intervals_used === a.intervals_expected ||
+      (META.generated === auditedBuild && auditedNodes.indexOf(A.id) >= 0 && auditedNodes.indexOf(B.id) >= 0 &&
+       auditedHubs.indexOf(ha) >= 0 && auditedHubs.indexOf(hb) >= 0);
+  }
+  function comparisonName(n) { return n ? (n.type === 'plant_eia860m' && n.plant ? n.plant : n.id) : 'not set'; }
   function compareHtml() {
     var A = state.A ? BYID[state.A] : null, B = state.B ? BYID[state.B] : null;
-    var h = '<div class="cmpbox"><h3 class="cmp-h">Compare</h3>';
-    h += '<p class="note">A: <strong>' + esc(A ? A.id : 'not set') + '</strong> &middot; B: <strong>' + esc(B ? B.id : 'not set') + '</strong> &middot; hub ' + esc(state.hub) + '</p>';
-    if (A && B) {
-      var pa = A.pv || periodVal(A, state.period), pb = B.pv || periodVal(B, state.period);
-      var wa = winObj(A), wb = winObj(B);
-      h += '<table class="kv"><thead><tr><th></th><th>A</th><th>B</th><th>A \u2212 B</th></tr></thead><tbody>';
-      var dv = isNum(pa.v) && isNum(pb.v) ? pa.v - pb.v : null;
-      h += '<tr><th scope="row">SW basis, $/MWh<br><small>' + esc(periodName()) + '</small></th><td>' + fmt(pa.v, 2, true) + '</td><td>' + fmt(pb.v, 2, true) + '</td><td><strong>' + fmt(dv, 2, true) + '</strong></td></tr>';
-      var ia = wa && !wa.withheld_reason ? wa.basis_impact_usd : null, ib = wb && !wb.withheld_reason ? wb.basis_impact_usd : null;
-      var di = isNum(ia) && isNum(ib) ? ia - ib : null;
-      h += '<tr><th scope="row">Basis impact, ' + annualLabel + '<br><small>' + (META.profile_ac_mw || 100) + ' MW illustrative profile, window</small></th><td>' + usd(ia) + '</td><td>' + usd(ib) + '</td><td><strong>' + usd(di) + '</strong></td></tr></tbody></table>';
-      var msg = '';
-      if (isNum(dv)) msg += 'A earned ' + fmt(Math.abs(dv), 2) + ' $/MWh ' + (dv >= 0 ? 'more' : 'less') + ' than B (' + esc(periodName()) + ').';
-      if (isNum(di)) msg += ' Over the window that is ' + usd(Math.abs(di)) + (winDays >= 360 ? '/yr' : '') + ' ' + (di >= 0 ? 'more' : 'less') + ' for A on the same ' + (META.profile_ac_mw || 100) + ' MW hypothetical profile.';
-      if (!isNum(dv) && !isNum(di)) msg = 'One of the nodes is withheld (history &lt; 95% of window) or has no data for this period, so no gap is shown.';
-      h += '<p>' + msg + '</p>';
-      if (pa.has && pb.has && (pa.used !== pb.used)) h += '<p class="warn">Interval counts differ (A ' + esc(pa.used) + ', B ' + esc(pb.used) + '): the gap is indicative. A strict same-interval comparison is the Insights page / CLI.</p>';
-      h += '<p class="note">Historical, hypothetical clear-sky profile, not a forecast.</p>';
-    } else h += '<p class="muted">Pick two nodes with <em>Set as A</em> and <em>Set as B</em>.</p>';
+    var nameA = esc(comparisonName(A)), nameB = esc(comparisonName(B));
+    var h = (A || B ? '<p class="ux-cmpchip">Compare: A <b>' + nameA + '</b> · B <b>' + nameB + '</b></p>' : '') + '<div class="cmpbox"><h3 class="cmp-h">Compare</h3>';
+    if (!(A && B)) return h + '<p class="muted">Pick a node (tap its name on a card), then use <em>Set as A</em> or <em>Set as B</em>.</p></div>';
+    var ha = nodeHub(A), hb = nodeHub(B), sameHub = !!ha && ha === hb;
+    var pa = A.pv, pb = B.pv, wa = winObj(A), wb = winObj(B);
+    var windowAligned = sameIntervals(A, B, ha, hb, wa, wb) && isNum(wa.generation_mwh) && wa.generation_mwh > 0 && wa.generation_mwh === wb.generation_mwh;
+    var aligned = state.period === 'window' ? windowAligned : sameIntervals(A, B, ha, hb, pa.raw, pb.raw);
+    var basisData = isNum(pa.v) && isNum(pb.v);
+    var dv = sameHub && aligned && basisData ? pa.v - pb.v : null;
+    var ia = wa && !wa.withheld_reason ? wa.basis_impact_usd : null, ib = wb && !wb.withheld_reason ? wb.basis_impact_usd : null;
+    var di = sameHub && windowAligned && isNum(ia) && isNum(ib) ? ia - ib : null;
+    var ca = wa && !wa.withheld_reason ? wa.node_capture_price : null, cb = wb && !wb.withheld_reason ? wb.node_capture_price : null;
+    var dc = windowAligned && isNum(ca) && isNum(cb) ? ca - cb : null;
+    var missing = !basisData ? 'Basis missing or withheld for one or both nodes.' : 'This export cannot verify identical intervals and solar weights for both nodes.';
+    if (isNum(dv)) h += '<p><strong>' + nameA + ' − ' + nameB + ': ' + usdPrice(dv) + '/MWh</strong> in solar-weighted basis, both vs ' + esc(ha) + '.</p>';
+    else if (!sameHub && ha && hb) h += '<p class="warn">Different benchmarks: A uses ' + esc(ha) + ' and B uses ' + esc(hb) + '. Subtracting those basis values would not give the node-price spread. Choose one hub in the Hub control for a common-benchmark comparison.</p>';
+    else if (!sameHub) h += '<p class="warn">No common benchmark. Choose one hub in the Hub control.</p>';
+    else h += '<p class="warn">Both nodes use ' + esc(ha) + '. No basis difference shown: ' + esc(missing) + '</p>';
+    if (state.hub !== 'own' && (A.zone !== B.zone || homeHub(A) !== ha || homeHub(B) !== hb)) h += '<div class="warn ux-cmpwarn">A is in ' + esc(A.zone) + ', B in ' + esc(B.zone) + '. One hub mixes location with zone.<br><button type="button" class="btn" data-act="own">Compare each with its own hub</button></div>';
+    h += '<div class="tablewrap"><table class="kv"><thead><tr><th></th><th>A<br><small>' + esc(ha || 'No hub') + '</small></th><th>B<br><small>' + esc(hb || 'No hub') + '</small></th><th>A − B</th></tr></thead><tbody>';
+    function compareRow(label, windowText, a, b, result) {
+      return '<tr><th scope="row">' + label + '<br><small>' + esc(windowText) + '</small></th><td>' + a + '</td><td>' + b + '</td><td><strong>' + result + '</strong></td></tr>';
+    }
+    function value(x, format) { return isNum(x) ? format(x) : 'No data'; }
+    h += compareRow('Solar-weighted basis, $/MWh', periodName(), value(pa.v, usdPrice), value(pb.v, usdPrice), isNum(dv) ? usdPrice(dv) : !sameHub ? 'No shared hub' : !basisData ? 'Data missing' : 'Not aligned');
+    if (sameHub) h += compareRow('Basis impact, $', winLabel, value(ia, usd), value(ib, usd), isNum(di) ? usd(di) : !isNum(ia) || !isNum(ib) ? 'Data missing' : 'Not aligned');
+    h += compareRow('Node capture price, $/MWh', winLabel, value(ca, usdPrice), value(cb, usdPrice), isNum(dc) ? usdPrice(dc) : !isNum(ca) || !isNum(cb) ? 'Data missing' : 'Not aligned');
+    h += '</tbody></table></div>';
+    if (aligned && basisData) h += '<p class="note">Selected period: same ' + pa.used.toLocaleString('en-US') + ' of ' + pa.exp.toLocaleString('en-US') + ' expected price intervals and same hypothetical solar profile. Missing intervals are excluded, never zero-filled.</p>';
+    else if (pa.has && pb.has && pa.used !== pb.used) h += '<p class="note">Intervals used: A ' + esc(pa.used) + ', B ' + esc(pb.used) + '. Different counts cannot establish a paired spread.</p>';
+    h += '<p class="note">Limits: historical prices and a hypothetical clear-sky profile; not a forecast or curtailment estimate.</p>';
     return h + '</div>';
   }
+  function usdPrice(v) { var s = fmt(v, 2, true); return s.replace(/^([+−]?)/, '$1$'); }
 
   function bindPanel() {
     var bs = $('panel-body').querySelectorAll('[data-act]');
     for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
       var a = this.getAttribute('data-act');
+      if (a === 'own') {state.hub = 'own'; hubSel.value = 'own'; refresh(); hubSel.focus(); return;}
       if (!state.selected) return;
       if (a === 'A') { state.A = state.selected; if (state.B === state.A) state.B = null; }
       else { state.B = state.selected; if (state.A === state.B) state.A = null; }
       refresh();
+      var next = $('panel').querySelector('[data-act="'+a+'"]'); if (next) next.focus({preventScroll:true});
     };
   }
 
@@ -519,13 +572,16 @@
       if (lo === null || w.solar_weighted_basis < lo) lo = w.solar_weighted_basis;
       if (hi === null || w.solar_weighted_basis > hi) hi = w.solar_weighted_basis;
     });
-    var h = esc(state.hub || 'the hub');
+    var h = baseline();
+    var counts = {below:0, above:0};
+    NODES.forEach(function(n){if(!visible(n) || !isNum(n.pv.v)) return; if(n.pv.v<0)counts.below++; if(n.pv.v>0)counts.above++;});
+    $('phero-stats').innerHTML = '<span><b>▼ ' + counts.below + '</b> below</span><span><b>▲ ' + counts.above + '</b> above</span><span>vs ' + esc(h) + ' · ' + esc(periodName()) + '</span>';
     var tk = 'Blue = earned less than ' + h + ', orange = earned more.';
     if (lo !== null) tk += ' Range ' + sd(lo) + ' to ' + sd(hi) + '/MWh over ' + (winDays >= 360 ? '12 months' : 'the window') + '.';
     $('takeaway').textContent = tk;
     var parts = [];
     if (win.length === 2) parts.push(esc(isoLabel(win[0])) + ' &ndash; ' + esc(isoLabel(win[1])));
-    if (state.hub) parts.push(esc(state.hub));
+    parts.push('vs ' + esc(baseline()));
     if (META.price) parts.push(esc(String(META.price).replace(/\s*\(Public API\)/, '').replace('15-minute', '15-min')));
     $('meta').innerHTML = parts.join(' &middot; ') || 'Waiting for map_data.js';
   }

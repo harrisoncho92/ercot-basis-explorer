@@ -7,6 +7,27 @@
 .lmp-scen{margin:16px 0 12px}
 .lmp-scenbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .lmp-scenbtn[aria-pressed="true"]{background:var(--ink,#121722);border-color:var(--ink,#121722);color:#fff}
+/* RS-10 (designer-ux): takeaway first, scenario detail second, real-data bridge third */
+.lmp-scenout{max-width:900px}
+.lmp-takeaway{font-size:17px;line-height:1.5;font-weight:600;color:var(--ink,#121722);background:var(--sun-tint,#fdf1d8);border-left:4px solid var(--sun,#f2b33d);border-radius:var(--r-s,8px);padding:10px 14px;margin:10px 0 6px}
+.lmp-takeaway[hidden]{display:none}
+.lmp-take-k{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6d4a00;margin-right:6px;vertical-align:1px}
+.lmp-take-ed{font-weight:400;color:var(--ink-2,#3c4554)}
+.lmp-real{font-size:14.5px;color:var(--ink-2,#3c4554);margin:4px 0 10px}
+.lmp-real[hidden]{display:none}
+.lmp-reallinks{display:inline-flex;flex-wrap:wrap;gap:0 16px}
+.lmp-reallinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.lmp-adv{margin:6px 0 4px;border:1px solid var(--line,#e4e6ea);border-radius:var(--r-s,8px);background:var(--surface,#fff)}
+.lmp-adv>summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 14px;font-weight:700;list-style:none}
+.lmp-adv>summary::-webkit-details-marker{display:none}
+.lmp-adv>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink-2,#3c4554);border-bottom:2px solid var(--ink-2,#3c4554);transform:rotate(-45deg);margin-right:4px;transition:transform .15s}
+.lmp-adv[open]>summary::before{transform:rotate(45deg)}
+.lmp-adv .sum-sub{font-weight:400;font-size:14px;color:var(--muted,#5b6472)}
+.lmp-adv-body{padding:0 14px 10px}
+.lmp-adv-take{margin:4px 0 6px;font-size:15px}
+.lmp-legend-d>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;color:var(--ink-2,#3c4554)}
+@media (min-width:601px){.lmp-legend-d>summary{display:none}}
+.lmp-editd>summary #h-edit{font-size:17px}
 .lmp-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
 .lmp-layout>section,.lmp-layout>aside{margin:0}
 .lmp-diag-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}

@@ -128,20 +128,38 @@
 
   /* =================== lead =================== */
   var ok = st.gapPer != null && st.gapUsd != null;
+  var dates = META.window_operating_days || [];
+  function dayLabel(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}); }
+  var windowLabel = dates.length === 2 ? dates.map(dayLabel).join(' – ') : 'this price window';
+  var fullMonths = months.filter(function(m){return !m.partial && m.gapPer != null;});
+  var fullAhead = fullMonths.filter(function(m){return m.gapPer > 0;}).length;
+  var partialMonths = months.filter(function(m){return m.partial;});
+  var partialAhead = partialMonths.filter(function(m){return m.gapPer != null && m.gapPer > 0;}).length;
+  var partialLabel = partialMonths.map(function(m){
+    var first = m.k + '-01', next = new Date(first + 'T00:00:00Z');
+    next.setUTCMonth(next.getUTCMonth()+1); next.setUTCDate(0);
+    var a = Math.max(Date.parse(first),Date.parse(dates[0])), b=Math.min(+next,Date.parse(dates[1]));
+    var days= Math.round((b-a)/86400000)+1;
+    return mlabel(m.k) + (Number.isFinite(days) ? ': '+days+' days' : '');
+  }).join(', ');
+  var monthStory = fullAhead === fullMonths.length && fullAhead ? 'every full month ('+fullAhead+' of '+fullMonths.length+')' : fullAhead+' of '+fullMonths.length+' full months';
+  if (partialAhead === partialMonths.length && partialAhead) monthStory += ', plus '+(partialAhead === 2 ? 'both' : partialAhead)+' partial months ('+partialLabel+')';
+  setHTML('case-meta', esc(windowLabel) + ' · West hub (' + esc(HUB) + ') · <a href="#method">Method &amp; caveats</a>');
+  setText('case-partial', partialLabel ? 'Partial months: '+partialLabel+'. Compare those bars with care.' : 'Compare monthly bars over their labelled windows.');
+
   (function lead() {
     if (!ok) {
       setText("answer", "The data file withholds at least one headline metric for this window, so no gap is computed. See the table below for the reason.");
       return;
     }
     var hi = st.gapPer >= 0 ? B : A, lo = st.gapPer >= 0 ? A : B;
-    // Answer line under the hook question (Harrison, 2026-11-28). "A year" = this 12-month window.
-    setHTML("answer", "Two West Texas solar nodes, same zone, both on 345&nbsp;kV: <strong>" + shortN(hi) + " earned $" + fmt(st.gapPer, 2) + "/MWh more than " + shortN(lo) + "</strong>, " +
-      musd(st.gapUsd) + " a year for a hypothetical " + num(MW, 0) + "&nbsp;MW plant.");
+    setHTML("answer", "<strong>" + shortN(hi) + " earned $" + fmt(st.gapPer, 2) + "/MWh more than " + shortN(lo) + "</strong>: " + musd(st.gapUsd) + " over " + esc(windowLabel) + " for a hypothetical " + num(MW, 0) + " MW plant.");
+    setHTML('case-glance', '<li>'+shortN(hi)+' earned $'+fmt(st.gapPer,2)+'/MWh more than '+shortN(lo)+': '+musd(st.gapUsd)+' over '+esc(windowLabel)+' for the hypothetical '+num(MW,0)+' MW profile.</li><li>'+shortN(B)+' led in '+esc(monthStory)+'; winter accounted for '+pct(st.winGapShare,0)+' of the gap on '+pct(st.winGenShare,0)+' of solar output.</li><li>A hub-settled hedge leaves this price gap with the project.</li>');
     setHTML("leadstats",
       '<div><b>$' + fmt(st.gapPer, 2) + '<small>/MWh</small></b><span>gap, solar-weighted</span></div>' +
-      '<div><b>' + musd(st.gapUsd) + '</b><span>over 12 months, ' + num(MW, 0) + ' MW profile</span></div>' +
+      '<div><b>' + musd(st.gapUsd) + '</b><span>over ' + esc(windowLabel) + ' · ' + num(MW, 0) + ' MW profile</span></div>' +
       '<div><b>' + k1(st.gapPerMW) + '</b><span>per MW-year</span></div>' +
-      '<div><b>' + st.nAhead + ' of ' + st.nMonths + '</b><span>months ' + shortN(hi) + ' was ahead</span></div>');
+      '<div><b>' + fullAhead + ' of ' + fullMonths.length + '</b><span>full months ' + shortN(hi) + ' was ahead</span></div>');
   })();
 
   /* lead figure: number line of solar-weighted basis vs hub */
@@ -182,16 +200,16 @@
     });
     host.appendChild(svg);
   }
-  setText("leadcap", ok ? "Solar-weighted basis vs " + HUB + ", $/MWh, Nov 28, 2025 " + NDASH + " Nov 27, 2026. Right of the black line = the node earned more than the hub. Solar capture price: " +
+  setText("leadcap", ok ? "Solar-weighted basis vs " + HUB + ", $/MWh, " + windowLabel + ". Right of the black line = the node earned more than the hub. Solar capture price: " +
     shortN(B) + " " + usd(st.capB, 2) + ", " + HUB + " " + usd(st.capHub, 2) + ", " + shortN(A) + " " + usd(st.capA, 2) + " per MWh." : "");
 
   /* =================== findings =================== */
   (function insights() {
     if (!ok) { setText("txt-i1", "Insights need both nodes\u2019 full-window metrics; at least one is withheld in this data build."); return; }
-    setText("big-i1", st.nAhead + " of " + st.nMonths);
-    setText("h-i1", shortN(B) + " out-earned " + shortN(A) + " in " + (st.nAhead === st.nMonths ? "every month" : st.nAhead + " of " + st.nMonths + " months"));
-    setText("txt-i1", "Same zone, same voltage, same sunshine. " + shortN(A) + " sat below " + HUB + " in " + st.aBelow + " of " + st.nMonths + " months, worst in " +
-      (st.worstA ? mlong(st.worstA.k) + " at " + sgn(st.worstA.swa, 2) + "/MWh" : "n/a") + "; " + shortN(B) + " was above it in " + st.bAbove + ".");
+    setText("big-i1", fullAhead + " of " + fullMonths.length);
+    setText("h-i1", shortN(B) + " out-earned " + shortN(A) + " in " + monthStory);
+    setText("txt-i1", "Both use the same hypothetical solar profile. " + shortN(A) + " sat below " + HUB + " in " + fullMonths.filter(function(m){return m.swa < 0;}).length + " of " + fullMonths.length + " full months, worst in " +
+      (st.worstA ? mlong(st.worstA.k) + " at " + sgn(st.worstA.swa, 2) + "/MWh" : "n/a") + "; " + shortN(B) + " was above it in " + fullMonths.filter(function(m){return m.swb > 0;}).length + " full months.");
     if (st.winGapShare != null) {
       setText("big-i2", pct(st.winGapShare, 0));
       setText("h-i2", "Winter carried " + pct(st.winGapShare, 0) + " of the gap on " + pct(st.winGenShare, 0) + " of the MWh");
@@ -200,13 +218,13 @@
     }
     if (st.nightGap != null && st.nightRatio != null) {
       setText("big-i3", st.nightRatio.toFixed(1) + "\u00d7");
-      setText("h-i3", "After sunset the gap is " + st.nightRatio.toFixed(1) + "\u00d7 what solar saw");
-      setText("txt-i3", "With no sun, the price gap averaged $" + fmt(st.nightGap, 2) + "/MWh versus the $" + fmt(st.gapPer, 2) + " the solar output saw. It peaked at $" +
+      setText("h-i3", "After sunset the gap is " + st.nightRatio.toFixed(1) + "\u00d7 wider: it matters if you add a battery");
+      setText("txt-i3", "Solar doesn’t produce then, so this matters for storage or for power bought back at night. The price gap averaged $" + fmt(st.nightGap, 2) + "/MWh versus the $" + fmt(st.gapPer, 2) + " the solar output saw. It peaked at $" +
         fmt(st.hMax.gap, 2) + " in the " + hrRange(st.hMax.h) + " hour and narrowed to $" + fmt(st.hMin.gap, 2) + " at " + hrRange(st.hMin.h) + ", around the solar peak.");
     }
     setText("big-i4", k1(st.ia / MW) + " vs " + (st.ib > 0 ? "+" : "") + k1(st.ib / MW));
-    setText("txt-i4", "Per MW-year on this profile, " + shortN(A) + "\u2019s basis cost about " + k1(-st.ia / MW).replace(MINUS + "\u2060", "") + " versus " + HUB + "; " + shortN(B) + "\u2019s added about " + k1(st.ib / MW) +
-      ". If the project sells at the hub, that difference stays with the project: same panels, " + k1(st.gapPerMW) + " per MW-year apart.");
+    setText("txt-i4", "Per MW on this profile over " + windowLabel + ", " + shortN(A) + "\u2019s basis cost about " + k1(-st.ia / MW).replace(MINUS + "\u2060", "") + " versus " + HUB + "; " + shortN(B) + "\u2019s added about " + k1(st.ib / MW) +
+      ". With a hub-settled contract, that difference stays with the project: " + k1(st.gapPerMW) + " per MW apart.");
   })();
 
   /* =================== chart 1: monthly basis, both nodes =================== */
@@ -303,8 +321,8 @@
     }
     host.appendChild(svg);
   }
-  setText("monthly-note", "* Partial month (faded, dashed bars): Nov 2025 covers 3 operating days (Nov 28\u201330); Nov 2026 covers Nov 1\u201327. Months with withheld or missing metrics show \u201cn/a\u201d, never zero." +
-    (ok ? " " + shortN(A) + " was below the hub in " + st.aBelow + " of " + st.nMonths + " months; " + shortN(B) + " was above it in " + st.bAbove + "." : ""));
+  setText("monthly-note", "Partial months (faded, dashed bars): " + partialLabel + ". Months with withheld or missing metrics show \u201cn/a\u201d, never zero." +
+    "");
 
   /* =================== chart 2: monthly gap in $ =================== */
   function gapChart() {
@@ -543,7 +561,7 @@
     var ul = document.getElementById("sowhat");
     if (!ok) { ul.innerHTML = "<li>Metrics are withheld for this window, so no implications are drawn.</li>"; return; }
     var items = [];
-    items.push(["Screen the node, not the zone.", "Zone and voltage did not predict a " + k1(st.gapPerMW) + " per MW-year difference between two LZ_WEST 345 kV nodes. The Site check shows the node-level number for any pin."]);
+    items.push(["Screen the node, not just the zone (one pair, one window).", "Zone and voltage did not predict a " + k1(st.gapPerMW) + " per MW-year difference between two LZ_WEST 345 kV nodes. The Site check shows the node-level number for any pin."]);
     if (st.worstA) items.push(["Look at the bad months, not just the average.", shortN(A) + "\u2019s annual " + sgn(st.swa, 2) + "/MWh hides " + mlabel(st.worstA.k) + " at " + sgn(st.worstA.swa, 2) + ". A downside case built on the annual mean would miss the winter swing."]);
     if (st.nightGap != null) items.push(["Output after sunset faces a wider spread.", "Storage discharging at night or a wind plant at these nodes would have met a gap closer to $" + fmt(st.nightGap, 2) + "/MWh than $" + fmt(st.gapPer, 2) + ". This page does not model those assets; it only shows the price gap."]);
     ul.innerHTML = items.map(function (x) { return "<li><strong>" + esc(x[0]) + "</strong> " + esc(x[1]) + "</li>"; }).join("") +
@@ -614,15 +632,4 @@
     rt = setTimeout(function () { if (Math.abs(window.innerWidth - lastW) < 8) return; lastW = window.innerWidth; hideTip(); renderCharts(); }, 150);
   });
 
-  /* =================== footer =================== */
-  setHTML("footer",
-    '<p class="disclaimer">Historical public data and estimates. Results describe prices at ERCOT nodes, not the performance of any named plant, and are not investment advice, a forecast or a recommendation. Not affiliated with ERCOT or any plant owner.</p>' +
-    '<p><a href="https://github.com/harrisoncho92/ercot-basis-explorer">GitHub repository</a> (placeholder link) &middot; ERCOT data terms of use apply separately from the code.</p>' +
-    "<p>Data version: calc_version " + esc(META.calc_version) + " &middot; profile " + esc(META.profile_id) + " (" + META.profile_ac_mw + " MW AC) &middot; hub " + esc(META.hub) +
-    " &middot; operating days " + esc(META.window_operating_days[0]) + " to " + esc(META.window_operating_days[1]) +
-    " &middot; intervals used " + num(META.intervals_common, 0) + " / expected " + num(META.intervals_expected, 0) + " (common to both nodes, hub and profile)</p>" +
-    '<p>Photo credit: Big Star Solar Project, Bastrop County, Texas, by Nv8200p, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Site check hero). <a href="assets/CREDITS.md">All image credits</a>.</p>' +
-    "<p>Built by Harrison Cho.</p>");
-
-  window.__casestudy = st;
 })();

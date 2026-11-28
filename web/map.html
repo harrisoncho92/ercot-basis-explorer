@@ -7,7 +7,8 @@
 <title>Map explorer | ERCOT Basis Explorer</title>
 <meta name="description" content="Map of ERCOT solar resource nodes colored by historical solar-weighted basis versus a selected hub. Plant locations are a proxy for the electrical node.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261128c">
-<link rel="stylesheet" href="styles.css?v=20261128e">
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="ux.css?v=20261129a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +23,11 @@
   <div class="phero-art" id="phero-art" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kicker"><span class="dot" aria-hidden="true"></span>Map explorer: every ERCOT solar node</p>
-    <h1>Where Texas solar nodes earn more or less than the hub</h1>
+    <h1>Where Texas solar <span data-gl="node">nodes</span> earn more or less than the <span data-gl="hub">hub</span></h1>
     <p class="phero-lead" id="takeaway">Blue = earned less than the hub, orange = earned more.</p>
     <p class="phero-meta" id="meta"></p>
     <div class="phero-stats" id="phero-stats"></div>
-    <p class="phero-note" role="note">Historical, on a hypothetical 100&nbsp;MW clear-sky profile. <strong>Not a forecast or curtailment estimate.</strong> Dots mark plant locations (EIA-860M), a proxy for the electrical node; dashed, faded dots are approximate county centroids. <a href="#h-notes">Sources and caveats</a>.</p>
+    <p class="phero-note" role="note">Historical, on a hypothetical <span data-gl="clear-sky">clear-sky profile</span>. <strong>Not a forecast or curtailment estimate.</strong> Dots mark plant locations (EIA-860M), a proxy for the electrical node; dashed, faded dots are approximate county centroids. <a href="#h-notes">Sources and caveats</a>.</p>
   </div>
 </header>
 
@@ -35,9 +36,11 @@
     <div class="ctl"><label for="hub">Hub</label><select id="hub"></select></div>
     <div class="ctl"><label for="period">Period</label><select id="period"></select></div>
     <div class="ctl"><label for="zone">Load zone</label><select id="zone"></select></div>
-    <div class="ctl chk"><label><input type="checkbox" id="approx" checked> Show approximate (county centroid) points</label></div>
+    <div class="ctl chk"><label><input type="checkbox" id="approx" checked> Show approximate locations (county center)</label></div>
     <div class="ctl"><button type="button" class="btn" id="clear">Clear selection &amp; compare</button> <button type="button" class="btn mobile-only" id="maptoggle" aria-expanded="true" aria-controls="mapbox">Hide map</button></div>
   </section>
+  <p class="banner ux-banner" id="hub-warning" hidden></p>
+  <ol class="ux-howto"><li><span class="n">1</span> Pick a dot, a table row, or a plant name on a phone card.</li><li><span class="n">2</span> Press <strong>Set as A</strong>.</li><li><span class="n">3</span> Pick another and press <strong>Set as B</strong>.</li></ol>
   <p class="sr" id="status" role="status" aria-live="polite"></p>
   <p class="banner" id="data-missing" role="alert" hidden>The metrics file <code>map_data.js</code> was not found, so no basis values are shown yet. Locations are listed from the evidence table only.</p>
 
@@ -57,6 +60,8 @@
     <h2 id="h-table">All nodes</h2>
     <p class="hint" id="tbl-cap"></p>
     <p class="hint">Every node is listed, including the ones without a verified location. Click a column heading to sort, click a node to select it.</p>
+    <div class="ux-cardsort"><label for="card-sort">Sort nodes</label><select id="card-sort"></select></div>
+    <ul class="ux-cards" id="node-cards"></ul>
     <div class="fadewrap"><div class="tablewrap" id="tblwrap" tabindex="0" role="region" aria-label="All nodes table, scrolls horizontally"><table id="tbl"></table></div></div>
   </section>
 
@@ -72,13 +77,15 @@
     </ul>
   </section>
 </main>
-<footer class="site"><div class="wrap"><p>Historical public data and estimates. Results describe prices at ERCOT nodes, not the performance of any named plant, and are not investment advice, a forecast or a recommendation. Not affiliated with ERCOT or any plant owner.</p><p>Photo credit: Big Star Solar Project, Bastrop County, Texas, by Nv8200p, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Site check hero). <a href="assets/CREDITS.md">All image credits</a>. Counties: U.S. Census Bureau. Plant locations: EIA-860M.</p></div></footer>
+<footer class="site" id="site-footer"></footer>
 
 <script src="vendor/leaflet/leaflet.js?v=20261128c"></script>
 <script src="geo/tx_counties.js?v=20261128c"></script>
-<script src="geo/node_locations.js?v=20261128c"></script>
-<script src="map_data.js?v=20261128c"></script>
-<script src="map.js?v=20261128d"></script>
-<script src="pagehero.js?v=20261128e"></script>
+<script src="geo/node_locations.js?v=20261129a"></script>
+<script src="map_data_solar.js?v=20261129a"></script>
+<script src="glossary.js?v=20261129a"></script>
+<script src="map.js?v=20261129b"></script>
+<script src="footer.js?v=20261129a"></script>
+<script src="pagehero.js?v=20261129a"></script>
 </body>
 </html>

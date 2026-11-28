@@ -49,15 +49,19 @@
 
   var SCENARIOS = {
     uncongested: { label: '1. Uncongested: one price everywhere', short: 'Uncongested',
+      take: 'No line is full, so every bus pays the same price. Basis = $0.',
       desc: 'Morning. West solar makes 300 MW; West uses 150 MW and exports 150 MW on a 300 MW line. Nothing is full, so every bus pays the same price and basis is $0.',
       make: function () { return { net: westNet({ lW: 150, lH: 500, lN: 900, lS: 700, solar: 300 }), hub: { mode: 'bus', bus: 'H' } }; } },
     westNoon: { label: '2. West Texas solar at noon', short: 'West solar at noon',
+      take: 'The West\u2192Hub line is full, so cheap West solar can\u2019t get out. West\u2019s price falls to its own solar offer; the gap is the basis, and its size equals the line\u2019s shadow price.',
       desc: 'Noon. West solar could make 600 MW, but West uses only 150 MW and the export line to the Hub carries at most 300 MW. The line binds, the West price collapses to the solar offer, basis goes negative, and solar is curtailed.',
       make: function () { return { net: westNet({ lW: 150, lH: 500, lN: 900, lS: 700, solar: 600 }), hub: { mode: 'bus', bus: 'H' } }; } },
     evening: { label: '3. Evening ramp: solar gone', short: 'Evening ramp',
+      take: 'Prices are high everywhere, but no line is full, so basis is still $0. High prices don\u2019t create basis; a full line does.',
       desc: 'Early evening. The sun is down and load is higher. The West imports power instead of exporting, no line is full, and a gas peaker sets one high price everywhere. No basis.',
       make: function () { return { net: westNet({ lW: 250, lH: 650, lN: 1050, lS: 850, solar: 0 }), hub: { mode: 'bus', bus: 'H' } }; } },
     loop: { label: '4. Loop flow surprise', short: 'Loop flow',
+      take: 'Power splits over parallel paths, so one full line can change prices at a bus it doesn\u2019t even touch.',
       desc: 'Three buses in a triangle. Power from the cheap plant splits over both paths (2/3 direct, 1/3 the long way). When the direct A\u2013City line fills, serving 1 more MW in the City means backing the cheap plant off and running the dear one up by 2 MW. The City price ends up above every offer.',
       make: function () {
         return { net: {
@@ -69,6 +73,7 @@
           hub: { mode: 'bus', bus: 'C' }, focus: 'C' };
       } },
     basisOnly: { label: 'Example: basis, no curtailment', short: 'Basis only', extra: true,
+      take: 'A full line creates basis even when no solar is curtailed: here a West gas plant is the one that backs off.',
       desc: 'Cloudy noon: West solar has only 250 MW, so a West gas unit ($28) fills the full export line. Basis is negative, but no solar is curtailed.',
       make: function () {
         var net = westNet({ lW: 150, lH: 500, lN: 900, lS: 700, solar: 250 });
@@ -76,6 +81,7 @@
         return { net: net, hub: { mode: 'bus', bus: 'H' } };
       } },
     curtOnly: { label: 'Example: curtailment, no basis', short: 'Curtailment only', extra: true,
+      take: 'Too much solar everywhere and no full line: solar is curtailed, but every bus has the same price, so basis is $0.',
       desc: 'Mild spring noon with low load and solar at both West and Hub. The West line was upgraded to 1,000 MW, so nothing is full. Nuclear bids \u2212$30 to stay online. Too much solar everywhere: one negative price, basis $0, solar curtailed.',
       make: function () {
         var net = westNet({ lW: 150, lH: 500, lN: 800, lS: 600, solar: 600, lim: 1000, nukeOffer: -30 });
@@ -83,7 +89,9 @@
         return { net: net, hub: { mode: 'bus', bus: 'H' } };
       } }
   };
-  var MAIN_SCEN = ['uncongested', 'westNoon', 'evening', 'loop'];
+  var MAIN_SCEN = ['uncongested', 'westNoon', 'evening'];
+  var ADV_SCEN = ['loop'];   // RS-10b: loop flow lives behind "Advanced"
+  function gl(key, label) { return window.GL ? window.GL.term(key, label) : esc(label); }
 
   /* ---------------- state ---------------- */
   var S = { net: null, hub: null, focus: null, scen: 'westNoon', edited: false, an: null };
@@ -174,7 +182,8 @@
       var c = curt.map(function (g) { return esc(g.gen.name) + ' could make ' + mw(g.avail) + ' MW but runs ' + mw(g.p) + ' MW (<strong>' + mw(g.curtailed) + ' MW curtailed</strong>)'; }).join('; ');
       html += '<p class="lmp-why">' + c + '. ' + (binding.length ? 'Curtailment and basis come from the same full line, but basis is a price gap ($/MWh) and curtailment is lost volume (MW).' : 'No line is full, so this is system-wide oversupply, not a location problem: basis stays $0.') + '</p>';
     }
-    html += '<p class="lmp-focusnote">Explaining <strong>' + esc(bus.name) + '</strong> vs hub <strong>' + esc(an.hub.mode === 'bus' ? hubName : an.hubLabel) + '</strong>. Tap another bus to switch.</p>';
+    var vsHub = an.hub.mode === 'bus' ? 'compared with the hub bus' + (hubName && hubName !== 'Hub' ? ' (' + esc(hubName) + ')' : '') : 'compared with the hub (' + esc(an.hubLabel) + ')';
+    html += '<p class="lmp-focusnote">Explaining <strong>' + esc(bus.name) + '</strong> ' + vsHub + '. Tap another bus to switch.</p>';
     return html;
   }
 
@@ -197,7 +206,7 @@
     });
     if (an.hub.mode === 'avg') h += '<tr class="lmp-hubrow"><th scope="row">Hub price</th><td></td><td><strong>' + money(an.hubPrice) + '</strong></td><td>$0</td></tr>';
     $('lmp-bus-table').innerHTML = h + '</tbody>';
-    h = '<caption class="sr">Line flows, limits and shadow prices</caption><thead><tr><th scope="col">Line</th><th scope="col">Flow / limit<br><span class="lmp-unit">MW</span></th><th scope="col">Shadow price<br><span class="lmp-unit">$/MWh</span></th></tr></thead><tbody>';
+    h = '<caption class="sr">Line flows, limits and shadow prices</caption><thead><tr><th scope="col">Line</th><th scope="col">Flow / limit<br><span class="lmp-unit">MW</span></th><th scope="col">' + gl('shadow-price', 'Shadow price') + '<br><span class="lmp-unit">$/MWh</span></th></tr></thead><tbody>';
     an.lines.forEach(function (L) {
       var dir = L.flow >= 0 ? L.fromName + ' \u2192 ' + L.toName : L.toName + ' \u2192 ' + L.fromName;
       var st = L.binding ? '<span class="lmp-full">FULL</span>' : L.atLimit ? '<span class="lmp-atlim">at limit</span>' : '';
@@ -371,8 +380,8 @@
       '<div class="lmp-lg-item"><span class="lmp-lg-line" aria-hidden="true"></span>Line: thicker = more MW; dashes move with the flow</div>' +
       '<div class="lmp-lg-item"><span class="lmp-lg-line is-binding" aria-hidden="true"></span>Full (binding) line</div>' +
       '<div class="lmp-lg-item"><span class="lmp-lg-bar" aria-hidden="true"><i class="d"></i><i class="c"></i><i class="u"></i></span>Plant bar: dispatched | curtailed (hatched) | not available</div>' +
-      '<div class="lmp-lg-item"><span class="lmp-lg-marg" aria-hidden="true"></span>Dark outline = marginal plant (partly loaded, sets a price)</div>' +
-      '<div class="lmp-lg-item"><span aria-hidden="true">&#8595;</span>Black arrow = load (MW)</div>';
+      '<div class="lmp-lg-item"><span class="lmp-lg-marg" aria-hidden="true"></span>Dark outline = ' + gl('marginal-plant', 'marginal plant') + ' (partly loaded, sets a price)</div>' +
+      '<div class="lmp-lg-item"><span aria-hidden="true">&#8595;</span>Black arrow = ' + gl('load', 'load') + ' (demand, MW)</div>';
   }
 
   /* ---------------- LP box ---------------- */
@@ -427,14 +436,29 @@
   }
 
   /* ---------------- scenario buttons ---------------- */
+  function scenBtn(k) { return '<button type="button" class="btn lmp-scenbtn" data-scenario="' + k + '" aria-pressed="' + (S.scen === k) + '">' + esc(SCENARIOS[k].label) + '</button>'; }
+  // RS-10d: real-data range comes from the modeller (meta.range_sw_basis_home_hub, D5); never typed here
+  function realRange() {
+    var c = [window.BASIS_DATA && window.BASIS_DATA.summary && window.BASIS_DATA.summary.meta, window.MAP_DATA && window.MAP_DATA.meta];
+    for (var i = 0; i < c.length; i++) { var R = c[i] && c[i].range_sw_basis_home_hub; if (R && isFinite(R.min) && isFinite(R.max)) return R; }
+    return null;
+  }
+  function realNoteHTML() {
+    var R = realRange(), t = '<strong>Deliberately extreme for teaching.</strong> ';
+    if (R) t += 'In our ERCOT data, solar-weighted basis vs each node\u2019s own hub ranged from ' + smoney(R.min) + ' to ' + smoney(R.max) + ' $/MWh over 12 months. ';
+    else t += 'This is a fictional snapshot, not a measure of typical ERCOT basis. ';
+    return t + '<span class="lmp-reallinks"><a href="insights.html">See a real West Texas example &rarr;</a> <a href="map.html#node=GRYH_SLR_RN&amp;hub=HB_WEST">Check a real node &rarr;</a></span>';
+  }
   function renderScenarioButtons() {
-    var h = '';
-    MAIN_SCEN.forEach(function (k) {
-      h += '<button type="button" class="btn lmp-scenbtn" data-scenario="' + k + '" aria-pressed="' + (S.scen === k) + '">' + esc(SCENARIOS[k].label) + '</button>';
-    });
-    $('lmp-scenarios').innerHTML = h;
+    $('lmp-scenarios').innerHTML = MAIN_SCEN.map(scenBtn).join('');
+    $('lmp-adv-btns').innerHTML = ADV_SCEN.map(scenBtn).join('');
+    if (ADV_SCEN.indexOf(S.scen) >= 0) $('lmp-adv').open = true;
     var sc = SCENARIOS[S.scen];
-    $('lmp-scen-desc').innerHTML = (sc.extra ? '<strong>' + esc(sc.label) + ':</strong> ' : '') + esc(sc.desc) + (S.edited ? ' <em>(You have edited this scenario.)</em>' : '');
+    $('lmp-takeaway').innerHTML = sc.take ? '<span class="lmp-take-k">Takeaway</span> ' + esc(sc.take) + (S.edited ? ' <em class="lmp-take-ed">(You edited this scenario, so this may no longer apply.)</em>' : '') : '';
+    $('lmp-takeaway').hidden = !sc.take;
+    $('lmp-scen-desc').innerHTML = (sc.extra ? '<strong>' + esc(sc.label) + ':</strong> ' : '') + esc(sc.desc);
+    var real = $('lmp-real');
+    if (S.scen === 'westNoon' && !S.edited) { real.innerHTML = realNoteHTML(); real.hidden = false; } else { real.hidden = true; real.innerHTML = ''; }
   }
 
   /* ---------------- controls ---------------- */
@@ -635,8 +659,19 @@
     ctl.addEventListener('change', function (e) { var t = e.target; if (t.tagName === 'SELECT' || t.type === 'radio' || t.type === 'checkbox' || t.type === 'text' || t.type === 'number') onInput(e); });
     bindDiagram();
     var lastW = 0, rt = null;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var w = $('lmp-svgbox').clientWidth; if (w !== lastW) { lastW = w; renderDiagram(); } }, 120); });
-    loadScenario('westNoon');
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var bx = $('lmp-svgbox'); if (!bx) return; var w = bx.clientWidth; if (w !== lastW) { lastW = w; renderDiagram(); } }, 120); });
+    // RS-10g: on phones the legend starts collapsed so "Why the prices differ" follows the diagram
+    var lg = $('lmp-legend-d');
+    if (lg && window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 600px)');
+      var syncLg = function () { lg.open = !mq.matches; };
+      syncLg();
+      if (mq.addEventListener) mq.addEventListener('change', syncLg); else if (mq.addListener) mq.addListener(syncLg);
+    }
+    // RS-26d: deep link lmp.html#scenario=<key>
+    function hashScen() { var m = /(?:^#|&)scenario=([A-Za-z]+)/.exec(location.hash || ''); return m && SCENARIOS[m[1]] ? m[1] : null; }
+    window.addEventListener('hashchange', function () { var k = hashScen(); if (k && k !== S.scen) loadScenario(k); });
+    loadScenario(hashScen() || 'westNoon');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

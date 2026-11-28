@@ -97,12 +97,14 @@
       svg3.appendChild(el("path", { d: "M" + (x - 6) + " " + (y - 7) + " L" + (x + 5) + " " + y + " L" + (x - 6) + " " + (y + 7), fill: "none", stroke: "#0d1620", "stroke-width": 2.4 }));
     });
     svg3.appendChild(el("text", { x: (B.w3[0] + B.h[0]) / 2, y: B.w3[1] - 16, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#f6b27a" }, "line full"));
-    var price = { w1: "$12", w2: "$12", w3: "$12", h: "$45", e1: "$45", e2: "$45", n: "$45" };
+    // RS-11: no price labels here (they never matched the selected scenario). Two quiet side labels only; the scenario prices live in the page.
     Object.keys(B).forEach(function (id) {
       var p = B[id], west = id.charAt(0) === "w";
       svg3.appendChild(el("circle", { cx: p[0], cy: p[1], r: 15, fill: "#0d1620", stroke: west ? "#6fa8ec" : "rgba(255,255,255,.75)", "stroke-width": 3 }));
-      svg3.appendChild(el("text", { x: p[0], y: p[1] + 36, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: west ? "#9cc3f2" : "rgba(255,255,255,.8)" }, price[id]));
     });
+    svg3.appendChild(el("text", { x: 110, y: 318, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "#9cc3f2" }, "cheap side"));
+    svg3.appendChild(el("text", { x: 470, y: 34, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "rgba(255,255,255,.7)" }, "pricier side"));
+    svg3.appendChild(el("text", { x: 548, y: 352, "text-anchor": "end", "font-size": 12, fill: "rgba(255,255,255,.5)" }, "Illustration, fictional grid"));
     svg3.appendChild(el("circle", { cx: 60, cy: 250, r: 6, fill: "#f2b33d" }));
     svg3.appendChild(el("circle", { cx: 70, cy: 90, r: 6, fill: "#f2b33d" }));
     art.appendChild(svg3);

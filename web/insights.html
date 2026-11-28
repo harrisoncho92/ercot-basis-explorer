@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0d1620">
 <title>Case study: same sun, same Texas, different price | ERCOT Basis Explorer</title>
 <meta name="description" content="Two ERCOT solar nodes in the same West Texas zone, both on 345 kV, earned very different prices versus HB_WEST. Four insights from 12 months of 15-minute real-time prices, on a hypothetical solar profile.">
-<link rel="stylesheet" href="styles.css?v=20261128e">
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="ux.css?v=20261129a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +25,9 @@
     <p class="kicker"><span class="dot" aria-hidden="true"></span><span>Case study: <span translate="no">BUZI</span> vs <span translate="no">GRYH</span>, West Texas</span></p>
     <h1>Same sun. Same Texas. Different price?</h1>
     <p class="phero-lead" id="answer">Two West Texas solar nodes in the same zone, both on 345&nbsp;kV, compared with the West hub over 12 months.</p>
-    <p class="phero-meta">Nov 28, 2025 &ndash; Nov 27, 2026 &middot; vs <span translate="no">HB_WEST</span> &middot; ERCOT 15-minute real-time prices &middot; <a href="#method">method</a></p>
+    <p class="phero-meta" id="case-meta"></p>
+    <p class="phero-note">Both nodes get the same hypothetical <span data-gl="clear-sky">clear-sky profile</span>, so the difference reflects prices alone.</p>
+    <div class="ux-heatkey"><span class="bar" style="background:linear-gradient(90deg,var(--night),var(--sun))" aria-hidden="true"></span> Brighter squares show a larger GRYH minus BUZI price gap ($/MWh) for that month and hour.</div>
   </div>
 </header>
 
@@ -32,6 +35,7 @@
   <noscript><p class="banner">This page needs JavaScript to compute its numbers from the data file and draw its charts.</p></noscript>
 
   <figure class="cs-fig lift" id="leadfig">
+    <div class="ux-glance"><h2>At a glance</h2><ul id="case-glance"></ul></div>
     <div class="leadstats" id="leadstats"></div>
     <div id="leadline" class="cs-line"></div>
     <figcaption class="note" id="leadcap"></figcaption>
@@ -41,7 +45,7 @@
   <section class="ins" id="ins-months" aria-labelledby="h-i1">
     <div class="ins-head">
       <p class="ins-big" id="big-i1"></p>
-      <div><h2 id="h-i1">Location beat zone in every month</h2><p class="ins-text" id="txt-i1"></p></div>
+      <div><h2 id="h-i1">Location beat zone in every month</h2><p class="ins-text" id="txt-i1"></p><p class="ux-cause">Price data alone doesn’t identify which transmission constraint affected BUZI’s price. <a class="ux-lmplink" href="lmp.html#scenario=westNoon">Why do two nearby nodes differ? Try scenario 2 →</a></p></div>
     </div>
     <div class="ins-chart">
       <p class="cs-evlabel">Monthly solar-weighted basis, node minus <span translate="no">HB_WEST</span>, $/MWh</p>
@@ -63,6 +67,17 @@
     </div>
   </section>
 
+  <section class="ins" id="ins-hedge" aria-labelledby="h-i4">
+    <div class="ins-head">
+      <p class="ins-big" id="big-i4"></p>
+      <div><h2 id="h-i4">A hub-settled hedge leaves the basis with the project</h2><p class="ins-text" id="txt-i4"></p></div>
+    </div>
+    <div class="ins-chart">
+      <p class="cs-evlabel">Basis impact per MW over the window, node minus <span translate="no">HB_WEST</span>, $ per MW-year, 100&nbsp;MW hypothetical profile</p>
+      <div id="hedgechart" class="chartbox"></div><div class="ux-settle"><div><b>Hub-settled <span data-gl="ppa">PPA</span> or <span data-gl="hedge">hedge</span></b>The project sells at the node, but the contract settles at the hub. The project keeps the price gap.</div><div><b>Node-settled PPA</b>The buyer takes the gap; the project’s contract price is fixed at the node.</div><div><b>Basis hedge</b>A basis swap can lock in the gap. Historical basis is not the price of hedging it.</div></div>
+    </div>
+  </section>
+
   <section class="ins" id="ins-night" aria-labelledby="h-i3">
     <div class="ins-head">
       <p class="ins-big" id="big-i3"></p>
@@ -81,17 +96,6 @@
       <div id="heat" class="chartbox"></div>
       <div id="heat-legend" class="legend"></div>
       <p class="note">Hover or tap a cell for details. Night hours have zero hypothetical solar output, so they show price basis but do not affect solar-weighted figures. Hour 13 = 1:00&ndash;1:59 pm Central.</p>
-    </div>
-  </section>
-
-  <section class="ins" id="ins-hedge" aria-labelledby="h-i4">
-    <div class="ins-head">
-      <p class="ins-big" id="big-i4"></p>
-      <div><h2 id="h-i4">A hub-settled hedge leaves the basis with the project</h2><p class="ins-text" id="txt-i4"></p></div>
-    </div>
-    <div class="ins-chart">
-      <p class="cs-evlabel">Basis impact per MW over the window, node minus <span translate="no">HB_WEST</span>, $ per MW-year, 100&nbsp;MW hypothetical profile</p>
-      <div id="hedgechart" class="chartbox"></div>
     </div>
   </section>
 
@@ -126,7 +130,7 @@
     <ul class="labels">
       <li><span class="tag tag-src">Sourced</span> 15-minute RT SPP for BUZI_SLR_RN, GRYH_SLR_RN and HB_WEST from ERCOT NP6-905-CD. Node zone and voltage from ERCOT NP4-160-SG: both nodes are in LZ_WEST; BUZI is a 345 kV substation (WRASW), GRYH is a 345 kV substation (METSW).</li>
       <li><span class="tag tag-calc">Calculated</span> Every metric on this page, from the formulas above, computed in the project's Python metrics module and exported to this page unchanged. The browser only formats, subtracts the two nodes, sums months and plots.</li>
-      <li><span class="tag tag-assume">Assumed</span> The solar profile: hypothetical clear-sky 100 MW AC plant (profile <code>clear-sky-v1</code>, Midland TX, DC/AC ratio 1.3). It ignores clouds, outages, curtailment and degradation, so it <strong>overstates</strong> real output. Both nodes use the identical profile, so the location gap isolates price basis only. &ldquo;Winter&rdquo; = Nov, Dec and Jan, a grouping chosen for this story. &ldquo;A year&rdquo; = this 12-month window.</li>
+      <li><span class="tag tag-assume">Assumed</span> The solar profile: hypothetical clear-sky 100 MW AC plant (profile <code>clear-sky-v1</code>, Midland TX, DC/AC ratio 1.3). It ignores clouds, outages, curtailment and degradation, so it <strong>overstates</strong> real output. Both nodes use the identical profile, so the location gap isolates price basis only. &ldquo;Winter&rdquo; = Nov, Dec and Jan, a grouping chosen for this story.</li>
     </ul>
 
     <h3>Caveats</h3>
@@ -135,18 +139,19 @@
       <li>Results describe the prices at two ERCOT nodes, not the performance of the plants that connect there, and are not investment advice or a recommendation.</li>
       <li>Missing intervals are never zero-filled. Each metric uses only intervals present for the node, the hub and the profile; coverage (intervals used / expected) is shown. Metrics are withheld, with a reason, if eligible intervals are insufficient.</li>
       <li>Time: UTC is the join key; displays use America/Chicago. Daylight-saving transition days have fewer or more intervals, so expected counts differ by month.</li>
-      <li>Nov 2025 is a partial month (3 operating days, Nov 28&ndash;30) and Nov 2026 covers only Nov 1&ndash;27. Compare those bars with care.</li>
+      <li id="case-partial"></li>
       <li>Basis impact is an illustration for a 100 MW profile, not a PPA valuation. Real contracts depend on settlement point, negative-price clauses and paid-for generation.</li>
       <li>Locations: see the <a href="map.html">Map explorer</a>. Points are EIA-860M plant locations matched to ERCOT nodes by county, MW and name evidence (a proxy for the electrical node); node locations are never inferred from names alone.</li>
-      <li>Market data terms of use are being confirmed separately from this code.</li>
     </ul>
   </section>
 </main>
 
-<footer class="site"><div class="wrap" id="footer"></div></footer>
+<footer class="site" id="site-footer"></footer>
 
-<script src="data.js?v=20261128e"></script>
-<script src="app.js?v=20261128e"></script>
-<script src="pagehero.js?v=20261128e"></script>
+<script src="data.js?v=20261129a"></script>
+<script src="glossary.js?v=20261129a"></script>
+<script src="app.js?v=20261129a"></script>
+<script src="footer.js?v=20261129a"></script>
+<script src="pagehero.js?v=20261129a"></script>
 </body>
 </html>

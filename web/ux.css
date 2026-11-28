@@ -1,0 +1,84 @@
+/* ux.css - designer-ux layer (glossary popovers, Map explorer / Case study UX additions).
+   Uses tokens from styles.css only; never redefines them. LMP-only rules live in lmp.css. */
+
+/* ---------- glossary term buttons (inline; WCAG 2.5.8 inline-target exception) ---------- */
+button.gl{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;
+  text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:currentColor;
+  border-radius:3px;line-height:inherit;letter-spacing:inherit;text-align:inherit;touch-action:manipulation}
+button.gl:hover{text-decoration-style:solid}
+button.gl[aria-expanded="true"]{background:var(--sun-tint);color:var(--ink)}
+.phero button.gl[aria-expanded="true"],.hero button.gl[aria-expanded="true"]{background:rgba(242,179,61,.25);color:#fff}
+
+.gl-pop{position:fixed;z-index:3000;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-2);border-radius:var(--r-m);box-shadow:var(--shadow-2);padding:14px 44px 12px 16px;font-size:14.5px;line-height:1.5;text-align:left}
+.gl-pop[hidden]{display:none}
+.gl-pop:focus{outline:none}
+.gl-pop:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gl-pop .gl-t{margin:0 0 4px;font-weight:700;font-size:15px}
+.gl-pop .gl-d{margin:0;color:var(--ink-2)}
+.gl-pop .gl-more{margin:8px 0 0;font-weight:600}
+.gl-pop .gl-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;border-radius:var(--r-s)}
+.gl-pop .gl-x:hover{color:var(--ink)}
+.gl-pop.gl-sheet{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:var(--r-m) var(--r-m) 0 0;padding:16px 52px calc(16px + env(safe-area-inset-bottom)) 18px;font-size:15.5px}
+@media (prefers-reduced-motion:no-preference){.gl-pop:not([hidden]){animation:gl-in .15s var(--ease)}}
+@keyframes gl-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- shared bits ---------- */
+.ux-defs{font-size:15px;line-height:1.55;color:rgba(255,255,255,.86);max-width:760px;margin:6px 0 14px}
+.ux-defs strong{color:#fff}
+.ux-limits{font-size:13.5px;color:var(--ink-2);background:var(--soft);border-radius:var(--r-s);padding:8px 12px;margin:10px 0}
+.ux-limits strong{color:var(--ink)}
+.ux-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:var(--r-pill);border:1px solid #c9ced3;background:#f1f2f4;color:#3c4554;white-space:nowrap;vertical-align:middle}
+.ux-pill.unv{border-color:#e7bd80;background:#fff1dd;color:#7a4300}
+.ux-pill.home{border-color:var(--line-2);background:var(--surface);color:var(--ink-2)}
+
+/* ---------- Map explorer ---------- */
+.ux-howto{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;list-style:none;margin:2px 0 14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);font-size:14px;color:var(--ink-2)}
+.ux-howto li{display:flex;gap:8px;align-items:baseline}
+.ux-howto .n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;transform:translateY(-1px)}
+.ux-banner{margin:0 0 12px}
+.ux-cmpchip{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--sun-tint);border:1px solid #ecc677;border-radius:var(--r-s);padding:6px 10px;margin:0 0 10px;font-size:13.5px}
+.ux-cmpchip b{font-variant-numeric:tabular-nums}
+.ux-cmpwarn{margin:8px 0}
+.ux-cmpwarn .btn{margin-top:8px}
+.cmpbox .ux-mode{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+th .sortbtn[title]{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:#9aa2ad}
+
+/* Map mobile cards (RS-25): <= 600 px replaces the 13-column table */
+.ux-cards{display:none}
+.ux-cardsort{display:none}
+@media (max-width:600px){
+  .tablesec .fadewrap{display:none}
+  .ux-cardsort{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;font-size:14px}
+  .ux-cardsort label{font-weight:600;font-size:13px;color:var(--ink-2)}
+  .ux-cardsort select{font:inherit;min-height:44px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:0 10px;background:#fff}
+  .ux-cards{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+  .ux-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px}
+  .ux-card.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .ux-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .ux-card .nm{font:inherit;font-weight:700;background:none;border:0;padding:0;text-align:left;color:var(--link);text-decoration:underline;text-underline-offset:2px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+  .ux-card .bv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:10px}
+  .ux-card .bv.neg{color:var(--below-ink)}.ux-card .bv.pos{color:var(--above-ink)}.ux-card .bv.na{color:var(--muted);font-weight:500;font-style:italic}
+  .ux-card .sub{font-size:13px;color:var(--muted);margin:0 0 4px;overflow-wrap:anywhere}
+  .ux-card details{font-size:13.5px;margin-top:4px}
+  .ux-card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink-2)}
+  .ux-card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 4px}
+  .ux-card dt{color:var(--muted)}.ux-card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ux-more{margin:10px 0 0}
+}
+
+/* ---------- Case study ---------- */
+.ux-glance{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:var(--r-s);padding:12px 16px 12px 18px;margin:0 0 4px}
+.ux-glance h2{font-size:15px;margin:0 0 6px;letter-spacing:.01em}
+.ux-glance ul{margin:0;padding-left:18px}
+.ux-glance li{margin:4px 0;line-height:1.5}
+.ux-cause{font-size:14.5px;color:var(--ink-2);margin:10px 0 0}
+.ux-lmplink{font-weight:600}
+.ux-heatkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;font-size:12.5px;color:rgba(255,255,255,.82)}
+.ux-heatkey .bar{display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,#1f5fa8,#f7f7f7,#b8470a);border:1px solid rgba(255,255,255,.35)}
+.ux-settle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.ux-settle>div{background:var(--soft);border-radius:var(--r-s);padding:10px 12px;font-size:14.5px;line-height:1.5}
+.ux-settle b{display:block;margin-bottom:2px}
+@media (max-width:760px){.ux-settle{grid-template-columns:1fr}}
+
+@media(max-width:600px){.ux-cards{max-height:580px;overflow:auto;overscroll-behavior:contain}.ux-card .top .nm{min-width:0}.ux-card dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

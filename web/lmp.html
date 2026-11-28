@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#0d1620">
 <title>What is LMP? | ERCOT Basis Explorer</title>
 <meta name="description" content="Interactive teaching model: why nodal electricity prices (LMPs) differ, what basis is, and how a full transmission line causes both negative basis and solar curtailment. A small DC optimal power flow solved as a linear program in your browser.">
-<link rel="stylesheet" href="styles.css?v=20261128e">
-<link rel="stylesheet" href="lmp.css?v=20261128d">
-</head>
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="ux.css?v=20261129a">
+<link rel="stylesheet" href="lmp.css?v=20261129a">
+<link rel="stylesheet" href="lmp-practice.css?v=4"></head>
 <body class="lmp-page">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="topnav" aria-label="Pages"><div class="wrap">
@@ -22,25 +23,49 @@
 <header class="phero phero-lmp lmp-head">
   <div class="phero-art" id="phero-art" aria-hidden="true"></div>
   <div class="wrap">
-  <p class="kicker"><span class="dot" aria-hidden="true"></span>Teaching model: why prices split</p>
-  <h1>What is LMP?</h1>
-  <p class="lmp-lede">A <strong>locational marginal price (LMP)</strong> is what it costs the grid to serve <em>one more MW</em> at one spot. While no line is full, the next MW anywhere comes from the same plant, so every spot has the same price. When a line fills up, the next MW must come from a different plant on each side, so prices split. <strong>Basis = your node&rsquo;s price &minus; the hub&rsquo;s price.</strong></p>
-  <ol class="lmp-steps" aria-label="LMP in three steps">
-    <li><strong>No line full</strong> &rarr; one price everywhere, basis $0.</li>
-    <li><strong>A line fills up</strong> &rarr; each side has its own &ldquo;next MW&rdquo; plant, so prices split.</li>
-    <li><strong>Basis</strong> = node LMP &minus; hub LMP. Negative when your side has too much cheap power.</li>
-  </ol>
-  <p class="phero-note" role="note"><span class="tag tag-assume">Assumed</span> Teaching model: a fictional 3&ndash;6 bus grid solved live in your browser (DC power flow written as a linear program). Not ERCOT data and not a forecast; plant sizes, offers and loads are made up. <a href="#lmp-caveats">Caveats</a>.</p>
+  <p class="kicker">What is LMP? · Guided practice</p>
+  <h1>How is LMP determined?</h1>
+  <p class="practice-lede">What does it cost the grid to deliver one more MWh right here? Start with two nodes and one hour.</p>
   </div>
 </header>
 
 <main id="main" class="wrap wide">
   <noscript><p class="banner">This page needs JavaScript: the prices are computed live by a small linear-program solver.</p></noscript>
 
+  <section class="workbook" aria-labelledby="practice-title">
+    <div class="practice-rail"><strong>Grid size</strong><div id="practice-stages" role="group" aria-label="Choose number of nodes"></div></div>
+    <article class="practice-sheet">
+      <h2 id="practice-title" tabindex="-1">Which plant should run?</h2>
+      <p id="practice-story"></p><div id="practice-limits-control"></div><div id="practice-grid"></div>
+      <p id="practice-question"></p><div id="practice-choices" role="group" aria-labelledby="practice-question"></div>
+      <div id="practice-result" role="status" aria-live="polite"></div>
+      <div id="practice-actions"></div>
+      <details id="practice-limits"><summary>Is a thermal limit the same as economic curtailment?</summary>
+<p><strong>No. A limit is a rule; curtailment is an amount of energy not produced.</strong> Keep the same two nodes: town B needs 40 MW for one hour. A solar farm at A can supply 40 MW at an offer of $20/MWh; B has a local plant offering $50/MWh.</p>
+<p><b>Change the wire.</b> With a 30 MW thermal limit to prevent overheating, only 30 MW can travel from A to B. B supplies the remaining 10 MW locally. One more MWh at A costs $20; at B it costs $50. Solar leaves 10 MWh unused because it cannot reach the town.</p>
+<p><b>Instead, change an offer.</b> Restore the line to 60 MW. Suppose B now offers $10/MWh and has capacity to spare. B serves all 40 MW. Solar could deliver but its $20 offer is not selected: 40 MWh of economic curtailment. The price is $10/MWh at both nodes. No full line or negative price is needed.</p>
+<div id="practice-variants" class="practice-variants" aria-live="polite"></div>
+<p class="hint">In this lossless model, dispatch and prices come from the same optimization. An explicit operator order to cap output would be a separate constraint. A measured drop in generation alone does not establish its cause.</p></details>
+      <details id="practice-math"><summary>Write this as a linear program</summary><div id="practice-formula"></div></details>
+    </article>
+    <p class="hint">Fictional one-hour exercise. A node is a point where electricity enters or leaves the grid. No transmission losses or real ERCOT prices.</p>
+  </section>
+  <details id="practice-expert"><summary>Advanced sandbox: scenarios and grid editor</summary>
   <section class="lmp-scen lift" aria-labelledby="h-scen">
     <h2 id="h-scen">Pick a scenario</h2>
     <div class="lmp-scenbtns" id="lmp-scenarios" role="group" aria-label="Preset scenarios"></div>
-    <p class="hint" id="lmp-scen-desc" aria-live="polite"></p>
+    <div class="lmp-scenout" aria-live="polite">
+      <p class="lmp-takeaway" id="lmp-takeaway"></p>
+      <p class="hint" id="lmp-scen-desc"></p>
+      <p class="lmp-real" id="lmp-real" hidden></p>
+    </div>
+    <details class="lmp-adv" id="lmp-adv">
+      <summary>Advanced: loop flow <span class="sum-sub">a harder case, once scenarios 1&ndash;3 make sense</span></summary>
+      <div class="lmp-adv-body">
+        <p class="lmp-adv-take">Power splits over parallel paths, so one full line can change prices at a bus it doesn&rsquo;t even touch.</p>
+        <div class="lmp-scenbtns" id="lmp-adv-btns" role="group" aria-label="Advanced scenario"></div>
+      </div>
+    </details>
   </section>
 
   <div class="lmp-layout">
@@ -57,8 +82,8 @@
       <div class="lmp-svgbox" id="lmp-svgbox">
         <svg id="lmp-svg" role="img" aria-labelledby="lmp-svg-title lmp-svg-desc" xmlns="http://www.w3.org/2000/svg"><title id="lmp-svg-title">One-line diagram</title><desc id="lmp-svg-desc"></desc></svg>
       </div>
-      <div class="lmp-legend" id="lmp-legend"></div>
-      <p class="hint">Tap or click a bus to explain its price. Drag a bus to tidy the drawing. The same numbers are in the tables.</p>
+      <details class="lmp-legend-d" id="lmp-legend-d" open><summary>Legend</summary><div class="lmp-legend" id="lmp-legend"></div></details>
+      <p class="hint">Tap or click a <span data-gl="bus">bus</span> to explain its price. Drag a bus to tidy the drawing. The same numbers are in the tables.</p>
     </section>
 
     <aside class="lmp-panel card" aria-labelledby="h-panel">
@@ -68,7 +93,7 @@
       <div class="tablewrap"><table class="lmp-table" id="lmp-bus-table"></table></div>
       <h3>Lines</h3>
       <div class="tablewrap"><table class="lmp-table" id="lmp-line-table"></table></div>
-      <h3>Curtailment</h3>
+      <h3><span data-gl="curtailment">Curtailment</span></h3>
       <div id="lmp-curt"></div>
       <h3>Totals for this hour</h3>
       <dl class="lmp-totals" id="lmp-totals"></dl>
@@ -76,9 +101,13 @@
   </div>
 
   <section aria-labelledby="h-edit" class="lmp-edit">
-    <h2 id="h-edit">Edit the grid</h2>
-    <p class="hint">Every change re-solves the model instantly. Up to 6 buses. Offers are $/MWh; solar and wind can bid negative (for example &minus;$20 when they earn a tax credit per MWh).</p>
-    <div id="lmp-controls"></div>
+    <details class="disc lmp-editd" id="lmp-editd">
+      <summary><span id="h-edit">For experts: edit the grid</span> <span class="sum-sub">change loads, lines, plants, offers and the hub; prices re-solve instantly</span></summary>
+      <div class="disc-body">
+        <p class="hint">Every change re-solves the model instantly. Up to 6 buses. Offers are $/MWh; solar and wind can bid negative (for example &minus;$20 when they earn a tax credit per MWh).</p>
+        <div id="lmp-controls"></div>
+      </div>
+    </details>
   </section>
 
   <section aria-labelledby="h-lp">
@@ -90,7 +119,7 @@
 
   <section aria-labelledby="h-same" class="lmp-same">
     <h2 id="h-same">Basis and curtailment: same cause, different things</h2>
-    <p>Both usually come from the <strong>same binding constraint</strong> (a full export line), but they are not the same thing. <strong>Basis</strong> is a price gap in $/MWh on every MWh you sell. <strong>Curtailment</strong> is volume you never get to sell, in MW. You can have one without the other:</p>
+    <p>A full export line can cause both, but neither requires the other. <strong>Basis</strong> is a price gap in $/MWh on every MWh you sell. <strong>Curtailment</strong> is volume you never get to sell, in MW. You can have one without the other:</p>
     <div class="lmp-examples">
       <div class="card lmp-ex">
         <h3>Basis, no curtailment</h3>
@@ -116,12 +145,16 @@
       <li>The rest of this site uses real ERCOT 15-minute settlement point prices. This page only shows how such prices form; it does not estimate any real node&rsquo;s basis or curtailment.</li>
     </ul>
   </section>
-</main>
+</details></main>
 
-<footer class="site"><div class="wrap"><p>ERCOT Basis Explorer &middot; &ldquo;What is LMP?&rdquo; teaching model. Code: <code>web/lmp_model.js</code> (solver) and <code>web/lmp.js</code> (page); solver tests: <code>tests/lmp_test.html</code>.</p><p>Teaching model with fictional numbers; not ERCOT data, not a forecast, not investment advice. Not affiliated with ERCOT.</p><p>Photo credit: Big Star Solar Project, Bastrop County, Texas, by Nv8200p, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Site check hero). <a href="assets/CREDITS.md">All image credits</a>.</p></div></footer>
+<footer class="site" id="site-footer"></footer>
 
+<script src="data.js?v=20261129a"></script>
+<script src="glossary.js?v=20261129a"></script>
 <script src="lmp_model.js?v=20261128c"></script>
-<script src="lmp.js?v=20261128c"></script>
-<script src="pagehero.js?v=20261128e"></script>
+<script src="lmp-practice.js?v=5"></script><script src="lmp.js?v=20261129a"></script>
+<script src="pagehero.js?v=20261129a"></script>
+<script src="footer.js?v=20261129a"></script>
 </body>
 </html>
+

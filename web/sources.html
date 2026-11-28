@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1620">
+<title>Sources &amp; terms | ERCOT Basis Explorer</title>
+<meta name="description" content="Where every number, boundary, map tile and photo in ERCOT Basis Explorer comes from, the terms that apply, what we did with each source, and how to attribute it.">
+<link rel="stylesheet" href="styles.css?v=20261128e">
+<style>
+.src-wrap{max-width:1100px}
+.src-wrap h1{margin:28px 0 8px}
+.src-table{table-layout:auto;font-size:14.5px}
+.src-table th,.src-table td{text-align:left;vertical-align:top;padding:10px 10px}
+.src-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.src-table code{font-size:13px}
+@media (max-width:700px){
+  .src-table,.src-table thead,.src-table tbody,.src-table tr,.src-table th,.src-table td{display:block;width:100%}
+  .src-table thead{position:absolute;left:-9999px}
+  .src-table tr{border:1px solid var(--line);border-radius:var(--r-s);padding:6px 10px;margin:0 0 12px;background:var(--surface)}
+  .src-table td{border:0;padding:5px 0}
+  .src-table td::before{content:attr(data-h);display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Pages"><div class="wrap">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#121722"/><circle cx="13" cy="14" r="5" fill="#f2b33d"/><rect x="4" y="15.5" width="18" height="2" fill="#121722"/><rect x="5" y="15" width="16" height="1.4" fill="#fff"/></svg><span><span class="bl">ERCOT </span><span class="bt">Basis Explorer</span></span></a>
+  <a class="nl" href="index.html">Site check</a>
+  <a class="nl" href="map.html">Map<span class="nl-x">&nbsp;explorer</span></a>
+  <a class="nl" href="insights.html">Case study</a>
+  <a class="nl" href="lmp.html">What is LMP?</a>
+</div></nav>
+
+<main id="main" class="wrap src-wrap">
+  <h1>Sources &amp; terms</h1>
+  <p>Everything shown here is built from public data. This page lists each source, what we use it for, the terms that apply, what we did, and how it is credited. Labels: <span class="tag tag-src">Sourced</span> comes from the source or its terms page, <span class="tag tag-calc">Calculated</span> is what we did ourselves, <span class="tag tag-assume">Assumed</span> is our reading or something not yet checked.</p>
+  <p class="banner quiet"><strong>No legal review.</strong> This is a plain-language summary by the project's author, not legal advice and not reviewed by a lawyer. Read the linked terms yourself before you reuse any data. This project is not affiliated with or endorsed by ERCOT, EIA, the U.S. Census Bureau, OpenStreetMap, Esri or any plant owner.</p>
+
+  <h2 id="data-terms">ERCOT data: what is allowed, and what we did</h2>
+  <ul>
+    <li><span class="tag tag-src">Sourced</span> ERCOT's website terms allow its public data to be used, reproduced and redistributed in compilations, charts and analyses; ERCOT does not warrant the accuracy of analyses like this one. <a href="https://www.ercot.com/help/terms">ERCOT website terms</a>.</li>
+    <li><span class="tag tag-src">Sourced</span> The <a href="https://www.ercot.com/help/terms/data-portal">ERCOT Public API terms</a> say: accounts and credentials are personal, not to be shared and not to be created by bots; the Data Access Portal limits downloading the same report to 3 times in 12 months; the API is limited to 30 requests per minute; access from outside the United States is blocked; data is provided "as is".</li>
+    <li><span class="tag tag-calc">What we did</span> Prices were pulled with one personal ERCOT Public API account (and the public MIS report list), within those limits. Raw ERCOT files are cached locally so a report is not downloaded again, and they are kept out of the public repository (<code>data/raw/</code> is git-ignored). What is published are derived metrics: basis, capture prices, monthly and hourly averages, and node metadata. The daily refresh, when it runs, is a plain Python script on a schedule that reads the cache first.</li>
+    <li><span class="tag tag-assume">Assumed</span> We read these terms as allowing derived charts and metrics like these. That is our reading, not a legal opinion. If ERCOT or a rights holder asks us to change something, we will.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <div class="src-scroll"><table class="src-table">
+    <thead><tr><th>Source</th><th>What we use it for</th><th>Terms / link</th><th>Attribution</th><th>Commercial use</th></tr></thead>
+    <tbody>
+      <tr><td data-h="Source">ERCOT NP6-905-CD (Settlement Point Prices at Resource Nodes, Hubs and Load Zones)</td>
+        <td data-h="What we use it for">15-minute real-time prices at solar and wind resource nodes and the five hubs. Basis and every dollar figure are calculated from these.</td>
+        <td data-h="Terms / link"><a href="https://www.ercot.com/mp/data-products/data-product-details?id=NP6-905-CD">Report page</a> &middot; <a href="https://www.ercot.com/help/terms">Website terms</a> &middot; <a href="https://www.ercot.com/help/terms/data-portal">API terms</a></td>
+        <td data-h="Attribution">"Source: ERCOT" (our wording; the terms we read do not prescribe a form).</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> Website terms allow use in compilations and analyses. The API account and rate terms above still apply to anyone fetching it themselves. Check the terms for your use.</td></tr>
+      <tr><td data-h="Source">ERCOT NP4-160-SG (Settlement Points List and Electrical Buses Mapping)</td>
+        <td data-h="What we use it for">Which load zone, voltage (kV) and substation each resource node belongs to. Electrical placement only; it carries no map coordinates.</td>
+        <td data-h="Terms / link"><a href="https://www.ercot.com/mp/data-products/data-product-details?id=NP4-160-SG">Report page</a> &middot; same ERCOT terms</td>
+        <td data-h="Attribution">"Source: ERCOT"</td>
+        <td data-h="Commercial use">Same as above.</td></tr>
+      <tr><td data-h="Source">ERCOT NP3-965-ER (60-Day SCED Generation Resource Data)</td>
+        <td data-h="What we use it for">Plant-level actual output and dispatch, aggregated to node-hours, for the actual-profile and curtailment figures. Covers about 10 months, not the full 12.</td>
+        <td data-h="Terms / link"><a href="https://www.ercot.com/mp/data-products/data-product-details?id=NP3-965-ER">Report page</a> &middot; same ERCOT terms</td>
+        <td data-h="Attribution">"Source: ERCOT"</td>
+        <td data-h="Commercial use">Same as above.</td></tr>
+      <tr><td data-h="Source">EIA-860M (Preliminary Monthly Electric Generator Inventory), U.S. Energy Information Administration</td>
+        <td data-h="What we use it for">Plant coordinates, matched to ERCOT nodes through ERCOT unit codes (each match carries its evidence and a confidence level). A plant's location is a proxy for its electrical node.</td>
+        <td data-h="Terms / link"><a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M</a> &middot; <a href="https://www.eia.gov/about/copyrights_reuse.php">EIA copyright and reuse</a></td>
+        <td data-h="Attribution">"Source: U.S. Energy Information Administration" (a courtesy that EIA asks for).</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> U.S. government data, public domain.</td></tr>
+      <tr><td data-h="Source">U.S. Census Bureau cartographic boundary files (counties)</td>
+        <td data-h="What we use it for">Texas county outlines on the maps, and a "county center" fallback location when no plant location exists.</td>
+        <td data-h="Terms / link"><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">Cartographic boundary files</a></td>
+        <td data-h="Attribution">"Source: U.S. Census Bureau"</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> U.S. government data, public domain.</td></tr>
+      <tr><td data-h="Source">OpenStreetMap standard tiles</td>
+        <td data-h="What we use it for">Street basemap layer on the Site check and Map pages. Tiles load live from OpenStreetMap's servers; we do not store or redistribute them.</td>
+        <td data-h="Terms / link"><a href="https://www.openstreetmap.org/copyright">OSM copyright</a> &middot; <a href="https://operations.osmfoundation.org/policies/tiles/">Tile usage policy</a></td>
+        <td data-h="Attribution">"&copy; OpenStreetMap contributors" (ODbL), shown on the map.</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> Data is under ODbL with attribution. The public tile servers have a usage policy for heavy or commercial traffic; this site is a small non-commercial project.</td></tr>
+      <tr><td data-h="Source">Esri "World Light Gray Canvas" basemap tiles</td>
+        <td data-h="What we use it for">Light basemap layer, loaded live from Esri's servers; we do not store or redistribute them.</td>
+        <td data-h="Terms / link"><a href="https://www.esri.com/en-us/legal/terms/full-master-agreement">Esri legal terms</a></td>
+        <td data-h="Attribution">"Tiles &copy; Esri", shown on the map.</td>
+        <td data-h="Commercial use"><span class="tag tag-assume">Assumed</span> We have not checked Esri's terms for this use. This is a non-commercial project. Treat as unconfirmed.</td></tr>
+      <tr id="image-credits"><td data-h="Source">Hero photo: "Big Star Solar Project, Bastrop County, Texas" (2025-10-22), by Nv8200p</td>
+        <td data-h="What we use it for">Background photo of the Site check page header (1280 px thumbnail, unmodified; darkened only by a CSS gradient).</td>
+        <td data-h="Terms / link"><a href="https://commons.wikimedia.org/wiki/File:Big_Star_Solar_Project_Bastrop_County_Texas_2025.jpg">Wikimedia Commons file</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &middot; <a href="assets/CREDITS.md">assets/CREDITS.md</a></td>
+        <td data-h="Attribution">Nv8200p (Wikimedia Commons), CC BY 4.0, with the license link; credited here and in assets/CREDITS.md.</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> CC BY 4.0 allows commercial use with attribution.</td></tr>
+      <tr><td data-h="Source">Leaflet (map library, vendored in <code>web/vendor/leaflet</code>)</td>
+        <td data-h="What we use it for">Draws the maps. Served from this site, not from a CDN.</td>
+        <td data-h="Terms / link"><a href="https://leafletjs.com/">leafletjs.com</a> &middot; license in <code>web/vendor/leaflet/LICENSE</code></td>
+        <td data-h="Attribution">The library's license text is kept with it.</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> Permissive license (see the file).</td></tr>
+      <tr><td data-h="Source">This project's code</td>
+        <td data-h="What we use it for">Python metrics module, data refresh and this web app.</td>
+        <td data-h="Terms / link"><a href="https://github.com/harrisoncho92/ercot-basis-explorer">github.com/harrisoncho92/ercot-basis-explorer</a> (public) &middot; MIT license</td>
+        <td data-h="Attribution">Keep the MIT copyright notice.</td>
+        <td data-h="Commercial use"><span class="tag tag-src">Sourced</span> MIT permits it for the code. It does not cover the ERCOT or other third-party data above, which keep their own terms.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="limits">What this site is and is not</h2>
+  <ul>
+    <li>Historical public data and estimates. Not investment advice, not a forecast, not a curtailment estimate.</li>
+    <li><span class="tag tag-assume">Assumed</span> Solar results use a hypothetical clear-sky profile unless a page says it uses actual plant output.</li>
+    <li>Not affiliated with or endorsed by ERCOT or any plant owner. Plant names are used only to identify ERCOT settlement points.</li>
+    <li>Found a problem with a source line or an attribution? Open an issue on <a href="https://github.com/harrisoncho92/ercot-basis-explorer/issues">GitHub</a>.</li>
+  </ul>
+</main>
+
+<footer class="site" id="site-footer"></footer>
+<script src="data.js?v=20261129a"></script>
+<script src="footer.js?v=20261129a"></script>
+</body>
+</html>

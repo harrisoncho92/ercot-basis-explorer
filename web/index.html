@@ -7,7 +7,8 @@
 <title>Site check | ERCOT Basis Explorer</title>
 <meta name="description" content="Drop a pin anywhere in Texas and see whether the nearest existing ERCOT solar plant node historically priced above or below its hub, in $/MWh and $ per year for your plant size.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261128c">
-<link rel="stylesheet" href="styles.css?v=20261128e">
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="ux.css?v=20261129a">
 </head>
 <body>
 <a class="skip" href="#search-input">Skip to site search</a>
@@ -23,13 +24,14 @@
   <div class="wrap">
     <p class="kicker"><span class="dot" aria-hidden="true"></span><span id="kicker-text">ERCOT solar site check</span></p>
     <h1>Drop a pin. See if the grid pays you <em>more or less</em> than the hub.</h1>
-    <p class="lede">Pick a spot where you would build solar in Texas. We match it to the nearest existing ERCOT solar plant node and show how that node's prices compared with its hub in the past, for your plant size.</p>
+    <p class="lede">Pick a spot where you would build solar in Texas. We match it to the nearest existing solar plant on the grid and show how its price compared with its hub, for your plant size.</p>
+    <p class="defs"><a class="gl-term" data-term="ercot" href="#what-basis">ERCOT</a> runs most of Texas's power grid. A <a class="gl-term" data-term="hub" href="#what-basis">hub</a> is a regional benchmark price. A <a class="gl-term" data-term="node" href="#what-basis">node</a> is the exact grid point where a plant gets paid. The gap between the two is <a class="gl-term" data-term="basis" href="#what-basis">basis</a>.</p>
     <div class="search" role="search">
-      <label for="search-input" class="sr">Search a Texas county, city, solar plant or node, or paste latitude, longitude</label>
+      <label for="search-input" class="sr">Search a Texas county, city, solar plant, node or substation, or paste latitude, longitude</label>
       <div class="searchbox">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" spellcheck="false" placeholder="County, city, plant, or 31.42, -103.49">
-        <button class="btn primary" type="button" id="search-go" aria-label="Check site"><span class="bt">Check site</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" spellcheck="false" placeholder="County, city, plant or lat, lon">
+        <button class="btn primary" type="button" id="search-go"><span class="bt">Check<span class="bt-x"> site</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <ul id="search-list" class="listbox" role="listbox" aria-label="Search suggestions" hidden></ul>
     </div>
@@ -54,7 +56,6 @@
       <p class="warn tilenote" id="tile-note" hidden>Basemap tiles could not load. County outlines and nodes are still shown.</p>
       <div class="maptools">
         <button type="button" class="btn small" id="pin-center">Drop pin at map center</button>
-        <a class="btn small primary seeresult" id="see-result" href="#result" hidden>See result &darr;</a>
       </div>
       <div class="maplegend" id="maplegend" aria-hidden="true"></div>
     </div>
@@ -64,29 +65,33 @@
     </div>
   </div>
 
+  <a class="see-chip" id="see-result" href="#result" hidden>See result <span aria-hidden="true">&darr;</span></a>
+
   <div class="below" id="below" hidden>
-    <div class="grid2">
+    <section class="card keeps" id="keeps" aria-labelledby="h-keeps"></section>
+    <div class="grid2" id="solar-charts">
       <section class="card" aria-labelledby="h-month" style="margin:0">
         <div class="panel-h"><h2 id="h-month">Month by month</h2><span class="muted" id="month-sub" style="font-size:13px"></span></div>
         <p class="hint" style="margin-top:0">Solar-weighted basis, node minus hub, $/MWh. Above zero = the node earned more than the hub that month.</p>
         <div class="chart" id="month-chart"></div>
         <div class="chart-legend" id="month-legend"></div>
-        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast.</p>
+        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast and not a curtailment estimate.</p>
       </section>
       <section class="card" aria-labelledby="h-hour" style="margin:0">
         <div class="panel-h"><h2 id="h-hour">When basis bites</h2><span class="muted" style="font-size:13px">hour of day, Central time</span></div>
         <p class="insight" id="hour-insight"></p>
         <div class="chart" id="hour-chart"></div>
         <div class="chart-legend" id="hour-legend"></div>
-        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast.</p>
+        <p class="note caveat">Historical, on a hypothetical clear-sky profile. Not a forecast and not a curtailment estimate.</p>
       </section>
     </div>
 
     <section class="card" aria-labelledby="h-alt">
       <div class="panel-h"><h2 id="h-alt">Nearby alternatives</h2><span class="muted" id="alt-sub" style="font-size:13px"></span></div>
       <p class="insight" id="alt-insight"></p>
+      <label class="check"><input type="checkbox" id="alt-same"> Same kV and zone only</label>
       <ul class="alts" id="alts"></ul>
-      <p class="note caveat">Straight-line distance from your pin. Each node is compared with the hub on its own common intervals (coverage at least 95%), so small gaps can reflect a few missing intervals.</p>
+      <p class="note caveat" id="alt-caveat">Straight-line distance from your pin. Each node is compared with the hub on its own common intervals (coverage at least 95%), so small gaps can reflect a few missing intervals.</p>
     </section>
   </div>
 
@@ -115,7 +120,10 @@
           <li><strong>Historical, not a forecast.</strong> These are past prices over one window. Congestion changes as lines and plants are built.</li>
           <li><strong>Hypothetical solar profile.</strong> Every node uses the same clear-sky profile (<span id="m-profile">clear-sky-v1</span>), which ignores clouds, outages and degradation and so overstates real output. Using one profile isolates price effects between locations.</li>
           <li><strong>Plant location is a proxy for the node.</strong> Dots are EIA-860M plant coordinates matched to ERCOT nodes by county, MW and name evidence; a few are county centroids (flagged). Your real basis depends on the substation where you interconnect (your POI), not straight-line distance to an existing plant.</li>
-          <li><strong>Basis is a price effect, not a curtailment estimate.</strong> The negative-price share (share of solar MWh produced while the node price was below zero) is only a proxy for curtailment risk. Curtailment estimates are coming in a later data build.</li>
+          <li><strong>Basis is a price effect, not a curtailment estimate.</strong> &ldquo;Solar output at negative prices&rdquo; is the share of the hypothetical profile's MWh made while the node price was below $0. Plants are often curtailed then, but it is not a curtailment measure.</li>
+          <li><strong>Two windows, never mixed.</strong> The headline basis uses the hypothetical clear-sky profile over the 12-month price window (<span id="m-win12">12 months</span>). The revenue stack, curtailment and realized price use each plant's actual output from ERCOT's 60-day SCED reports over a shorter window (<span id="m-winsced">about 10 months</span>), which excludes October and November. Curtailment is seasonal, so the shorter window is not a full year.</li>
+          <li><strong>Curtailment, as measured here.</strong> Curtailed MWh = output ERCOT dispatched below what the plant said it could produce (its available capacity, HSL). Lost MWh are valued at the node's own price, so curtailment during negative prices shows as a gain (the plant avoided paying to generate). &ldquo;Other shortfall&rdquo; is output below available capacity not explained by dispatch (outages, telemetry, ramping). <span class="tag tag-src">Sourced</span> ERCOT NP3-965-ER. <span class="tag tag-calc">Calculated</span> metrics module. Per-MW figures use the capacity denominator from the data build. The app hides those figures when capacity or operating history does not support the comparison.</li>
+          <li><strong>Match confidence.</strong> <span class="tag tag-assume">Assumed</span> High = plant-located node within <span class="m-hi">15</span> km with high location confidence, and all three of the nearest usable located nodes within <span class="m-med">50</span> km agree on above/below the hub. Medium = within <span class="m-med">50</span> km but the High test is not met. Low = further than <span class="m-med">50</span> km, or a county-center location. These are screening assumptions, not a test of whether your project can connect there.</li>
           <li><strong>Verdict rule.</strong> &ldquo;Above&rdquo; / &ldquo;below&rdquo; its hub historically means solar-weighted basis above +$1.00 or below &minus;$1.00 per MWh; within &plusmn;$1.00 is &ldquo;near&rdquo;. <span class="tag tag-assume">Assumed</span> The &plusmn;$1.00/MWh band is a readability threshold chosen by the project, not a statistical test, and it ignores curtailment.</li>
           <li><strong>Not a recommendation.</strong> Results describe a node&rsquo;s historical prices, not the named plant&rsquo;s performance. The straight-line nearest node may not be the electrically correct node for your site.</li>
           <li><strong>Dollar figures.</strong> $ = window basis impact for the 100 MW reference profile &divide; 100 &times; your MW (linear scaling). Revenue per MW-year uses the profile's MWh per MW over the window. Not a PPA valuation: real contracts depend on settlement point, negative-price clauses and paid-for generation.</li>
@@ -124,18 +132,22 @@
           <span class="tag tag-assume">Assumed</span> Solar profile; verdict band; approximate city centers in search (navigation only).</li>
           <li>Missing intervals are never filled with zero. Nodes with less than 95% of the window's intervals show "withheld" with the reason.</li>
         </ul>
+        <div class="build" id="sc-build"></div>
       </div>
     </details>
   </section>
 </main>
 
-<footer class="site"><div class="wrap" id="sc-footer"></div></footer>
+<footer class="site" id="site-footer"></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script src="vendor/leaflet/leaflet.js?v=20261128c"></script>
 <script src="geo/tx_counties.js?v=20261128c"></script>
-<script src="geo/node_locations.js?v=20261128c"></script>
-<script src="map_data.js?v=20261128c"></script>
-<script src="sitecheck.js?v=20261128e"></script>
+<script src="geo/node_locations.js?v=20261129a"></script>
+<script src="map_data_solar.js?v=20261129a"></script>
+<script src="dataload.js?v=20261129a"></script>
+<script src="footer.js?v=20261129a"></script>
+<script src="glossary.js?v=20261129a"></script>
+<script src="sitecheck.js?v=20261129b"></script>
 </body>
 </html>
