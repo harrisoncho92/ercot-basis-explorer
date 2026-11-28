@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:02,950
+Same 100 MW solar plant.
+Two nodes. ~$1.45M a year apart.
+
+2
+00:00:03,000 --> 00:00:06,950
+I used to copy numbers
+from consultant reports.
+
+3
+00:00:07,000 --> 00:00:10,950
+Then MIT DMD taught me
+LP and shadow prices.
+
+4
+00:00:11,000 --> 00:00:15,950
+So I built an AI lab:
+a director and 8 agents.
+
+5
+00:00:16,000 --> 00:00:19,950
+Real ERCOT data:
+12 months, 15-minute prices.
+
+6
+00:00:20,000 --> 00:00:25,950
+Two West Texas nodes:
+BUZI -$998K / GRYH +$453K
+
+7
+00:00:26,000 --> 00:00:28,950
+The gap: $1,451,109 a year
+
+8
+00:00:29,000 --> 00:00:33,950
+I put 95 solar nodes
+on a map.
+
+9
+00:00:34,000 --> 00:00:38,950
+My QA auditor can't read
+the code it audits.
+
+10
+00:00:39,000 --> 00:00:43,950
+Which POI or hub
+should I compare next?

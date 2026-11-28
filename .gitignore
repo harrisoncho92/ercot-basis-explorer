@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Data: raw and full-universe files are re-downloadable; keep small validated exports only
+data/raw/
+data/processed/
+!data/exports/
+# Secrets
+.env
+
+# lab runtime (local only)
+lab/codex.lock
+lab/codex_run.log
+lab/codex_last_message.md
+lab/HANDOFF.md
+lab/HANDBACK.md
+lab/*.tmp
+

@@ -1,0 +1,13 @@
+[project]
+name = "basis-explorer"
+version = "0.1.0"
+description = "ERCOT nodal basis explorer for solar developers"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []  # v0.1 core is stdlib-only; duckdb/pyarrow arrive with the storage step
+
+[project.scripts]
+basis-explorer = "basis_explorer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

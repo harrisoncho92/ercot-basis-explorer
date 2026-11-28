@@ -1,0 +1,55 @@
+# Daily ERCOT refresh (plain Python, no LLM in the production path - CLAUDE.md rule 8).
+# Needs repo secrets: ERCOT_USERNAME, ERCOT_PASSWORD, ERCOT_SUBSCRIPTION_KEY (Settings > Secrets and variables > Actions).
+# Pulls the trailing 12 months for the demo pair + hubs, recomputes exports, runs tests,
+# and commits only if tests pass. If anything fails, the last good snapshot stays live.
+name: daily-refresh
+
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 13:30 UTC = 07:30 Central (standard time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Window (trailing 365 operating days, ending yesterday Central)
+        run: |
+          END=$(TZ=America/Chicago date -d "yesterday" +%F)
+          START=$(TZ=America/Chicago date -d "yesterday -364 days" +%F)
+          echo "START=$START" >> $GITHUB_ENV
+          echo "END=$END" >> $GITHUB_ENV
+      - name: Fetch ERCOT prices (Public API)
+        env:
+          ERCOT_USERNAME: ${{ secrets.ERCOT_USERNAME }}
+          ERCOT_PASSWORD: ${{ secrets.ERCOT_PASSWORD }}
+          ERCOT_SUBSCRIPTION_KEY: ${{ secrets.ERCOT_SUBSCRIPTION_KEY }}
+        run: |
+          python run.py fetch-api --points HB_WEST,BUZI_SLR_RN,GRYH_SLR_RN --start "$START" --end "$END" --raw data/raw/api/daily
+      - name: Recompute
+        run: |
+          python run.py ingest-api --raw data/raw/api/daily --out data/processed/daily.csv
+          python run.py trend --prices data/processed/daily.csv --hub HB_WEST --nodes BUZI_SLR_RN,GRYH_SLR_RN --start "$START" --end "$END" --outdir data/exports/12m_BUZI_GRYH_vs_HB_WEST
+          python web/build_data.py data/exports/12m_BUZI_GRYH_vs_HB_WEST
+      - name: Tests (publish only if green)
+        run: python -m unittest discover -s tests -v
+      - name: Commit snapshot
+        run: |
+          git config user.name "basis-explorer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exports web/data.js
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "data: daily refresh $END"
+          git push

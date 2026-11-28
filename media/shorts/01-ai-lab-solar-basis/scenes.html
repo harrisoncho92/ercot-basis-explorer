@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>Short 01: I built an AI research lab to answer one solar question</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage{position:relative;width:1080px;height:1920px;background:#0f1424;overflow:hidden;font-family:"Consolas","Courier New","Malgun Gothic",monospace;color:#e8ecf5}
+#stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 4px,transparent 4px 8px);pointer-events:none}
+.abs{position:absolute}
+.c{left:0;width:1080px;text-align:center}
+.big{font-weight:900;letter-spacing:-2px}
+.px{image-rendering:pixelated}
+.tag{font-size:34px;color:#8fa0c8}
+.neg{color:#ff6b5e}.pos{color:#5be0a0}.gold{color:#ffd24a}.blue{color:#6fb3ff}
+.box{border:6px solid #2b3560;background:#171e38}
+#sub{position:absolute;left:60px;width:960px;top:1290px;text-align:center;z-index:50}
+#sub .ko{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:900;font-size:62px;line-height:1.25;color:#fff;
+ text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 6px 0 #000;white-space:pre-line}
+#sub .en{display:none;font-size:40px;color:#ffe9a8;margin-top:14px;white-space:pre-line;text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000}
+body.en #sub .en{display:block}
+#disc{white-space:pre-line;position:absolute;left:0;width:1080px;top:1770px;text-align:center;font-size:27px;color:#7d8bb3;z-index:50;line-height:1.35}
+#badge{position:absolute;right:40px;top:60px;z-index:50;font-size:28px;color:#ffd24a;border:4px solid #ffd24a;padding:6px 14px;background:#0f1424}
+#bar{position:absolute;left:0;top:0;height:10px;background:#ffd24a;z-index:60}
+svg text{font-family:"Consolas","Courier New",monospace}
+</style></head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="bar"></div>
+<div id="badge">HYPOTHETICAL 100 MW</div>
+<div id="scene"></div>
+<div id="sub"><div class="ko"></div><div class="en"></div></div>
+<div id="disc"></div>
+</div></div>
+<script>
+/* Query: ?scene=N (1-10) jump to scene start and play; ?t=SECONDS freeze at that time; &en=1 show English line; &fps unused.
+   window.setTime(t) renders time t deterministically (for Playwright frame capture). window.DURATION = 44. */
+var CUES=[[0,3,"같은 100MW 태양광,\n노드만 달라도 연 약 $1.45M 차이","Same 100 MW solar plant.\nTwo nodes. ~$1.45M a year apart."],
+[3,7,"저는 컨설팅 보고서 숫자를\n옮겨 적던 개발자였습니다","I used to copy numbers\nfrom consultant reports."],
+[7,11,"MIT DMD에서 LP와\n쉐도우 프라이스를 배웠고","Then MIT DMD taught me\nLP and shadow prices."],
+[11,16,"그래서 AI 연구소를 만들었습니다\n소장 + 에이전트 8명","So I built an AI lab:\na director and 8 agents."],
+[16,20,"진짜 ERCOT 데이터\n12개월, 15분 단위","Real ERCOT data:\n12 months, 15-minute prices."],
+[20,26,"서부 텍사스 두 노드\nBUZI -$998K / GRYH +$453K","Two West Texas nodes:\nBUZI -$998K / GRYH +$453K"],
+[26,29,"차이: $1,451,109 / 년","The gap: $1,451,109 a year"],
+[29,34,"태양광 노드 95개를\n지도에 올렸습니다","I put 95 solar nodes\non a map."],
+[34,39,"검수 AI는 자기가 검수하는\n코드를 읽을 수 없습니다","My QA auditor can't read\nthe code it audits."],
+[39,44,"다음엔 어떤 POI / 허브를\n비교할까요?","Which POI or hub\nshould I compare next?"]];
+var DUR=44; window.DURATION=DUR;
+var DISC=[
+"Historical ERCOT RT SPP vs HB_WEST, 2025-11-28 to 2026-11-27. Hypothetical clear-sky 100 MW profile. Not a forecast.",
+"","Concept illustration. Not an official MIT product or endorsement.",
+"","Source: ERCOT NP6-905-CD, 15-min RT SPP.\nWindow 2025-11-28 to 2026-11-27.",
+"Solar-weighted basis vs HB_WEST. Hypothetical clear-sky-v1 100 MW profile. Historical, not a forecast or curtailment estimate.",
+"Sum of absolute impacts: $998,022 + $453,086. Hypothetical profile, historical window.",
+"Schematic dot layout, NOT real coordinates. Real map uses EIA-860M plant locations as a proxy for node location.",
+"","Historical basis is not a forecast. Hypothetical profile. Plant location is a proxy."];
+function cl(x){return Math.max(0,Math.min(1,x))}
+function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}
+function eb(x){x=cl(x);var c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function T(x,y,txt,size,cls,extra){return '<div class="abs c '+(cls||'')+'" style="top:'+y+'px;font-size:'+size+'px;'+(extra||'')+'">'+txt+'</div>'}
+function rnd(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+
+/* pixel person (simple blocks) */
+function person(x,y,col,s,bob){
+  s=s||8;var b=Math.round(bob||0);
+  return '<div class="abs px" style="left:'+x+'px;top:'+(y+b)+'px;width:'+(8*s)+'px;height:'+(12*s)+'px">'+
+  '<div class="abs" style="left:'+(2*s)+'px;top:0;width:'+(4*s)+'px;height:'+(4*s)+'px;background:#f2c8a0"></div>'+
+  '<div class="abs" style="left:'+(2*s)+'px;top:0;width:'+(4*s)+'px;height:'+(1.4*s)+'px;background:#3a2a22"></div>'+
+  '<div class="abs" style="left:'+(1*s)+'px;top:'+(4*s)+'px;width:'+(6*s)+'px;height:'+(5*s)+'px;background:'+col+'"></div>'+
+  '<div class="abs" style="left:'+(2*s)+'px;top:'+(9*s)+'px;width:'+(1.8*s)+'px;height:'+(3*s)+'px;background:#2a3050"></div>'+
+  '<div class="abs" style="left:'+(4.2*s)+'px;top:'+(9*s)+'px;width:'+(1.8*s)+'px;height:'+(3*s)+'px;background:#2a3050"></div></div>';
+}
+
+var SC=[];
+/* 1 HOOK */
+SC[0]=function(lt){
+  var v=eo(lt/1.6)*1.45, pop=1+0.08*Math.sin(cl(lt/0.5)*Math.PI);
+  var h=T(0,330,"SAME SUN. SAME 100 MW.",52,'tag gold','opacity:'+eo(lt/0.3));
+  h+='<div class="abs c big gold" style="top:520px;font-size:260px;transform:scale('+pop+')">$'+v.toFixed(2)+'M</div>';
+  h+=T(0,830,"per year, between two nodes",54,'tag','opacity:'+eo((lt-0.6)/0.4));
+  h+=T(0,930,"in West Texas",54,'tag','opacity:'+eo((lt-0.9)/0.4));
+  // two pins
+  var a=eo((lt-1.2)/0.8);
+  h+='<svg class="abs" style="left:0;top:1020px" width="1080" height="240"><line x1="270" y1="120" x2="'+(270+540*a)+'" y2="120" stroke="#6fb3ff" stroke-width="6" stroke-dasharray="14 12"/>'+
+   '<circle cx="270" cy="120" r="30" fill="#ff6b5e"/><circle cx="'+(270+540*a)+'" cy="120" r="30" fill="#5be0a0"/>'+
+   '<text x="270" y="200" fill="#ff6b5e" font-size="40" text-anchor="middle">BUZI</text><text x="810" y="200" fill="#5be0a0" font-size="40" text-anchor="middle" opacity="'+a+'">GRYH</text></svg>';
+  return h;
+};
+/* 2 consultant reports */
+SC[1]=function(lt){
+  var h=T(0,260,"BEFORE",56,'tag gold');
+  for(var i=0;i<3;i++){
+    var e=eb((lt-0.2*i)/0.6);
+    h+='<div class="abs box" style="left:'+(150+i*60)+'px;top:'+(420+i*30)+'px;width:520px;height:640px;background:#f2efe4;border-color:#cfc9b4;transform:translateY('+((1-e)*-300)+'px) rotate('+(-6+i*6)+'deg);opacity:'+cl(e)+'">'+
+    '<div style="color:#222;font-size:40px;margin:30px;font-weight:900">CONSULTANT<br>REPORT</div>'+
+    '<div style="margin:20px 30px;height:14px;background:#bbb"></div><div style="margin:20px 30px;height:14px;background:#bbb;width:60%"></div>'+
+    '<div style="color:#b33;font-size:54px;margin:30px;font-weight:900">$ ??.?/MWh</div></div>';
+  }
+  // copying arrow to spreadsheet
+  var p=cl((lt-1.2)/1.8);
+  h+='<div class="abs box" style="left:640px;top:900px;width:340px;height:300px;background:#1e5e3a;border-color:#2f8f58"><div style="font-size:34px;margin:20px;color:#cfe">Excel</div>'+
+  '<div style="font-size:40px;margin:10px 20px;color:#fff">'+(p>0.3?'copy':'')+(p>0.6?' ...':'')+(p>0.85?' paste':'')+'</div></div>';
+  h+=person(560,1020,'#6f8cff',10,Math.sin(lt*10)*3);
+  return h;
+};
+/* 3 DMD LP */
+SC[2]=function(lt){
+  var h=T(0,230,"MIT DMD",64,'big blue')+T(0,320,"Linear Programming",44,'tag');
+  var g=eo(lt/1.2);
+  // LP chart
+  h+='<svg class="abs" style="left:90px;top:420px" width="900" height="700" viewBox="0 0 900 700">'+
+  '<rect x="0" y="0" width="900" height="700" fill="#171e38" stroke="#2b3560" stroke-width="6"/>'+
+  '<line x1="80" y1="620" x2="840" y2="620" stroke="#8fa0c8" stroke-width="4"/><line x1="80" y1="620" x2="80" y2="60" stroke="#8fa0c8" stroke-width="4"/>'+
+  '<polygon points="80,620 80,'+(620-380*g)+' '+(80+400*g)+','+(620-260*g)+' '+(80+560*g)+',620" fill="rgba(111,179,255,.25)" stroke="#6fb3ff" stroke-width="5"/>';
+  var b=eo((lt-1.2)/0.8);
+  h+='<line x1="80" y1="'+(620-380)+'" x2="'+(80+400)+'" y2="'+(620-260)+'" stroke="#ff6b5e" stroke-width="'+(5+6*Math.sin(lt*8)*0+4*b)+'" opacity="'+b+'"/>'+
+  '<circle cx="480" cy="360" r="'+(18*b)+'" fill="#ffd24a"/>'+
+  '<text x="500" y="340" fill="#ffd24a" font-size="38" opacity="'+b+'">optimum</text>'+
+  '<text x="130" y="140" fill="#ff6b5e" font-size="38" opacity="'+b+'">binding constraint</text></svg>';
+  var s=eo((lt-2.2)/0.8);
+  h+='<div class="abs c big gold" style="top:1170px;font-size:68px;opacity:'+s+'">shadow price = LMP</div>';
+  return h;
+};
+/* 4 AI lab */
+SC[3]=function(lt){
+  var A=[["DIRECTOR","#ffd24a"],["DATA","#6fb3ff"],["MODELLER","#c58bff"],["QA","#ff6b5e"],["ENGINEER","#5be0a0"],["GIS","#46d6d6"],["DESIGNER","#ff9ad5"],["PM","#b8c27a"],["YOUTUBER","#ff9a4a"]];
+  var h=T(0,160,"AI RESEARCH LAB",64,'big gold')+T(0,250,"director + 8 agents",44,'tag');
+  for(var i=0;i<9;i++){
+    var col=i%3,row=Math.floor(i/3);
+    var x=100+col*300,y=380+row*270;
+    var e=eb((lt-0.15*i)/0.5);
+    h+='<div style="opacity:'+cl(e)+';transform:translateY('+((1-e)*40)+'px)">'+
+    '<div class="abs box" style="left:'+x+'px;top:'+(y+90)+'px;width:240px;height:100px"></div>'+
+    '<div class="abs" style="left:'+(x+70)+'px;top:'+(y+100)+'px;width:100px;height:60px;background:'+A[i][1]+';opacity:'+(0.55+0.45*Math.abs(Math.sin(lt*3+i)))+'"></div>'+
+    person(x+88,y-30,A[i][1],6,Math.sin(lt*6+i)*3)+
+    '<div class="abs" style="left:'+x+'px;top:'+(y+200)+'px;width:240px;text-align:center;font-size:30px;color:#fff;font-weight:900">'+A[i][0]+'</div></div>';
+  }
+  var g=eo((lt-2.4)/0.6);
+  h+='<div class="abs c" style="top:1200px;font-size:34px;color:#8fa0c8;opacity:'+g+'">+ GPT backup desk (rate-limit fallback)</div>';
+  // packets
+  for(var k=0;k<3;k++){var q=((lt*0.8+k/3)%1);h+='<div class="abs" style="left:'+(220+q*600)+'px;top:'+(345+k*10)+'px;width:20px;height:20px;background:#ffd24a;opacity:'+g+'"></div>';}
+  return h;
+};
+/* 5 real data */
+SC[4]=function(lt){
+  var h=T(0,230,"REAL ERCOT DATA",64,'big blue')+T(0,320,"NP6-905-CD  ·  15-min RT SPP",40,'tag');
+  var r=rnd(7),cols=24,rows=15,sz=36,gap=4,ox=(1080-cols*(sz+gap))/2+2,oy=430;
+  var on=eo(lt/2.2)*cols*rows;
+  var g='';
+  for(var i=0;i<cols*rows;i++){var cx=i%cols,cy=Math.floor(i/cols);var v=r();
+    g+='<div class="abs" style="left:'+(ox+cx*(sz+gap))+'px;top:'+(oy+cy*(sz+gap))+'px;width:'+sz+'px;height:'+sz+'px;background:'+(v>.8?'#ff6b5e':v>.35?'#6fb3ff':'#2b5a9a')+';opacity:'+(i<on?1:0.08)+'"></div>';}
+  h+=g;
+  var n=Math.round(eo((lt-0.3)/2.4)*35036);
+  h+='<div class="abs c big gold" style="top:1110px;font-size:110px">'+fmt(n)+'</div>';
+  h+=T(0,1305,"",10);
+  h+='<div class="abs c tag" style="top:1065px;font-size:34px">intervals used (of 35,040)</div>';
+  return h;
+};
+/* 6 bars */
+SC[5]=function(lt){
+  var h=T(0,150,"SAME 100 MW PLANT",56,'big gold')+T(0,230,"12 months vs HB_WEST",40,'tag');
+  var a=eo((lt-0.2)/1.0),b=eo((lt-1.2)/1.0);
+  var base=620,sc=0.26; // px per $1000
+  h+='<svg class="abs" style="left:0;top:300px" width="1080" height="900" viewBox="0 0 1080 900">'+
+   '';
+  var y0=360; // zero line y in svg
+  h+='<line x1="100" y1="'+y0+'" x2="980" y2="'+y0+'" stroke="#8fa0c8" stroke-width="4"/>';
+  var hb=998*0.30*a, hg=453*0.30*b;
+  h+='<rect x="190" y="'+y0+'" width="260" height="'+hb+'" fill="#ff6b5e"/>'+
+     '<rect x="630" y="'+(y0-hg)+'" width="260" height="'+hg+'" fill="#5be0a0"/>'+
+     '<text x="320" y="'+(y0+hb+60)+'" fill="#ff6b5e" font-size="64" font-weight="900" text-anchor="middle" opacity="'+a+'">-$998K</text>'+
+     '<text x="760" y="'+(y0-hg-24)+'" fill="#5be0a0" font-size="64" font-weight="900" text-anchor="middle" opacity="'+b+'">+$453K</text>'+
+     '<text x="320" y="'+(y0-40)+'" fill="#fff" font-size="48" font-weight="900" text-anchor="middle">BUZI</text>'+
+     '<text x="760" y="'+(y0+60)+'" fill="#fff" font-size="48" font-weight="900" text-anchor="middle">GRYH</text>'+
+     '<text x="320" y="'+(y0+hb+130)+'" fill="#ff6b5e" font-size="40" text-anchor="middle" opacity="'+a+'">-$3.72 /MWh</text>'+
+     '<text x="760" y="'+(y0+130)+'" fill="#5be0a0" font-size="40" text-anchor="middle" opacity="'+b+'">+$1.69 /MWh</text></svg>';
+  h+=T(0,1180,"solar-weighted basis",32,'tag');
+  return h;
+};
+/* 7 gap */
+SC[6]=function(lt){
+  var v=eo(lt/1.4)*1451109, pop=1+0.06*Math.sin(cl((lt-1.2)/0.5)*Math.PI);
+  var h=T(0,420,"LOCATION GAP",64,'tag gold');
+  h+='<div class="abs c big gold" style="top:560px;font-size:150px;transform:scale('+pop+')">$'+fmt(v)+'</div>';
+  h+=T(0,800,"per year",56,'tag');
+  h+=T(0,950,"<span class='neg'>$998,022</span> + <span class='pos'>$453,086</span>",50,'');
+  h+=T(0,1050,"hypothetical 100 MW, historical",34,'tag');
+  return h;
+};
+/* 8 map */
+SC[7]=function(lt){
+  var h=T(0,160,"95 SOLAR NODES",70,'big blue')+T(0,255,"ERCOT, Texas (schematic)",38,'tag');
+  var r=rnd(42);
+  // Texas-ish blob polygon
+  var poly="260,470 560,470 600,640 820,700 900,980 760,1130 620,1230 520,1170 430,980 330,900 190,760 250,640";
+  h+='<svg class="abs" style="left:0;top:0" width="1080" height="1300" viewBox="0 0 1080 1300"><polygon points="'+poly+'" fill="#1b2548" stroke="#3a4a85" stroke-width="6"/>';
+  // dots: 49 plants, 11 centroid, 35 unmapped
+  var kinds=[];for(var i=0;i<49;i++)kinds.push(0);for(i=0;i<11;i++)kinds.push(1);for(i=0;i<35;i++)kinds.push(2);
+  var cols=['#5be0a0','#ffd24a','#7d8bb3'];
+  var pts=[];
+  while(pts.length<95){var x=200+r()*700,y=480+r()*720;
+    // inside test via simple ray casting
+    var P=poly.split(' ').map(function(s){return s.split(',').map(Number)}),ins=false;
+    for(var a=0,b=P.length-1;a<P.length;b=a++){if(((P[a][1]>y)!=(P[b][1]>y))&&(x<(P[b][0]-P[a][0])*(y-P[a][1])/(P[b][1]-P[a][1])+P[a][0]))ins=!ins;}
+    if(ins)pts.push([x,y]);}
+  var shown=eo(lt/3.2)*95;
+  for(i=0;i<95;i++){if(i<shown){var k=kinds[(i*37)%95];var s2=1+(i>shown-3?0.8:0);
+    h+='<circle cx="'+pts[i][0].toFixed(0)+'" cy="'+pts[i][1].toFixed(0)+'" r="'+(11*s2)+'" fill="'+cols[k]+'"/>';}}
+  h+='</svg>';
+  var lg=eo((lt-2.8)/0.6);
+  h+='<div class="abs" style="left:150px;top:1215px;font-size:34px;line-height:1.5;opacity:'+lg+'">'+
+  "<span style='color:#5be0a0'>&#9632;</span> 49 plant points (EIA-860M, proxy)<br><span style='color:#ffd24a'>&#9632;</span> 11 county centroids &nbsp;&nbsp;<span style='color:#7d8bb3'>&#9632;</span> 35 unmapped</div>";
+  return h;
+};
+/* 9 QA */
+SC[8]=function(lt){
+  var h=T(0,170,"QA AUDITOR",70,'big neg');
+  h+='<div class="abs box" style="left:120px;top:370px;width:360px;height:420px"><div style="font-size:34px;margin:20px;color:#5be0a0">src/ code</div>'+
+   '<div style="margin:14px 24px;height:14px;background:#2f8f58;width:80%"></div><div style="margin:14px 24px;height:14px;background:#2f8f58;width:60%"></div><div style="margin:14px 24px;height:14px;background:#2f8f58;width:70%"></div></div>';
+  var k=eo(lt/0.8);
+  h+='<div class="abs" style="left:100px;top:350px;width:400px;height:460px;border:10px solid #ff6b5e;opacity:'+k+'"></div>'+
+     '<div class="abs" style="left:120px;top:490px;width:360px;text-align:center;font-size:130px;opacity:'+k+';color:#ff6b5e;font-weight:900">&#10005;</div>';
+  h+='<div class="abs" style="left:560px;top:370px;width:400px;height:420px" ><div class="abs box" style="left:0;top:0;width:400px;height:420px"><div style="font-size:34px;margin:20px;color:#6fb3ff">raw ERCOT zips</div>'+
+     '<div style="margin:14px 24px;height:14px;background:#2b5a9a;width:90%"></div><div style="margin:14px 24px;height:14px;background:#2b5a9a;width:50%"></div></div></div>';
+  h+=person(480,860,'#ff6b5e',12,Math.sin(lt*7)*3);
+  var q=eo((lt-1.4)/0.8);
+  h+='<div class="abs c big gold" style="top:1070px;font-size:72px;opacity:'+q+'">own recompute</div>'+
+     '<div class="abs c tag" style="top:1160px;font-size:40px;opacity:'+q+'">0 mismatches &rarr; <span class="pos">PASS</span></div>';
+  return h;
+};
+/* 10 CTA */
+SC[9]=function(lt){
+  var h=T(0,330,"NEXT QUESTION",56,'tag gold');
+  h+=T(0,470,"POI?",230,'big blue','opacity:'+eo(lt/0.4));
+  h+=T(0,720,"or HUB?",230,'big pos','opacity:'+eo((lt-0.4)/0.4));
+  h+=T(0,1030,"comment which to compare",52,'',"opacity:"+eo((lt-1.1)/0.4));
+  var bl=(Math.floor(lt*2)%2)?'#ffd24a':'#fff';
+  h+='<div class="abs c big" style="top:1110px;font-size:60px;color:'+bl+'">&#9660;</div>';
+  return h;
+};
+
+var sceneEl=document.getElementById('scene'),koEl=document.querySelector('#sub .ko'),enEl=document.querySelector('#sub .en'),discEl=document.getElementById('disc'),barEl=document.getElementById('bar');
+function render(t){
+  t=Math.max(0,Math.min(DUR-0.001,t));
+  var i=0;for(var k=0;k<CUES.length;k++){if(t>=CUES[k][0])i=k}
+  var lt=t-CUES[i][0];
+  sceneEl.innerHTML=SC[i](lt);
+  var fade=cl((CUES[i][1]-t)/0.25);
+  var vis=t>=CUES[i][0]&&t<CUES[i][1]-0.05;
+  koEl.textContent=vis?CUES[i][2]:'';enEl.textContent=vis?CUES[i][3]:'';
+  discEl.textContent=DISC[i];
+  barEl.style.width=(t/DUR*1080)+'px';
+  document.documentElement.setAttribute('data-scene',i+1);
+  return i+1;
+}
+window.setTime=render;
+var q=new URLSearchParams(location.search);
+if(q.get('en')==='1')document.body.classList.add('en');
+function fit(){var s=Math.min(innerWidth/1080,innerHeight/1920);var w=document.getElementById('wrap');w.style.transform='scale('+s+')';w.style.left=((innerWidth-1080*s)/2)+'px';w.style.top=((innerHeight-1920*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+var start=0;
+if(q.get('scene')){var n=Math.max(1,Math.min(10,parseInt(q.get('scene'))))-1;start=CUES[n][0];}
+if(q.get('t')!==null&&q.get('t')!==''){render(parseFloat(q.get('t')));}
+else{var t0=performance.now();(function loop(now){var t=start+(now-t0)/1000;if(window.__freeze){return;}if(t>=DUR){t0=now;start=0;t=0;}render(t);requestAnimationFrame(loop);})(t0);}
+window.freeze=function(t){window.__freeze=1;render(t);};
+</script>
+</body></html>
+

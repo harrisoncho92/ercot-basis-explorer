@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basis Lab · live monitor</title>
+<style>
+  :root { --bg:#14161c; --panel:#1d2029; --ink:#e8e6df; --mute:#8b8f9c; --line:#2c303b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  header { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; letter-spacing:.5px; }
+  .live { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--mute); }
+  .dot { width:9px; height:9px; border-radius:50%; background:#555; }
+  .dot.on { background:#3ddc84; box-shadow:0 0 8px #3ddc84; animation:pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 360px; gap:14px; padding:14px 18px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .stage { position:relative; background:#0d0f13; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  canvas { display:block; width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges; }
+  .label { position:absolute; transform:translate(-50%,0); font-size:11px; padding:1px 5px; border-radius:3px; background:rgba(0,0,0,.55); white-space:nowrap; pointer-events:none; }
+  .label small { color:var(--mute); }
+  .tip { position:absolute; transform:translate(-50%,-100%); max-width:200px; font-size:10.5px; background:#f4f1e8; color:#222; padding:3px 6px; border-radius:3px; pointer-events:none; white-space:normal; line-height:1.3; box-shadow:0 1px 0 #000; }
+  aside { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; max-height:calc(100vh - 220px); min-height:300px; overflow:auto; }
+  aside h2, .pipe h2 { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--mute); margin:0 0 8px; }
+  .ev { padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+  .ev .t { color:var(--mute); }
+  .tag { display:inline-block; padding:0 5px; border-radius:3px; color:#111; font-weight:700; font-size:11px; }
+  .pipe { grid-column: 1 / -1; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .step { padding:6px 10px; border:1px solid var(--line); border-radius:4px; color:var(--mute); font-size:12px; }
+  .step.on { color:#111; background:#f2c14e; border-color:#f2c14e; animation:pulse 1.6s infinite; }
+  .step.done { color:var(--ink); border-color:#3ddc84; }
+  .arrow { color:var(--mute); }
+  .note { color:var(--mute); font-size:11px; margin-top:8px; }
+  button { background:#2b2f3a; color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:4px 10px; font:inherit; font-size:12px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BASIS LAB · ERCOT Basis Explorer</h1>
+  <span class="live"><span class="dot" id="dot"></span><span id="liveTxt">waiting for lab/state.js</span></span>
+  <span style="flex:1"></span>
+  <button id="demo" title="Replay a scripted demo of one workflow loop">demo replay</button>
+</header>
+<main>
+  <div class="stage" id="stage"><canvas id="cv" width="380" height="200"></canvas></div>
+  <aside><h2>Live feed</h2><div id="feed"></div></aside>
+  <section class="pipe">
+    <h2>Workflow (DMD pipeline + ship)</h2>
+    <div class="steps" id="steps"></div>
+    <div class="note">Business question → words → math → solver/code → QA → web + map → design → story → publish. Events come from Claude Code hooks (SubagentStart/Stop) and from <code>tools/lab_event.py</code>; this page reloads <code>state.js</code> every 2 s.</div>
+  </section>
+</main>
+<script>
+(function () {
+  var AG = {
+    "director":       { name:"Director",   role:"연구소장",  shirt:"#f2c14e", hair:"#3b2a1a", desk:[160,118] },
+    "data-scientist": { name:"Data",       role:"data",      shirt:"#4e8ff2", hair:"#111111", desk:[62,56]  },
+    "modeller":       { name:"Modeller",   role:"math",      shirt:"#9b6cf2", hair:"#5a3a1a", desk:[160,56] },
+    "qa":             { name:"QA",         role:"verify",    shirt:"#e8505b", hair:"#222222", desk:[258,56] },
+    "engineer":       { name:"Engineer",   role:"web/infra", shirt:"#3ddc84", hair:"#2a1a0a", desk:[62,118] },
+    "gis-engineer":   { name:"GIS",        role:"maps",      shirt:"#2ec4c4", hair:"#6b4a2a", desk:[258,118]},
+    "designer":       { name:"Designer",   role:"review",    shirt:"#f27bb5", hair:"#c0582b", desk:[62,180] },
+    "pm":             { name:"PM",         role:"docs",      shirt:"#a0a4ad", hair:"#333333", desk:[160,180]},
+    "youtuber":       { name:"YouTuber",   role:"shorts",    shirt:"#f28c38", hair:"#111111", desk:[258,180]},
+    "codex":          { name:"GPT backup", role:"Codex",     shirt:"#10a37f", hair:"#dddddd", desk:[338,118]}
+  };
+  var STEPS = [
+    ["Question", ["director"]], ["Data", ["data-scientist"]], ["Math", ["modeller"]], ["QA", ["qa"]],
+    ["Web", ["engineer"]], ["Map", ["gis-engineer"]], ["Design", ["designer"]], ["Docs", ["pm"]], ["Story", ["youtuber"]], ["GPT backup", ["codex"]], ["Publish", []]
+  ];
+  var cv = document.getElementById("cv"), cx = cv.getContext("2d"), stage = document.getElementById("stage");
+  cx.imageSmoothingEnabled = false;
+  var state = { agents:{}, events:[], seq:0 }, lastSeq = -1, packets = [], flashes = {}, t0 = performance.now();
+  var labels = {}, tips = {};
+  Object.keys(AG).forEach(function (k) {
+    var l = document.createElement("div"); l.className = "label";
+    l.innerHTML = '<b style="color:' + AG[k].shirt + '">' + AG[k].name + '</b> <small>' + AG[k].role + '</small>';
+    stage.appendChild(l); labels[k] = l;
+    var tp = document.createElement("div"); tp.className = "tip"; tp.style.display = "none"; stage.appendChild(tp); tips[k] = tp;
+  });
+
+  function px(x, y, w, h, c) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
+  function floor() {
+    for (var y = 0; y < 200; y += 10) for (var x = 0; x < 380; x += 10)
+      px(x, y, 10, 10, ((x + y) / 10) % 2 ? "#23262e" : "#262a33");
+    px(0, 0, 380, 18, "#30343f"); px(0, 18, 380, 2, "#1a1c22"); px(312, 20, 2, 180, "#3a3f4b");
+    // windows + whiteboard on the back wall
+    for (var i = 0; i < 4; i++) { px(14 + i * 26, 4, 18, 10, "#6fa8dc"); px(14 + i * 26, 4, 18, 2, "#9fc5e8"); }
+    px(124, 3, 72, 13, "#eeeeee"); px(126, 6, 30, 1, "#e8505b"); px(126, 9, 44, 1, "#4e8ff2"); px(126, 12, 22, 1, "#3ddc84");
+    for (var j = 0; j < 4; j++) { px(214 + j * 26, 4, 18, 10, "#6fa8dc"); px(214 + j * 26, 4, 18, 2, "#9fc5e8"); }
+    // plants
+    px(4, 186, 6, 6, "#8b5a2b"); px(2, 178, 10, 8, "#3c8d40"); px(370, 186, 6, 6, "#8b5a2b"); px(368, 178, 10, 8, "#3c8d40");
+  }
+  function desk(x, y, working, tick, color) {
+    px(x - 18, y, 36, 9, "#8a5a33"); px(x - 18, y, 36, 2, "#a8744a"); px(x - 16, y + 9, 3, 6, "#5d3b20"); px(x + 13, y + 9, 3, 6, "#5d3b20");
+    px(x - 7, y - 11, 14, 10, "#2a2d36"); // monitor
+    var scr = working ? (tick % 2 ? "#7ff0ff" : "#56d6ea") : "#1b2f3a";
+    px(x - 6, y - 10, 12, 8, scr);
+    if (working) { for (var r = 0; r < 3; r++) px(x - 5, y - 9 + r * 2, 3 + ((tick + r * 3) % 7), 1, color); }
+    px(x - 1, y - 1, 2, 1, "#2a2d36");
+  }
+  function person(x, y, a, st, tick) {
+    var bob = st === "working" ? (tick % 2) : (Math.floor(tick / 6) % 2 ? 0 : 0);
+    var hx = x + 24, hy = y - 13 + bob;
+    px(hx - 4, hy + 7, 9, 7, a.shirt);              // body
+    px(hx - 3, hy, 7, 7, "#f1c9a5");                 // head
+    px(hx - 3, hy, 7, 2, a.hair); px(hx - 3, hy, 1, 4, a.hair);
+    var blink = (Math.floor(tick / 3) % 13 === 0);
+    px(hx - 1, hy + 3, 1, blink ? 1 : 2, "#222"); px(hx + 2, hy + 3, 1, blink ? 1 : 2, "#222");
+    if (st === "working") { px(hx - 7, hy + 8 + (tick % 2), 4, 2, "#f1c9a5"); px(hx - 6, hy + 10 + ((tick + 1) % 2), 3, 2, "#f1c9a5"); }
+    else { px(hx + 5, hy + 9, 3, 3, "#ffffff"); px(hx + 5, hy + 9, 3, 1, "#c96"); } // coffee
+  }
+  function bubble(x, y, st, tick) {
+    if (st === "idle") return;
+    var bx = x + 32, by = y - 28;
+    px(bx, by, 14, 9, "#f4f1e8"); px(bx + 2, by + 9, 2, 2, "#f4f1e8");
+    if (st === "working") { for (var i = 0; i < 3; i++) px(bx + 3 + i * 3, by + 4 + ((tick + i) % 3 === 0 ? -1 : 0), 2, 2, "#333"); }
+    else if (st === "done") { px(bx + 4, by + 4, 2, 2, "#2ea043"); px(bx + 6, by + 5, 2, 2, "#2ea043"); px(bx + 8, by + 3, 2, 2, "#2ea043"); px(bx + 10, by + 2, 1, 2, "#2ea043"); }
+    else if (st === "blocked") { px(bx + 6, by + 1, 2, 5, "#d93636"); px(bx + 6, by + 7, 2, 1, "#d93636"); }
+  }
+  function drawPacket(p, now) {
+    var k = Math.min(1, (now - p.start) / 1400), a = AG[p.from].desk, b = AG[p.to].desk;
+    var x = a[0] + (b[0] - a[0]) * k, y = a[1] - 14 + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * 28;
+    px(x - 4, y - 3, 8, 6, "#ffd966"); px(x - 4, y - 3, 8, 1, "#b8860b"); px(x - 3, y - 2, 3, 2, "#b8860b"); px(x, y - 2, 3, 2, "#b8860b");
+    for (var i = 1; i < 4; i++) { var kk = Math.max(0, k - i * 0.05);
+      px(a[0] + (b[0] - a[0]) * kk, a[1] - 14 + (b[1] - a[1]) * kk - Math.sin(kk * Math.PI) * 28, 2, 2, "rgba(255,217,102," + (0.6 - i * 0.15) + ")"); }
+    return k < 1;
+  }
+  function frame(now) {
+    var tick = Math.floor((now - t0) / 220);
+    floor();
+    Object.keys(AG).forEach(function (k) {
+      var a = AG[k], d = a.desk, s = (state.agents[k] || {}).status || "idle";
+      if (flashes[k] && now - flashes[k] < 1200) px(d[0] - 22, d[1] - 30, 44, 50, "rgba(242,193,78,0.18)");
+      person(d[0] - 12, d[1], a, s, tick);
+      desk(d[0], d[1], s === "working", tick, a.shirt);
+      bubble(d[0] - 12, d[1], s, tick);
+      var r = stage.clientWidth / 380;
+      labels[k].style.left = (d[0] * r) + "px"; labels[k].style.top = ((d[1] + 15) * r) + "px";
+      var m = (state.agents[k] || {}).msg || "";
+      if (s !== "idle" && m) { tips[k].style.display = "block"; tips[k].textContent = m.length > 90 ? m.slice(0, 88) + "…" : m;
+        tips[k].style.left = (d[0] * r) + "px"; tips[k].style.top = ((d[1] - 29) * r) + "px"; }
+      else tips[k].style.display = "none";
+    });
+    packets = packets.filter(function (p) { return drawPacket(p, now); });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function hhmm(ts) { try { return new Date(ts).toLocaleTimeString([], { hour:"2-digit", minute:"2-digit", second:"2-digit" }); } catch (e) { return ""; } }
+  function render() {
+    var f = document.getElementById("feed"), evs = (state.events || []).slice(-40).reverse();
+    f.innerHTML = evs.map(function (e) {
+      var a = AG[e.agent] || { shirt:"#999", name:e.agent };
+      var to = e.to && AG[e.to] ? ' → <span class="tag" style="background:' + AG[e.to].shirt + '">' + AG[e.to].name + '</span>' : "";
+      return '<div class="ev"><span class="t">' + hhmm(e.ts) + '</span> <span class="tag" style="background:' + a.shirt + '">' + a.name + '</span>' + to +
+        ' <span style="color:#8b8f9c">[' + (e.kind === "handoff" ? "handoff" : (e.status || "")) + ']</span><br>' + String(e.msg || "").replace(/</g, "&lt;") + '</div>';
+    }).join("") || '<div class="ev">No events yet.</div>';
+    var st = document.getElementById("steps");
+    st.innerHTML = STEPS.map(function (s, i) {
+      var on = s[1].some(function (k) { return ((state.agents[k] || {}).status) === "working"; });
+      var dn = !on && s[1].length && s[1].every(function (k) { return ((state.agents[k] || {}).status) === "done"; });
+      return (i ? '<span class="arrow">→</span>' : "") + '<span class="step' + (on ? " on" : dn ? " done" : "") + '">' + s[0] + '</span>';
+    }).join("");
+  }
+  function ingest(s) {
+    if (!s) return;
+    var newEvents = lastSeq < 0 ? [] : (s.events || []).slice(-(Math.max(0, s.seq - lastSeq)));
+    state = s; lastSeq = s.seq;
+    newEvents.forEach(function (e) {
+      if (e.kind === "handoff" && AG[e.from || e.agent] && AG[e.to]) packets.push({ from:e.agent, to:e.to, start:performance.now() });
+      if (AG[e.agent]) flashes[e.agent] = performance.now();
+    });
+    render();
+    var age = (Date.now() - new Date(s.updated).getTime()) / 1000;
+    document.getElementById("dot").className = "dot" + (age < 120 ? " on" : "");
+    document.getElementById("liveTxt").textContent = (age < 120 ? "LIVE · " : "last update ") + hhmm(s.updated) + " · " + s.seq + " events";
+  }
+  window.LAB_INGEST = function (s) { ingest(s); };
+  var cur = null;
+  function poll() {
+    if (window.__demo) return;
+    var sc = document.createElement("script");
+    sc.src = "state.js?t=" + Date.now();
+    sc.onload = function () { ingest(window.LAB_STATE); if (cur) cur.remove(); cur = sc; };
+    sc.onerror = function () { sc.remove(); };
+    document.body.appendChild(sc);
+  }
+  poll(); setInterval(poll, 2000);
+
+  // scripted demo of one loop (doesn't touch real state)
+  document.getElementById("demo").onclick = function () {
+    window.__demo = true;
+    var script = [
+      ["director","working","new question: which POI earns more?"],
+      ["data-scientist","working","pulling 12 months of ERCOT SPP"],
+      ["data-scientist","done","35,040 intervals x 26 points","modeller"],
+      ["modeller","working","solar-weighted basis, monthly, heatmap"],
+      ["modeller","done","metrics + tests","qa"],
+      ["qa","working","recomputing from raw, no peeking at src/"],
+      ["qa","done","PASS: 0 mismatches","engineer"],
+      ["engineer","working","building Insights page"],
+      ["gis-engineer","working","EIA-860M plant coords + evidence"],
+      ["engineer","done","web/ ready","designer"],
+      ["designer","working","reviewing 1440 / 390 px"],
+      ["designer","done","fix list: 4 items","engineer"],
+      ["pm","working","STATUS.md + DECISIONS.md"],
+      ["youtuber","working","capturing chart + storyboard"],
+      ["director","done","milestone closed"]
+    ], i = 0, demoState = { agents:{}, events:[], seq:0, updated:new Date().toISOString() };
+    lastSeq = 0;
+    var iv = setInterval(function () {
+      if (i >= script.length) { clearInterval(iv); setTimeout(function () { window.__demo = false; lastSeq = -1; poll(); }, 4000); return; }
+      var s = script[i++], ev = { ts:new Date().toISOString(), agent:s[0], status:s[1], msg:s[2], kind:"status" };
+      demoState.agents[s[0]] = { status:s[1], msg:s[2], ts:ev.ts }; demoState.events.push(ev); demoState.seq++;
+      if (s[3]) { demoState.events.push({ ts:ev.ts, agent:s[0], to:s[3], kind:"handoff", msg:"handoff" }); demoState.seq++; }
+      demoState.updated = new Date().toISOString();
+      ingest(JSON.parse(JSON.stringify(demoState)));
+    }, 1300);
+  };
+})();
+</script>
+</body>
+</html>
