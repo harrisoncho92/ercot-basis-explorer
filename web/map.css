@@ -95,3 +95,8 @@ h1.maph1{font-size:30px}
 .leaflet-control-layers-toggle::after{content:"Basemap";font:12px/1 system-ui,sans-serif;color:#333;padding:0 8px 0 0;text-decoration:none}
 .leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}
 .leaflet-control-attribution{font-size:11px}
+
+/* compare: keep sign and number together */
+.cmpbox td { white-space: nowrap; }
+.cmpbox td:first-child { white-space: normal; }
+
